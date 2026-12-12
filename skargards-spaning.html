@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0d5e86">
+<meta name="theme-color" content="#b9d9ea" id="themeColor">
 <title>Skärgårdsspaning</title>
-<meta name="claude:search" content="Skärgårdsspaning is a deck spotting game for a week-long sail through the Finnish archipelago. Players tick off ships, seabirds, gulls, raptors, coastal plants, sea life and weather as they see them, collect points by rarity, check nearby ships on an AIS radar, hear bird call descriptions and play an archipelago quiz. It looks like a polished mobile app with an illustrated sea-and-lighthouse header, a card grid and a bottom tab bar; also called spotting bingo or a nature I-spy game.">
+<meta name="claude:search" content="A travel spotting game where the organiser picks the destination and shares a link so the whole group plays the same trip: a week's sail through the Finnish archipelago, a ski trip to Lapland, a city break in Paris or sun and culture in Rome. Players tick off what they see on cards, score points by rarity and play a quiz; each destination has its own guide, from bird calls and a live ship radar to animal tracks and spoken French or Italian phrases. Looks like a polished mobile app with an illustrated header per destination; also called spotting bingo or travel I-spy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -15,30 +15,24 @@
   --bg:#ffffff;--surface:#ffffff;--sunk:#eef3f6;--line:#dde5ea;--ink:#0b2534;--muted:#566975;
   --sea:#0d5e86;--sea-ink:#ffffff;--sea-soft:#e3f0f7;--accent:#c8372a;
   --good:#1f7a55;--good-soft:#e5f3ec;--bad:#c23a2b;--bad-soft:#fbe9e6;
-  --sky1:#b9d9ea;--sky2:#f8e8d2;--sun:#ffd28a;--glow:#ffe6bd;--far:#a7c0cd;--mid:#6f8e9b;--mid2:#4f6f7c;
-  --w1:#3d8cb2;--w2:#0d5e86;--rock:#d1a691;--rock2:#a97b67;--rock3:#f0cdb9;--scene-ink:#0b2534;
-  --house:#a3352b;--roof:#33434c;--win:#eaf3f7;--tower:#f7f5f0;--band:#c8372a;--sailS:#dce2e5;--flag:#1f5fa8;
-  --beam:0;--stars:0;--streak:.35;--shadow:rgba(8,37,52,.28);
+  --shadow:rgba(8,37,52,.28);--pill:rgba(255,255,255,.66);--pill-line:rgba(255,255,255,.8);
+  --sky1:#b9d9ea;--scene-ink:#0b2534;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
   color-scheme:dark;
   --bg:#06121a;--surface:#0e1f2a;--sunk:#152a37;--line:#20394a;--ink:#e6eff4;--muted:#9fb3bf;
   --sea:#58aed8;--sea-ink:#04131c;--sea-soft:#123244;--accent:#ff7e68;
   --good:#4cc08e;--good-soft:#123326;--bad:#ff7e68;--bad-soft:#3a1d18;
-  --sky1:#07131f;--sky2:#24405a;--sun:#efe6cc;--glow:#36536b;--far:#1d3447;--mid:#132737;--mid2:#0d1e2c;
-  --w1:#11304a;--w2:#04111a;--rock:#4b4648;--rock2:#343033;--rock3:#6c6466;--scene-ink:#eef4f8;
-  --house:#6c2a24;--roof:#1a2228;--win:#ffcf73;--tower:#bcc5cc;--band:#8e2e25;--sailS:#8995a0;--flag:#2b4f7d;
-  --beam:1;--stars:.85;--streak:.16;--shadow:rgba(0,0,0,.6);
+  --shadow:rgba(0,0,0,.6);--pill:rgba(4,10,20,.5);--pill-line:rgba(255,255,255,.16);
+  --sky1:#07131f;--scene-ink:#eef4f8;
 }}
 :root[data-theme=dark]{
   color-scheme:dark;
   --bg:#06121a;--surface:#0e1f2a;--sunk:#152a37;--line:#20394a;--ink:#e6eff4;--muted:#9fb3bf;
   --sea:#58aed8;--sea-ink:#04131c;--sea-soft:#123244;--accent:#ff7e68;
   --good:#4cc08e;--good-soft:#123326;--bad:#ff7e68;--bad-soft:#3a1d18;
-  --sky1:#07131f;--sky2:#24405a;--sun:#efe6cc;--glow:#36536b;--far:#1d3447;--mid:#132737;--mid2:#0d1e2c;
-  --w1:#11304a;--w2:#04111a;--rock:#4b4648;--rock2:#343033;--rock3:#6c6466;--scene-ink:#eef4f8;
-  --house:#6c2a24;--roof:#1a2228;--win:#ffcf73;--tower:#bcc5cc;--band:#8e2e25;--sailS:#8995a0;--flag:#2b4f7d;
-  --beam:1;--stars:.85;--streak:.16;--shadow:rgba(0,0,0,.6);
+  --shadow:rgba(0,0,0,.6);--pill:rgba(4,10,20,.5);--pill-line:rgba(255,255,255,.16);
+  --sky1:#07131f;--scene-ink:#eef4f8;
 }
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -51,22 +45,29 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 [hidden]{display:none!important}
 
 /* Hero scene */
-.hero{position:relative;height:clamp(224px,30vw,300px);overflow:hidden;background:var(--w2)}
+.hero{position:relative;height:clamp(224px,37.5vw,380px);overflow:hidden;background:var(--sky1);color:var(--scene-ink)}
+@media (min-width:1000px){.hero{height:auto;aspect-ratio:8/3;width:min(1100px,100% - 32px);margin:16px auto 0;border-radius:24px}}
 .scene{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero .wrap{position:relative;padding-top:calc(22px + env(safe-area-inset-top,0px))}
 h1{margin:0;font-size:clamp(32px,6vw,48px);line-height:1.05;font-weight:800;letter-spacing:-.02em;color:var(--scene-ink)}
-.hero p{margin:6px 0 0;font-size:15px;font-weight:600;color:var(--scene-ink);opacity:.82}
-.far{fill:var(--far)}.mid{fill:var(--mid)}.mid2{fill:var(--mid2)}.sun{fill:var(--sun)}
-.rock{fill:var(--rock)}.rock2{fill:var(--rock2)}.edge{fill:none;stroke:var(--rock3);stroke-width:3;stroke-linecap:round}
-.tower,.trim,.sail{fill:var(--tower)}.shade{fill:#000;opacity:.12}.band{fill:var(--band)}.dark,.hull{fill:var(--roof)}
-.lamp,.win{fill:var(--win)}.beam{fill:url(#gBeam);opacity:var(--beam)}.house{fill:var(--house)}.sailS{fill:var(--sailS)}
-.flag{fill:var(--flag)}.pole{stroke:var(--tower);stroke-width:2}
+.trip{position:relative;display:inline-flex;align-items:center;gap:6px;max-width:min(100%,340px);height:36px;margin-top:6px;padding:0 10px 0 9px;border-radius:999px;border:1px solid var(--pill-line);background:var(--pill);color:var(--scene-ink);font-size:15px;font-weight:700;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.trip::after{content:"";position:absolute;inset:-5px}
+.trip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trip svg.i{width:18px;height:18px}
+.trip .chev{width:16px;height:16px;opacity:.75}
+.sk .far{fill:var(--far)}.sk .mid{fill:var(--mid)}.sk .mid2{fill:var(--mid2)}.sk .sun{fill:var(--sun)}
+.sk .rock{fill:var(--rock)}.sk .rock2{fill:var(--rock2)}.sk .edge{fill:none;stroke:var(--rock3);stroke-width:3;stroke-linecap:round}
+.sk .tower,.sk .trim,.sk .sail{fill:var(--tower)}.sk .shade{fill:#000;opacity:.12}.sk .band{fill:var(--band)}.sk .dk,.sk .hull{fill:var(--roof)}
+.sk .lamp,.sk .win{fill:var(--win)}.sk .beam{opacity:var(--beam)}.sk .house{fill:var(--house)}.sk .sailS{fill:var(--sailS)}
+.sk .flag{fill:var(--flag)}.sk .pole{stroke:var(--tower);stroke-width:2}
 .streak{fill:none;stroke:var(--glow);stroke-linecap:round;stroke-width:3;opacity:.75}
 .wave{fill:none;stroke:#fff;stroke-linecap:round;stroke-width:2;opacity:var(--streak)}
 .gull{fill:none;stroke:var(--scene-ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
-.star{fill:#fff;opacity:var(--stars)}
+.spark circle{animation:tw 1.8s ease-in-out infinite}
+.spark circle:nth-child(2n){animation-delay:-.6s}.spark circle:nth-child(3n){animation-delay:-1.2s}
+@keyframes tw{50%{opacity:.1}}
 
-/* Week stats */
+/* Trip stats */
 .stats{position:relative;margin-top:-40px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:18px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 14px 14px 18px;box-shadow:0 14px 32px -16px var(--shadow)}
 .k{margin:0;font-size:13px;font-weight:600;color:var(--muted)}
 .v{margin:0;font-size:26px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -101,8 +102,8 @@ h2{margin:0;font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-.01e
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .tag{font-size:13px;font-weight:700;color:var(--muted);line-height:1.2}
 .rare .tag{color:var(--accent);font-weight:800}
-.nm{display:block;font-size:17px;font-weight:700;line-height:1.2;overflow-wrap:break-word}
-.fi{display:block;font-size:13px;color:var(--muted);font-style:italic;margin-top:2px}
+.nm{display:block;font-size:17px;font-weight:700;line-height:1.2;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+.loc{display:block;font-size:13px;color:var(--muted);font-style:italic;margin-top:2px}
 .tip{display:block;font-size:13px;line-height:1.4;color:var(--muted);margin-top:8px}
 .ft{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;width:100%}
 .pips{display:flex;gap:3px}
@@ -113,12 +114,12 @@ h2{margin:0;font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-.01e
 .ck{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:transparent}
 .ck svg.i{width:16px;height:16px;stroke-width:2.6}
 .card[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--sea-ink)}
-.card[aria-pressed=true] .fi,.card[aria-pressed=true] .tip,.card[aria-pressed=true] .tag{color:var(--sea-ink);opacity:.8}
+.card[aria-pressed=true] .loc,.card[aria-pressed=true] .tip,.card[aria-pressed=true] .tag{color:var(--sea-ink);opacity:.85}
 .card[aria-pressed=true] .ck{background:var(--sea-ink);border-color:var(--sea-ink);color:var(--sea)}
 .card[aria-pressed=true] .pips i{background:var(--sea-ink);opacity:.3}
 .card[aria-pressed=true] .pips i.on{opacity:1}
 .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 8px;padding-top:18px;border-top:1px solid var(--line)}
-.note{margin:0;font-size:13px;color:var(--muted);max-width:52ch}
+.note{margin:0;font-size:13px;color:var(--muted);max-width:56ch}
 
 /* Section views */
 .vhead{margin:30px 0 18px}
@@ -145,12 +146,15 @@ h2{margin:0;font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-.01e
 .dir svg.i{width:14px;height:14px;stroke-width:2.4}
 .credit{font-size:13px;color:var(--muted);margin:16px 0 0}
 
-/* Sounds */
+/* Guide: sounds, tracks, phrases */
 .sounds{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
 .snd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);text-decoration:none}
-.play{width:44px;height:44px;border-radius:50%;background:var(--sea);color:var(--sea-ink);display:grid;place-items:center}
+.play{width:44px;height:44px;border-radius:50%;background:var(--sea);color:var(--sea-ink);display:grid;place-items:center;border:0;padding:0}
 .play svg.i{width:18px;height:18px;fill:currentColor;stroke:none;margin-left:2px}
-.snd .nm{padding:0}
+.play.ic svg.i{width:22px;height:22px;fill:none;stroke:currentColor;margin:0}
+span.play.ic{background:var(--sea-soft);color:var(--sea)}
+button.play{cursor:pointer}
+.phr .nm{font-size:19px}
 .sci{display:block;font-size:13px;color:var(--muted);font-style:italic}
 .call{display:block;margin-top:8px;font-size:15px;line-height:1.45}
 .call b{color:var(--sea)}
@@ -178,82 +182,57 @@ h2{margin:0;font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-.01e
 .qdone .big small{font-size:24px;color:var(--muted)}
 
 /* Tab bar */
-.tabbar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:10;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(520px,100% - 24px);padding:6px;border-radius:20px;background:var(--surface);border:1px solid var(--line);box-shadow:0 14px 34px -12px var(--shadow)}
+.tabbar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:10;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:min(520px,100% - 24px);padding:6px;border-radius:20px;background:var(--surface);border:1px solid var(--line);box-shadow:0 14px 34px -12px var(--shadow)}
 .tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border:0;background:none;border-radius:14px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}
 .tabbar button[aria-current=page]{background:var(--sea-soft);color:var(--sea)}
 
-/* Dialog + toast */
+/* Dialogs + toast */
 dialog{border:1px solid var(--line);border-radius:20px;padding:22px;width:min(400px,100% - 32px);background:var(--surface);color:var(--ink);box-shadow:0 24px 60px -20px var(--shadow)}
-dialog::backdrop{background:rgba(4,19,28,.55)}
+dialog.wide{width:min(560px,100% - 24px);max-height:calc(100% - 24px);overflow:auto;padding:20px}
+dialog::backdrop{background:rgba(4,12,22,.55)}
 dialog h3{margin:0 0 6px;font-size:20px;font-weight:800}
 dialog p{margin:0 0 18px;color:var(--muted)}
 dialog .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
-.toast{position:fixed;left:50%;bottom:calc(98px + env(safe-area-inset-bottom,0px));transform:translate(-50%,14px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;font-size:15px;transition:opacity .25s,transform .25s;z-index:20;max-width:calc(100% - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+dialog .row.stack{flex-wrap:wrap-reverse}
+dialog .row.stack .btn{flex:1 1 auto}
+.dhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.x{flex:none;width:44px;height:44px;margin:-10px -10px 0 0;border:0;border-radius:12px;background:none;display:grid;place-items:center;cursor:pointer;color:var(--muted)}
+.dests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.dest{position:relative;display:block;cursor:pointer}
+.dest input{position:absolute;top:0;left:0;width:1px;height:1px;opacity:0;margin:0}
+.dcard{display:block;height:100%;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.thumb{display:block;height:76px;background:var(--sky1)}
+.thumb svg{display:block;width:100%;height:100%}
+.dtxt{display:block;padding:9px 12px 11px}
+.dn{display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:800;font-size:16px;line-height:1.25}
+.ds{display:block;font-size:13px;color:var(--muted);line-height:1.35;margin-top:2px}
+.dot{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:transparent;flex:none}
+.dot svg.i{width:13px;height:13px;stroke-width:3}
+.dest input:checked+.dcard{border-color:var(--sea);box-shadow:0 0 0 1.5px var(--sea)}
+.dest input:checked+.dcard .dot{background:var(--sea);border-color:var(--sea);color:var(--sea-ink)}
+.dest input:focus-visible+.dcard{outline:3px solid var(--accent);outline-offset:2px}
+.fld{display:grid;gap:6px;margin-bottom:18px;font-size:14px;font-weight:700}
+.fld em{font-style:normal;font-weight:600;color:var(--muted)}
+.fld input{font:inherit;font-size:16px;font-weight:600;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;height:48px;padding:0 14px;width:100%}
+.fld input:focus,.fld input:focus-visible{border-color:var(--sea);outline:3px solid var(--sea-soft);outline-offset:0}
+.toast{position:fixed;left:50%;bottom:calc(98px + env(safe-area-inset-bottom,0px));transform:translate(-50%,14px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;font-size:15px;line-height:1.35;text-align:center;transition:opacity .25s,transform .25s;z-index:20;width:max-content;max-width:min(440px,100% - 32px)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header class="hero">
-  <svg class="scene" viewBox="0 0 800 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
-      <linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--w1)"/><stop offset="1" style="stop-color:var(--w2)"/></linearGradient>
-      <radialGradient id="gSun"><stop offset="0" style="stop-color:var(--glow);stop-opacity:.95"/><stop offset="1" style="stop-color:var(--glow);stop-opacity:0"/></radialGradient>
-      <linearGradient id="gBeam" x1="1" y1="0" x2="0" y2="0"><stop offset="0" style="stop-color:var(--win);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--win);stop-opacity:0"/></linearGradient>
-      <symbol id="pine" viewBox="0 0 30 50"><path d="M15 0l6.5 12.5H18l7.5 12H21l8.5 14H17V50h-4V38.5H.5l8.5-14H4.5l7.5-12H8.5z"/></symbol>
-    </defs>
-    <rect width="800" height="300" fill="url(#gSky)"/>
-    <g class="star"><circle cx="330" cy="40" r="1.4"/><circle cx="420" cy="22" r="1.1"/><circle cx="470" cy="70" r="1.3"/><circle cx="560" cy="34" r="1"/><circle cx="640" cy="18" r="1.4"/><circle cx="700" cy="52" r="1.1"/><circle cx="210" cy="60" r="1.2"/><circle cx="120" cy="30" r="1"/></g>
-    <circle cx="380" cy="152" r="96" fill="url(#gSun)"/>
-    <circle class="sun" cx="380" cy="152" r="17"/>
-    <path class="beam" d="M742 87 676 76v22z"/>
-    <path class="far" d="M0 171c40-9 90-12 140-8 35-6 80-7 120 2l14 6zM292 171c22-7 56-9 88 0zM430 171c30-9 72-11 104-4 8 2 15 3 22 4z"/>
-    <rect y="169" width="800" height="131" fill="url(#gSea)"/>
-    <path class="mid" d="M436 174c26-17 70-26 122-26 50 0 94 9 132 26z"/>
-    <path class="mid2" d="M446 172L452 164L456.1 154L460 164L459 161L463.6 151L468 161L467 159L471.2 146L476 159L474 157L477.8 142L481 157L480 156L483.7 140L487 156L486 154L489.6 140L493 154L492 153L496.3 133L501 153L499 152L502.8 134L507 152L505 150L510.0 127L515 150L513 149L517.7 128L522 149L521 148L526.1 128L532 148L530 147L534.8 125L540 147L538 147L541.9 125L546 147L544 146L548.5 120L553 146L551 146L555.0 121L559 146L557 146L562.2 122L567 146L565 146L569.9 124L574 146L573 146L576.4 123L580 146L579 147L583.6 122L588 147L587 147L590.9 123L595 147L593 148L597.9 125L602 148L601 149L605.8 125L611 149L609 150L613.1 127L617 150L616 151L620.2 128L625 151L623 153L628.0 134L633 153L631 154L636.7 138L642 154L640 156L644.5 137L649 156L647 158L651.1 142L655 158L654 160L657.1 144L661 160L659 162L664.4 147L669 162L668 165L672.9 153L678 165L680 171Z"/>
-    <path class="rock2" d="M688 186c16-15 78-19 112-3v3z"/>
-    <path class="tower" d="M733 174l3.5-78h11l3.5 78z"/>
-    <path class="shade" d="M742 96h5.5l3.5 78H742z"/>
-    <path class="band" d="M735.1 126h13.8l.6 15h-15z"/>
-    <rect class="dark" x="733" y="92" width="18" height="4" rx="1"/>
-    <rect class="lamp" x="737" y="81" width="10" height="11"/>
-    <path class="dark" d="M735.5 82a6.5 6 0 0 1 13 0z"/>
-    <path class="streak" d="M362 181h36M368 191h24M372 203h16M375 217h10"/>
-    <path class="wave" d="M60 206h46M150 228h30M250 196h40M120 262h52M300 246h34M470 236h26M30 286h40"/>
-    <g>
-      <path class="sail" d="M521 199V146c12 14 20 31 22 53z"/>
-      <path class="sailS" d="M532 160c6 11 10 24 11 39h-11z"/>
-      <path class="sail" d="M518 199v-45c-8 12-13 27-15 45z"/>
-      <path class="hull" d="M497 200h52l-7 9h-39z"/>
-      <path class="wave" d="M504 216h36"/>
-    </g>
-    <g transform="translate(0 -18)">
-    <path class="rock" d="M540 318c18-58 62-82 120-86 58-4 110 8 140 22v64z"/>
-    <path class="rock2" d="M660 232c58-4 110 8 140 22v64H714c-10-40-28-68-54-86z"/>
-    <path class="edge" d="M566 268c22-22 54-34 94-36"/>
-    <line class="pole" x1="580" y1="256" x2="580" y2="204"/>
-    <path class="flag" d="M581 205c11 1 23 4 34 9-12 1-23 0-34-3z"/>
-    <rect class="house" x="598" y="224" width="38" height="22"/>
-    <path class="dark" d="M594 226l22-16 24 16z"/>
-    <rect class="dark" x="624" y="208" width="5" height="10"/>
-    <rect class="trim" x="598" y="224" width="2.5" height="22"/><rect class="trim" x="633.5" y="224" width="2.5" height="22"/>
-    <rect class="win" x="603" y="229" width="7" height="7"/><rect class="win" x="625" y="229" width="7" height="7"/>
-    <rect class="dark" x="613" y="234" width="7" height="12"/>
-    <use class="mid2" href="#pine" x="642" y="188" width="28" height="46"/>
-    </g>
-    <path class="gull" d="M748 40c4-4 8-4 11 0 3-4 7-4 11 0M772 60c3-3 6-3 8 0 2-3 5-3 8 0"/>
-  </svg>
+  <svg class="scene" id="scene" viewBox="0 0 800 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"></svg>
   <div class="wrap">
-    <h1>Skärgårdsspaning</h1>
-    <p>Veckotörn Helsingfors – Åbo</p>
+    <h1 id="title">Skärgårdsspaning</h1>
+    <button class="trip" id="tripBtn" aria-haspopup="dialog"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg><span id="tripLbl">Veckotörn Helsingfors – Åbo</span><svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg></button>
   </div>
 </header>
 
 <div class="wrap">
-  <section class="stats" aria-label="Veckans resultat">
+  <section class="stats" aria-label="Resans resultat">
     <div>
-      <p class="k">Veckans fynd</p>
+      <p class="k">Resans fynd</p>
       <p class="v"><span id="wkCount">0</span><small> av <span id="wkAll">0</span></small></p>
       <div class="bar"><i id="wkBar"></i></div>
     </div>
@@ -262,7 +241,7 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
       <p class="v" id="wkPts">0</p>
       <div class="bar" style="visibility:hidden"><i></i></div>
     </div>
-    <button class="btn primary" id="shareBtn" aria-label="Dela veckans resultat"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v6.5h14V13"/></svg><span>Dela</span></button>
+    <button class="btn primary" id="shareBtn" aria-label="Dela resultatet"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v6.5h14V13"/></svg><span>Dela</span></button>
   </section>
 </div>
 
@@ -274,8 +253,8 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
       <div class="bar"><i id="catBar"></i></div>
       <div class="grid" id="grid"></div>
       <div class="foot">
-        <p class="note">Tryck på ett kort när du ser något. Ju sällsyntare, desto fler poäng. Resultatet sparas på den här enheten.</p>
-        <button class="btn ghost" id="resetBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg>Nollställ veckan</button>
+        <p class="note">Tryck på ett kort när du ser något. Ju sällsyntare, desto fler poäng. Varje resmål sparas för sig på den här enheten. Arrangör? Byt resmål med knappen under rubriken och dela länken med gruppen.</p>
+        <button class="btn ghost" id="resetBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg>Nollställ resan</button>
       </div>
     </div>
   </section>
@@ -293,13 +272,13 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
     </div>
   </section>
 
-  <section id="v-laten" class="wrap" hidden>
-    <div class="vhead"><h2>Fågelläten</h2><p>Så låter skärgårdens vanligaste fåglar. Beskrivningarna fungerar offline; inspelningarna öppnas på xeno-canto.</p></div>
-    <div class="sounds" id="soundList"></div>
+  <section id="v-guide" class="wrap" hidden>
+    <div class="vhead"><h2 id="gTitle">Fågelläten</h2><p id="gIntro"></p></div>
+    <div class="sounds" id="guideList"></div>
   </section>
 
   <section id="v-quiz" class="wrap" hidden>
-    <div class="vhead"><h2>Frågesport</h2><p>Tolv frågor om Skärgårdshavet, i ny ordning varje gång.</p></div>
+    <div class="vhead"><h2>Frågesport</h2><p id="qIntro"></p></div>
     <div class="quiz">
       <div class="qprog" id="qProg"></div>
       <div class="qmeta"><span>Fråga <span id="qNum">1</span> av <span id="qTot">12</span></span><span>Rätt: <span id="qScore">0</span></span></div>
@@ -311,13 +290,20 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 <nav class="tabbar" aria-label="Huvudmeny">
   <button data-v="spana"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="15.5" r="3.5"/><circle cx="17" cy="15.5" r="3.5"/><path d="M10.5 15.5h3M3.8 14 6 6.5h3l1.2 5.5M20.2 14 18 6.5h-3l-1.2 5.5"/></svg>Spana</button>
   <button data-v="live"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="m12 12 6.4-6.4"/><circle cx="15.5" cy="9.3" r="1.1" fill="currentColor" stroke="none"/></svg>Live</button>
-  <button data-v="laten"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>Läten</button>
+  <button data-v="guide" id="gTab"></button>
   <button data-v="quiz"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.6"/><circle cx="12" cy="16.9" r=".7" fill="currentColor" stroke="none"/></svg>Frågesport</button>
 </nav>
 
+<dialog id="tripDlg" class="wide" aria-labelledby="tripTitle">
+  <div class="dhead"><h3 id="tripTitle">Välj resmål</h3><button class="x" id="tripX" aria-label="Stäng"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <p id="tripHelp">Arrangören väljer resmål och delar länken. Alla som öppnar den spelar samma resa och samlar fynd på sin egen telefon.</p>
+  <div class="dests" id="dests" role="radiogroup" aria-label="Resmål"></div>
+  <label class="fld"><span>Resans namn <em>(valfritt)</em></span><input id="tripName" maxlength="40" autocomplete="off" enterkeyhint="done"></label>
+  <div class="row stack"><button class="btn ghost" id="tripOnly">Byt bara för mig</button><button class="btn primary" id="tripShare"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span id="tripShareLbl">Starta och dela länk</span></button></div>
+</dialog>
 <dialog id="dlg">
-  <h3>Nollställa veckan?</h3>
-  <p>Alla markerade fynd i alla kategorier tas bort. Det går inte att ångra.</p>
+  <h3>Nollställa resan?</h3>
+  <p id="dlgTxt">Alla markerade fynd tas bort. Det går inte att ångra.</p>
   <div class="row"><button class="btn ghost" id="dlgNo">Avbryt</button><button class="btn danger" id="dlgOk">Nollställ</button></div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -333,6 +319,22 @@ const ICONS={
   raptor:'<path d="M12 9.2c-.9 0-1.4.7-1.4 1.6L3 8.5l1 1.6-1.6.6 2.2.9-1.2.9 3.4.4 3.8 1.6.9 4.2.5 1.3.5-1.3.9-4.2 3.8-1.6 3.4-.4-1.2-.9 2.2-.9-1.6-.6 1-1.6-7.6 2.3c0-.9-.5-1.6-1.4-1.6z"/>',
   pine:'<path d="M12 2.5 8 8.5h2.3L6.5 14h3L5.5 19.5h13L14.5 14h3l-3.8-5.5H16z"/><path d="M12 19.5v2.5"/>',
   wave:'<circle cx="16.5" cy="7" r="2.6"/><path d="M2 14c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 18.5c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/>',
+  reindeer:'<path d="M9.5 11h5l-1.1 6.6a1.4 1.4 0 0 1-2.8 0z"/><path d="M9.5 11 6 7.5V4M6 7.5 3.5 6.5M8 9.5 4.5 10M14.5 11 18 7.5V4M18 7.5l2.5-1M16 9.5l3.5.5"/>',
+  gondola:'<path d="M3 6.5 21 3"/><path d="M12 4.8V8"/><rect x="7" y="8" width="10" height="10" rx="2"/><path d="M7 12.5h10"/>',
+  snow:'<path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5"/><path d="m9.6 4.2 2.4 2 2.4-2M9.6 19.8l2.4-2 2.4 2"/>',
+  kota:'<path d="M12 6.5 4.5 20.5h15z"/><path d="M13.8 9.2 10.5 3M10.2 9.2 13.5 3"/><path d="M10.2 20.5v-3.3a1.8 1.8 0 0 1 3.6 0v3.3"/>',
+  tower:'<path d="M12 2v3M10.3 5h3.4M10.5 5 9 11M13.5 5 15 11M7.5 11h9M8.4 11 5.5 21.5M15.6 11l2.9 10.5M7.3 16h9.4"/><path d="M9.7 21.5a2.3 2.3 0 0 1 4.6 0"/>',
+  lamp:'<path d="M12 21.5V10.5M9 21.5h6M8.5 6.5h7l-1.5 4h-4z"/><path d="M12 3.5v3M10.5 3.5h3"/>',
+  croissant:'<path d="M2.8 15.5C4.5 9.5 8.3 6.5 12 6.5s7.5 3 9.2 9c-1.9.9-3.4.3-4.4-1.2-1 1.8-2.9 2.7-4.8 2.7s-3.8-.9-4.8-2.7c-1 1.5-2.5 2.1-4.4 1.2Z"/><path d="M9.3 9.5 10.6 14M14.7 9.5 13.4 14"/>',
+  frame:'<rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="m7 16.5 3.5-4.2 2.6 3 2-2.1 2.4 3.3"/><circle cx="15.3" cy="8.7" r="1.3"/>',
+  temple:'<path d="M3.5 9 12 4.5 20.5 9zM4 20.5h16M5.5 17.5h13M6.5 9v8.5M10 9v8.5M14 9v8.5M17.5 9v8.5"/>',
+  dome:'<path d="M5.5 20v-5.5a6.5 6.5 0 0 1 13 0V20M3.5 20h17M12 4v4M10.5 5.5h3M9 20v-3.5M15 20v-3.5"/>',
+  vespa:'<circle cx="6" cy="17.5" r="2.5"/><circle cx="18" cy="17.5" r="2.5"/><path d="M8.5 17.5h6.8c0-3.4 1.2-5.6 3.2-6.5L17 5h-2.5"/><path d="M4.5 15c.3-2 1.8-3.5 4.3-3.5H13l1.5 2.5"/>',
+  gelato:'<path d="M8.2 11.5 12 21.5l3.8-10"/><path d="M7.3 11.5a4.7 4.7 0 1 1 9.4 0z"/>',
+  paw:'<circle cx="6.8" cy="10" r="1.7"/><circle cx="10" cy="6.3" r="1.7"/><circle cx="14" cy="6.3" r="1.7"/><circle cx="17.2" cy="10" r="1.7"/><path d="M12 11.5c-3 0-5.3 3.4-5.3 5.9 0 1.5 1 2.2 2.3 2.2 1.2 0 1.9-.7 3-.7s1.8.7 3 .7c1.3 0 2.3-.7 2.3-2.2 0-2.5-2.3-5.9-5.3-5.9Z"/>',
+  speech:'<path d="M4.5 5.5h15v10.5H10l-5.5 4z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/>',
+  speaker:'<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.3a8 8 0 0 1 0 11.4"/>',
+  bars:'<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/>',
   check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   play:'<path d="M7 4.5v15l12-7.5z"/>',
   ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/>',
@@ -340,190 +342,646 @@ const ICONS={
 };
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
 
-const GAMES={
-  vessels:{label:"Fartyg",icon:"ship",items:[
-    {n:"Bilfärja",fi:"Autolautta",tip:"Viking/Silja korsar rutten dagligen.",v:1},
-    {n:"Fraktfartyg",fi:"Rahtilaiva",tip:"Bulk eller container på djupleden.",v:1},
-    {n:"Segelbåt",fi:"Purjevene",tip:"Tätast i juli, kring Nagu.",v:1},
-    {n:"Motoryacht",fi:"Moottorivene",tip:"",v:1},
-    {n:"Fiskebåt",fi:"Kalastusvene",tip:"Tidig morgon, nära grynnor.",v:2},
-    {n:"Förbindelsefärja",fi:"Yhteysalus",tip:"Gula vägfärjan mellan öar.",v:2},
-    {n:"Bogserbåt",fi:"Hinaaja",tip:"Oftast nära hamnar.",v:2},
-    {n:"Tankfartyg",fi:"Säiliöalus",tip:"Olja/kemikalie — djupt lastad.",v:2},
-    {n:"Roro-fartyg",fi:"Ro-ro-alus",tip:"Hög, lådformad, lastramp akter.",v:2},
-    {n:"Mudderverk",fi:"Ruoppaaja",tip:"Vid farledsarbeten.",v:3,rare:true},
-    {n:"Lotsbåt",fi:"Luotsivene",tip:"Snabb, möter stora fartyg.",v:3,rare:true},
-    {n:"Sjöbevakning",fi:"Merivartiosto",tip:"Gränsbevakningens båt.",v:3,rare:true},
-    {n:"Marinfartyg",fi:"Sota-alus",tip:"Grå, ev. vid Pansio/Åbo.",v:4,rare:true},
-    {n:"Isbrytare",fi:"Jäänmurtaja",tip:"Mest vintertid — sällsynt nu.",v:5,rare:true},
-    {n:"Skuta",fi:"Purjelaiva",tip:"Riggad träsegelfartyg.",v:5,rare:true},
-    {n:"Kryssningsfartyg",fi:"Risteilyalus",tip:"Vid horisonten mot Stockholm.",v:3,rare:true},
-  ]},
-  seabirds:{label:"Sjöfåglar",icon:"duck",items:[
-    {n:"Gräsand",fi:"Sinisorsa",tip:"Hanen grönt huvud.",v:1},
-    {n:"Knölsvan",fi:"Kyhmyjoutsen",tip:"Orange näbb med svart knöl.",v:1},
-    {n:"Ejder",fi:"Haahka",tip:"Hanen svartvit, kring kobbar.",v:2},
-    {n:"Vigg",fi:"Tukkasotka",tip:"Svartvit dykand med tofs.",v:1},
-    {n:"Storskrake",fi:"Isokoskelo",tip:"Lång smal röd näbb.",v:1},
-    {n:"Småskrake",fi:"Tukkakoskelo",tip:"Rufsig tofs, fiskande.",v:2},
-    {n:"Skäggdopping",fi:"Silkkiuikku",tip:"Lång hals, dyker länge.",v:2},
-    {n:"Storskarv",fi:"Merimetso",tip:"Sitter med utbredda vingar.",v:2},
-    {n:"Kanadagås",fi:"Kanadanhanhi",tip:"Stor, svart hals, vit haka.",v:1},
-    {n:"Vitkindad gås",fi:"Valkoposkihanhi",tip:"Stora flockar vår/höst.",v:2},
-    {n:"Grågås",fi:"Merihanhi",tip:"Helt grå, kraftig näbb.",v:2},
-    {n:"Svärta",fi:"Pilkkasiipi",tip:"Mörk dykand, vit vingfläck.",v:3,rare:true},
-    {n:"Storlom",fi:"Kuikka",tip:"Ligger lågt, dyker, klagande rop.",v:4,rare:true},
-    {n:"Smålom",fi:"Kaakkuri",tip:"Uppåtböjd näbb, yttre vatten.",v:4,rare:true},
-  ]},
-  gulls:{label:"Måsar, tärnor & alkor",icon:"gull",items:[
-    {n:"Gråtrut",fi:"Harmaalokki",tip:"Störst av måsarna, ljus rygg.",v:1},
-    {n:"Havstrut",fi:"Merilokki",tip:"Svart rygg, riktigt stor.",v:2},
-    {n:"Fiskmås",fi:"Kalalokki",tip:"Gul näbb, mindre.",v:1},
-    {n:"Skrattmås",fi:"Naurulokki",tip:"Chokladbrunt huvud sommartid.",v:1},
-    {n:"Silltrut",fi:"Selkälokki",tip:"Mörk rygg, gula ben.",v:2},
-    {n:"Fisktärna",fi:"Kalatiira",tip:"Röd näbb m. svart spets, dyker.",v:2},
-    {n:"Silvertärna",fi:"Lapintiira",tip:"Helröd näbb, spetsiga dyk.",v:2},
-    {n:"Skräntärna",fi:"Räyskä",tip:"Störst av tärnor, klarröd näbb.",v:4,rare:true},
-    {n:"Sillgrissla",fi:"Etelänkiisla",tip:"På yttre klippor, upprätt.",v:3,rare:true},
-    {n:"Tordmule",fi:"Ruokki",tip:"Tjock näbb m. vit linje.",v:3,rare:true},
-    {n:"Tobisgrissla",fi:"Riskilä",tip:"Röda fötter, svart kropp.",v:3,rare:true},
-  ]},
-  waders:{label:"Vadare & rovfåglar",icon:"raptor",items:[
-    {n:"Strandskata",fi:"Meriharakka",tip:"Lysande orange näbb, svartvit.",v:2},
-    {n:"Drillsnäppa",fi:"Rantasipi",tip:"Vippar stjärten vid strandkant.",v:2},
-    {n:"Rödbena",fi:"Punajalkaviklo",tip:"Orange ben, gäll vissling.",v:2},
-    {n:"Roskarl",fi:"Karikukko",tip:"Brokig vadare på stenstränder.",v:3,rare:true},
-    {n:"Större strandpipare",fi:"Tylli",tip:"Litet halsband, springer-stannar.",v:3,rare:true},
-    {n:"Fiskgjuse",fi:"Sääksi",tip:"Svävar, dyker fötterna först.",v:4,rare:true},
-    {n:"Havsörn",fi:"Merikotka",tip:"Enormt vingspann — skanna himlen.",v:5,rare:true},
-    {n:"Brun kärrhök",fi:"Ruskosuohaukka",tip:"Lågt över vass, V-vingar.",v:3,rare:true},
-    {n:"Mås på stolpe",fi:"Tolppalokki",tip:"Klassiskt motiv — gratis poäng!",v:1},
-  ]},
-  flora:{label:"Flora & land",icon:"pine",items:[
-    {n:"En (buske)",fi:"Kataja",tip:"Pelarformad, överallt på hällar.",v:1},
-    {n:"Tall på häll",fi:"Kalliomänty",tip:"Vindpinad, krokig.",v:1},
-    {n:"Vass",fi:"Ruoko",tip:"Höga bladvassar i vikar.",v:1},
-    {n:"Blåstång",fi:"Rakkolevä",tip:"Brun tång i strandlinjen.",v:1},
-    {n:"Ljung",fi:"Kanerva",tip:"Lila matta sensommar.",v:2},
-    {n:"Blåklocka",fi:"Kissankello",tip:"På torra ängar.",v:2},
-    {n:"Betesö / får",fi:"Laidun",tip:"Håller landskapet öppet.",v:2},
-    {n:"Röd stuga",fi:"Punainen mökki",tip:"Faluröd — överallt.",v:1},
-    {n:"Strandbastu",fi:"Rantasauna",tip:"Liten stuga vid vattenbrynet.",v:1},
-    {n:"Väderkvarn",fi:"Tuulimylly",tip:"Bevarad på flera öar.",v:3,rare:true},
-    {n:"Kyrktorn",fi:"Kirkontorni",tip:"Nagu, Pargas siluett.",v:2},
-    {n:"Fyr",fi:"Majakka",tip:"Bengtskär är Nordens högsta fyr.",v:3,rare:true},
-    {n:"Kalt klippskär",fi:"Luoto",tip:"Slipad granit utan träd.",v:1},
-    {n:"Fiskodling",fi:"Kalankasvatus",tip:"Flytande kassar i sundet.",v:2},
-  ]},
-  sealife:{label:"Sjöliv & väder",icon:"wave",items:[
-    {n:"Gråsäl",fi:"Halli",tip:"Solar på yttre kobbar.",v:5,rare:true},
-    {n:"Tumlare",fi:"Pyöriäinen",tip:"Mycket sällsynt — livsmål!",v:5,rare:true},
-    {n:"Fiskstim vid ytan",fi:"Kalaparvi",tip:"Krusning + matande fåglar.",v:2},
-    {n:"Maneter",fi:"Meduusat",tip:"Genomskinliga öronmaneter.",v:1},
-    {n:"Kardinalmärke",fi:"Kardinaaliviitta",tip:"Gul/svart — visar säkert vatten.",v:2},
-    {n:"Lateralmärke",fi:"Lateraaliviitta",tip:"Röd babord, grön styrbord.",v:1},
-    {n:"Båk / dagermärke",fi:"Pooki",tip:"Stort byggt sjömärke på ö.",v:3,rare:true},
-    {n:"Vindkraftverk",fi:"Tuulivoimala",tip:"",v:2},
-    {n:"Flaggstång m. vimpel",fi:"Lipputanko",tip:"Vid nästan varje stuga.",v:1},
-    {n:"Regnbåge",fi:"Sateenkaari",tip:"Efter en skur.",v:4,rare:true},
-    {n:"Åskmoln (bymoln)",fi:"Ukkospilvi",tip:"Städformat — håll utkik.",v:3,rare:true},
-    {n:"Solnedgång i havsband",fi:"Auringonlasku",tip:"Sen kväll mot öppna havet.",v:2},
-    {n:"Stjärnklart / Vintergatan",fi:"Linnunrata",tip:"Mörk natt utan månsken.",v:3,rare:true},
-    {n:"Morgondimma",fi:"Aamusumu",tip:"Lugn morgon över sundet.",v:2},
-  ]},
-};
-const SOUNDS=[
-  {n:"Havsörn",fi:"Merikotka",sci:"Haliaeetus-albicilla",call:"Ett gällt, skrattande <b>kli-kli-kli-kli</b> — förvånansvärt högt och pipigt för en så stor fågel."},
-  {n:"Storlom",fi:"Kuikka",sci:"Gavia-arctica",call:"Klagande, jamande <b>aa-oo</b> som bär långt över stilla vatten, ofelbart skärgårdskvällar."},
-  {n:"Storskarv",fi:"Merimetso",sci:"Phalacrocorax-carbo",call:"Djupa, grymtande <b>krora-krora</b> från kolonin — låter nästan som grisar."},
-  {n:"Knölsvan",fi:"Kyhmyjoutsen",sci:"Cygnus-olor",call:"Mest tyst, men vingarna ger ett rytmiskt <b>vin-vin-vin</b> i flykten — hörs på långt håll."},
-  {n:"Ejder",fi:"Haahka",sci:"Somateria-mollissima",call:"Hanens mjuka, förvånade <b>a-OOH-e</b> — ett klassiskt vårljud bland kobbarna."},
-  {n:"Fisktärna",fi:"Kalatiira",sci:"Sterna-hirundo",call:"Skarpt, nedåtgående <b>kee-arr</b> och ettrigt <b>kik-kik</b> vid kolonin."},
-  {n:"Silvertärna",fi:"Lapintiira",sci:"Sterna-paradisaea",call:"Likt fisktärnan men kortare, vassare <b>kii-kii</b> och ett pipigt <b>pii-pii</b>."},
-  {n:"Skräntärna",fi:"Räyskä",sci:"Hydroprogne-caspia",call:"Hest, häftigt kråkliknande <b>kraa-aa</b> — kraftfullt, matchar den stora kroppen."},
-  {n:"Gråtrut",fi:"Harmaalokki",sci:"Larus-argentatus",call:"Det klassiska skrattande <b>kjau-kjau-kjau</b> — själva ljudet av hamn och hav."},
-  {n:"Skrattmås",fi:"Naurulokki",sci:"Chroicocephalus-ridibundus",call:"Sträva, gnälliga <b>krriarr</b> i livliga kolonier — ger arten dess namn."},
-  {n:"Strandskata",fi:"Meriharakka",sci:"Haematopus-ostralegus",call:"Genomträngande, pipande <b>kli-kli-kliip</b> som stegras när den blir störd."},
-  {n:"Fiskgjuse",fi:"Sääksi",sci:"Pandion-haliaetus",call:"Ljusa, visslande <b>pyu-pyu-pyu</b> — mjukare och vekare än man väntar av en rovfågel."},
-];
-const QUIZ=[
-  {q:"Ungefär hur många öar och skär har Skärgårdshavet enligt den vidaste räkningen?",a:["Cirka 5 000","Cirka 50 000","Cirka 500 000"],c:1,e:"Räknar man med de minsta kobbarna och skären landar uppskattningarna på 40 000–50 000 — en av världens tätaste öskärgårdar."},
-  {q:"Varför fortsätter nya skär att stiga ur havet här?",a:["Sjunkande havsnivå","Landhöjning efter istiden","Tidvatten"],c:1,e:"Landet reser sig fortfarande efter inlandsisens tyngd — här cirka 3–5 mm per år, i Kvarken upp mot 9 mm."},
-  {q:"Vad är berggrunden i skärgården mest gjord av?",a:["Kalksten","Granit och gnejs","Sandsten"],c:1,e:"Hård granit och gnejs — därför vinner landhöjningen över erosionen och öarna består."},
-  {q:"Sedan vilket år är Skärgårdshavet ett UNESCO-biosfärområde?",a:["1982","1994","2007"],c:1,e:"Området utsågs 1994. Skärgårdshavets nationalpark ingår i det."},
-  {q:"Vad är ungefär medeldjupet i Skärgårdshavet?",a:["5–10 m","Drygt 20 m","60–80 m"],c:1,e:"Ganska grunt — i snitt runt 23 m, vilket gör havet känsligt för näringsbelastning."},
-  {q:"Vilken är Nordens största rovfågel, med upp till cirka 2,4 m vingbredd?",a:["Havsörn","Fiskgjuse","Brun kärrhök"],c:0,e:"Havsörnen har en betydande häckande stam just i Skärgårdshavet."},
-  {q:"Vad kallas den gula vägfärjan som binder ihop öarna?",a:["Förbindelsefärja","Isbrytare","Lotsbåt"],c:0,e:"Förbindelsefärjorna (yhteysalus) är ofta gratis och en del av vägnätet."},
-  {q:"Vilket sjödäggdjur kan du med tur se sola på yttre kobbar?",a:["Utter","Gråsäl","Bäver"],c:1,e:"Gråsälen är vanligast; den mycket sällsynta tumlaren är skärgårdens stora drömsyn."},
-  {q:"Vad visar ett kardinalmärke (gul/svart prick) för sjöfararen?",a:["Var det är säkert att passera","Var fisket är förbjudet","Var man får ankra"],c:0,e:"Kardinalmärken pekar mot säkert vatten i förhållande till en fara."},
-  {q:"Vilken stad är den traditionella start-/slutpunkten för Skärgårdens ringväg?",a:["Helsingfors","Åbo","Mariehamn"],c:1,e:"Åbo räknas som ringvägens utgångspunkt genom Pargas, Nagu, Korpo m.fl."},
-  {q:"Storskarven sprider ofta ut vingarna sittande. Varför?",a:["För att skrämmas","För att torka fjädrarna","För att kyla sig"],c:1,e:"Skarvens fjädrar är inte helt vattentäta, så den torkar dem efter dyk."},
-  {q:"Vilket är ett klassiskt finländskt sommarljud bland kobbarna om våren?",a:["Ejderhanens 'a-ooh-e'","Påfågelns skrik","Göktytans hammrande"],c:0,e:"Ejderhanens mjuka, nästan förvånade kuttrande hörs vida kring häckkobbarna."},
-];
+/* Scene helpers: every scene is drawn in a 800×300 box; colours come from CSS variables set per destination. */
+const LG=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--${a})"/><stop offset="1" style="stop-color:var(--${b})"/></linearGradient>`;
+const RG=(id,c)=>`<radialGradient id="${id}"><stop offset="0" style="stop-color:var(--${c});stop-opacity:.95"/><stop offset="1" style="stop-color:var(--${c});stop-opacity:0"/></radialGradient>`;
+const F=(v,d,x="")=>`<path style="fill:var(--${v})"${x} d="${d}"/>`;
+const STARS=op=>`<g style="fill:#fff;opacity:${op}">${[[330,40,1.4],[420,22,1.1],[470,70,1.3],[560,34,1],[640,18,1.4],[700,52,1.1],[210,60,1.2],[120,30,1],[760,90,1],[600,84,.9],[280,96,1],[520,108,.9]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g>`;
+const NIGHT="calc(var(--night) * .85)";
 
-const KEY="skargardsspaning.v2";
-const VIEWS=["spana","live","laten","quiz"];
-const ALL=Object.values(GAMES).reduce((a,g)=>a+g.items.length,0);
+const SCENES={
+skargard:u=>`<defs>${LG(u+"S","sky1","sky2")}${LG(u+"W","w1","w2")}${RG(u+"R","glow")}<linearGradient id="${u}B" x1="1" y1="0" x2="0" y2="0"><stop offset="0" style="stop-color:var(--win);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--win);stop-opacity:0"/></linearGradient><symbol id="${u}P" viewBox="0 0 30 50"><path d="M15 0l6.5 12.5H18l7.5 12H21l8.5 14H17V50h-4V38.5H.5l8.5-14H4.5l7.5-12H8.5z"/></symbol></defs>
+<g class="sk"><rect width="800" height="300" fill="url(#${u}S)"/>${STARS("var(--stars)")}
+<circle cx="380" cy="152" r="96" fill="url(#${u}R)"/><circle class="sun" cx="380" cy="152" r="17"/>
+<path class="beam" fill="url(#${u}B)" d="M742 87 676 76v22z"/>
+<path class="far" d="M0 171c40-9 90-12 140-8 35-6 80-7 120 2l14 6zM292 171c22-7 56-9 88 0zM430 171c30-9 72-11 104-4 8 2 15 3 22 4z"/>
+<rect y="169" width="800" height="131" fill="url(#${u}W)"/>
+<path class="mid" d="M436 174c26-17 70-26 122-26 50 0 94 9 132 26z"/>
+<path class="mid2" d="M446 172L452 164L456.1 154L460 164L459 161L463.6 151L468 161L467 159L471.2 146L476 159L474 157L477.8 142L481 157L480 156L483.7 140L487 156L486 154L489.6 140L493 154L492 153L496.3 133L501 153L499 152L502.8 134L507 152L505 150L510.0 127L515 150L513 149L517.7 128L522 149L521 148L526.1 128L532 148L530 147L534.8 125L540 147L538 147L541.9 125L546 147L544 146L548.5 120L553 146L551 146L555.0 121L559 146L557 146L562.2 122L567 146L565 146L569.9 124L574 146L573 146L576.4 123L580 146L579 147L583.6 122L588 147L587 147L590.9 123L595 147L593 148L597.9 125L602 148L601 149L605.8 125L611 149L609 150L613.1 127L617 150L616 151L620.2 128L625 151L623 153L628.0 134L633 153L631 154L636.7 138L642 154L640 156L644.5 137L649 156L647 158L651.1 142L655 158L654 160L657.1 144L661 160L659 162L664.4 147L669 162L668 165L672.9 153L678 165L680 171Z"/>
+<path class="rock2" d="M688 186c16-15 78-19 112-3v3z"/>
+<path class="tower" d="M733 174l3.5-78h11l3.5 78z"/><path class="shade" d="M742 96h5.5l3.5 78H742z"/><path class="band" d="M735.1 126h13.8l.6 15h-15z"/>
+<rect class="dk" x="733" y="92" width="18" height="4" rx="1"/><rect class="lamp" x="737" y="81" width="10" height="11"/><path class="dk" d="M735.5 82a6.5 6 0 0 1 13 0z"/>
+<path class="streak" d="M362 181h36M368 191h24M372 203h16M375 217h10"/>
+<path class="wave" d="M60 206h46M150 228h30M250 196h40M120 262h52M300 246h34M470 236h26M30 286h40"/>
+<path class="sail" d="M521 199V146c12 14 20 31 22 53z"/><path class="sailS" d="M532 160c6 11 10 24 11 39h-11z"/><path class="sail" d="M518 199v-45c-8 12-13 27-15 45z"/><path class="hull" d="M497 200h52l-7 9h-39z"/><path class="wave" d="M504 216h36"/>
+<g transform="translate(0 -18)">
+<path class="rock" d="M540 318c18-58 62-82 120-86 58-4 110 8 140 22v64z"/><path class="rock2" d="M660 232c58-4 110 8 140 22v64H714c-10-40-28-68-54-86z"/><path class="edge" d="M566 268c22-22 54-34 94-36"/>
+<line class="pole" x1="580" y1="256" x2="580" y2="204"/><path class="flag" d="M581 205c11 1 23 4 34 9-12 1-23 0-34-3z"/>
+<rect class="house" x="598" y="224" width="38" height="22"/><path class="dk" d="M594 226l22-16 24 16z"/><rect class="dk" x="624" y="208" width="5" height="10"/>
+<rect class="trim" x="598" y="224" width="2.5" height="22"/><rect class="trim" x="633.5" y="224" width="2.5" height="22"/>
+<rect class="win" x="603" y="229" width="7" height="7"/><rect class="win" x="625" y="229" width="7" height="7"/><rect class="dk" x="613" y="234" width="7" height="12"/>
+<use class="mid2" href="#${u}P" x="642" y="188" width="28" height="46"/>
+</g>
+<path class="gull" d="M748 40c4-4 8-4 11 0 3-4 7-4 11 0M772 60c3-3 6-3 8 0 2-3 5-3 8 0"/></g>`,
+
+lappland:u=>`<defs>${LG(u+"S","sky1","sky2")}${LG(u+"G","snow","snow2")}${RG(u+"R","glow")}<linearGradient id="${u}A" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color:var(--aur1);stop-opacity:.8"/><stop offset=".6" style="stop-color:var(--aur1);stop-opacity:.22"/><stop offset="1" style="stop-color:var(--aur2);stop-opacity:0"/></linearGradient></defs>
+<rect width="800" height="300" fill="url(#${u}S)"/>${STARS(NIGHT)}
+<g style="opacity:var(--night)"><path fill="url(#${u}A)" d="M290 96C370 72 430 106 520 82S690 42 800 64V98C700 80 640 118 540 112S380 106 290 124Z"/><path fill="url(#${u}A)" opacity=".7" d="M460 44C530 22 600 54 680 32S770 16 800 22V46C760 42 700 68 640 64S540 62 460 76Z"/></g>
+<circle cx="330" cy="152" r="110" fill="url(#${u}R)"/>
+<circle cx="330" cy="152" r="15" style="fill:var(--sun);opacity:calc(1 - var(--night))"/><circle cx="742" cy="48" r="9" style="fill:var(--sun);opacity:var(--night)"/>
+${F("fellB","M200 198C270 178 340 158 410 156C470 154 520 172 570 198Z")}
+${F("fell","M420 206C500 184 580 134 680 118C730 112 770 118 800 126V206Z")}
+${F("fell2","M682 118C700 142 716 170 712 206H800V126C770 118 730 112 682 118Z")}
+${F("far","M0 210L0 207L2.6 195.7L5.3 207L4.2 207L6.7 196.8L9.3 207L8.3 207L11.5 199.4L14.7 207L13.4 207L17 197.5L20.5 207L19.1 207L22.5 194.6L25.9 207L24.6 207L27.5 200.9L30.3 207L29.2 207L32.1 196.3L35.1 207L33.9 207L36.7 199.8L39.5 207L38.4 207L42.3 196.4L46.1 207L44.6 207L47.7 194.8L50.9 207L49.6 207L52.6 196.3L55.6 207L54.4 207L57.2 198L60 207L58.9 207L62.6 194.6L66.3 207L64.8 207L68.7 198.3L72.5 207L70.9 207L74.3 198.8L77.7 207L76.3 207L79 197.5L81.8 207L80.7 207L84.4 195.1L88.2 207L86.7 207L90.2 194.3L93.8 207L92.4 207L95.3 199.8L98.2 207L97 207L100.2 199.1L103.4 207L102.1 207L105 198.1L107.8 207L106.6 207L110.1 197.5L113.5 207L112.1 207L115.1 195.1L118.1 207L116.9 207L120.9 197.8L124.8 207L123.3 207L125.9 200.8L128.5 207L127.4 207L131.2 200.7L135.1 207L133.5 207L137.1 197L140.7 207L139.2 207L142.2 195.5L145.2 207L144 207L146.5 200L149 207L148 207L151.2 200.8L154.4 207L153.1 207L156.9 199.3L160.6 207L159.1 207L161.8 200.7L164.5 207L163.4 207L166.9 197.9L170.3 207L169 207L172.4 196.4L175.8 207L174.5 207L178.2 194.3L181.9 207L180.4 207L183.9 199.6L187.5 207L186 207L189.3 199.7L192.5 207L191.2 207L193.7 197.7L196.2 207L195.2 207L198.8 199.7L202.4 207L200.9 207L203.8 198.6L206.7 207L205.6 207L209.1 197.4L212.7 207L211.3 207L214.7 195.7L218.1 207L216.7 207L219.8 195.5L222.9 207L221.7 207L225.5 200.4L229.4 207L227.8 207L231.7 195.9L235.6 207L234.1 207L236.8 197.8L239.5 207L238.4 207L241.8 194.6L245.3 207L243.9 207L247 197L250 207L248.8 207L252.6 195.4L256.4 207L254.9 207L258.8 197.8L262.7 207L261.2 207L264.7 199.6L268.1 207L266.7 207L270.3 195.3L273.9 207L272.5 207L275.9 196L279.4 207L278 207L280.8 194.7L283.7 207L282.5 207L286.5 194.2L290.5 207L288.9 207L292.2 195.5L295.5 207L294.2 207L297.1 194.6L300.1 207L298.9 207L302.7 198.6L306.5 207L305 207L307.6 197.9L310.2 207L309.2 207L312.5 195.6L315.8 207L314.5 207L317.7 200.8L321 207L319.7 207L323.4 200.6L327.1 207L325.6 207L329.3 199.8L333 207L331.5 207L334.5 195.5L337.5 207L336.3 207L339.1 200L341.8 207L340.7 207L344 195.9L347.2 207L345.9 207L349.7 196.2L353.4 207L351.9 207L355.9 197.6L359.8 207L358.2 207L362.1 200.4L366.1 207L364.5 207L367.3 197.3L370.2 207L369 207L372 195.9L374.9 207L373.7 207L377.2 197.3L380.6 207L379.2 207L383 197.1L386.8 207L385.3 207L388.2 198.3L391.2 207L390 207L393.8 194.7L397.6 207L396 207L398.9 195L401.7 207L400.5 207L404.5 197.3L408.5 207L406.9 207L410.2 199.6L413.6 207L412.2 207L415.6 197.5L418.9 207L417.5 207L420.9 200.8L424.4 207L423 207L426.9 197.4L430.9 207L429.3 207L432.4 195.4L435.5 207L434.3 207L437.6 197.6L441 207L439.6 207L443.2 200.5L446.7 207L445.3 207L448.6 198.1L451.9 207L450.6 207L454.5 194.5L458.4 207L456.9 207L459.8 197.7L462.7 207L461.5 207L464.2 198L466.9 207L465.8 207L469.5 194.7L473.3 207L471.8 207L475 198.8L478.2 207L476.9 207L479.7 196.7L482.5 207L481.4 207L485.3 200.1L489.2 207L487.6 207L491.3 200.8L494.9 207L493.5 207L496.3 199.4L499.1 207L497.9 207L501.5 198.7L505 207L500 212L0 212Z")}${F("far","M0 210L0 207L2.6 195.7L5.3 207L4.2 207L6.7 196.8L9.3 207L8.3 207L11.5 199.4L14.7 207L13.4 207L17 197.5L20.5 207L19.1 207L22.5 194.6L25.9 207L24.6 207L27.5 200.9L30.3 207L29.2 207L32.1 196.3L35.1 207L33.9 207L36.7 199.8L39.5 207L38.4 207L42.3 196.4L46.1 207L44.6 207L47.7 194.8L50.9 207L49.6 207L52.6 196.3L55.6 207L54.4 207L57.2 198L60 207L58.9 207L62.6 194.6L66.3 207L64.8 207L68.7 198.3L72.5 207L70.9 207L74.3 198.8L77.7 207L76.3 207L79 197.5L81.8 207L80.7 207L84.4 195.1L88.2 207L86.7 207L90.2 194.3L93.8 207L92.4 207L95.3 199.8L98.2 207L97 207L100.2 199.1L103.4 207L102.1 207L105 198.1L107.8 207L106.6 207L110.1 197.5L113.5 207L112.1 207L115.1 195.1L118.1 207L116.9 207L120.9 197.8L124.8 207L123.3 207L125.9 200.8L128.5 207L127.4 207L131.2 200.7L135.1 207L133.5 207L137.1 197L140.7 207L139.2 207L142.2 195.5L145.2 207L144 207L146.5 200L149 207L148 207L151.2 200.8L154.4 207L153.1 207L156.9 199.3L160.6 207L159.1 207L161.8 200.7L164.5 207L163.4 207L166.9 197.9L170.3 207L169 207L172.4 196.4L175.8 207L174.5 207L178.2 194.3L181.9 207L180.4 207L183.9 199.6L187.5 207L186 207L189.3 199.7L192.5 207L191.2 207L193.7 197.7L196.2 207L195.2 207L198.8 199.7L202.4 207L200.9 207L203.8 198.6L206.7 207L205.6 207L209.1 197.4L212.7 207L211.3 207L214.7 195.7L218.1 207L216.7 207L219.8 195.5L222.9 207L221.7 207L225.5 200.4L229.4 207L227.8 207L231.7 195.9L235.6 207L234.1 207L236.8 197.8L239.5 207L238.4 207L241.8 194.6L245.3 207L243.9 207L247 197L250 207L248.8 207L252.6 195.4L256.4 207L254.9 207L258.8 197.8L262.7 207L261.2 207L264.7 199.6L268.1 207L266.7 207L270.3 195.3L273.9 207L272.5 207L275.9 196L279.4 207L278 207L280.8 194.7L283.7 207L282.5 207L286.5 194.2L290.5 207L288.9 207L292.2 195.5L295.5 207L294.2 207L297.1 194.6L300.1 207L298.9 207L302.7 198.6L306.5 207L305 207L307.6 197.9L310.2 207L309.2 207L312.5 195.6L315.8 207L314.5 207L317.7 200.8L321 207L319.7 207L323.4 200.6L327.1 207L325.6 207L329.3 199.8L333 207L331.5 207L334.5 195.5L337.5 207L336.3 207L339.1 200L341.8 207L340.7 207L344 195.9L347.2 207L345.9 207L349.7 196.2L353.4 207L351.9 207L355.9 197.6L359.8 207L358.2 207L362.1 200.4L366.1 207L364.5 207L367.3 197.3L370.2 207L369 207L372 195.9L374.9 207L373.7 207L377.2 197.3L380.6 207L379.2 207L383 197.1L386.8 207L385.3 207L388.2 198.3L391.2 207L390 207L393.8 194.7L397.6 207L396 207L398.9 195L401.7 207L400.5 207L404.5 197.3L408.5 207L406.9 207L410.2 199.6L413.6 207L412.2 207L415.6 197.5L418.9 207L417.5 207L420.9 200.8L424.4 207L423 207L426.9 197.4L430.9 207L429.3 207L432.4 195.4L435.5 207L434.3 207L437.6 197.6L441 207L439.6 207L443.2 200.5L446.7 207L445.3 207L448.6 198.1L451.9 207L450.6 207L454.5 194.5L458.4 207L456.9 207L459.8 197.7L462.7 207L461.5 207L464.2 198L466.9 207L465.8 207L469.5 194.7L473.3 207L471.8 207L475 198.8L478.2 207L476.9 207L479.7 196.7L482.5 207L481.4 207L485.3 200.1L489.2 207L487.6 207L491.3 200.8L494.9 207L493.5 207L496.3 199.4L499.1 207L497.9 207L501.5 198.7L505 207L500 212L0 212Z",' transform="translate(430 -4)"')}
+<path fill="url(#${u}G)" d="M0 210C200 204 500 202 800 208V300H0Z"/>
+<g style="fill:none;stroke:var(--lift);stroke-width:1.4;stroke-linecap:round"><path d="M566 204 706 112"/><path d="M612.7 173.3v15M608.7 173.3h8M659.3 142.7v14M655.3 142.7h8"/><path d="M587 190.2v7m-3 0h6m-6 0v-3M624.8 165.4v7m-3 0h6m-6 0v-3M647.2 150.6v7m-3 0h6m-6 0v-3M685 125.8v7m-3 0h6m-6 0v-3"/></g>
+${F("lift","M556 200h14v9h-14zM700 108h13v9h-13z")}
+${F("tyk","M599.5 262Q597.8 257.9 600.3 253.7Q600.5 249.6 603 245.4Q600.5 241.3 603 237.1Q603.6 233 606.1 228.9Q604.3 224.7 606.8 220.6Q606.7 216.4 609.2 212.3Q609 208.1 611.5 204Q617.3 216.4 614.8 212.3Q619.7 224.7 617.2 220.6Q620.4 233 617.9 228.9Q623.5 241.3 621 237.1Q623.5 249.6 621 245.4Q626.2 257.9 623.7 253.7Q627 266.1 624.5 262ZM623.9 270Q622.3 264.4 624.8 258.9Q624.2 253.3 626.7 247.7Q626.5 242.1 629 236.6Q627.9 231 630.4 225.4Q630.7 219.9 633.2 214.3Q632.5 208.7 635 203.1Q636.9 197.6 639.4 192Q647.5 208.7 645 203.1Q649.3 219.9 646.8 214.3Q652.1 231 649.6 225.4Q653.5 242.1 651 236.6Q655.8 253.3 653.3 247.7Q657.7 264.4 655.2 258.9Q658.6 275.6 656.1 270ZM657.1 258Q654 254.3 656.5 250.6Q655.6 246.9 658.1 243.1Q658.7 239.4 661.2 235.7Q659.9 232 662.4 228.3Q660.2 224.6 662.7 220.9Q662.9 217.1 665.4 213.4Q665.3 209.7 667.8 206Q673.1 217.1 670.6 213.4Q675.8 224.6 673.3 220.9Q676.1 232 673.6 228.3Q677.3 239.4 674.8 235.7Q680.4 246.9 677.9 243.1Q682 254.3 679.5 250.6Q681.4 261.7 678.9 258ZM688.8 272Q687.9 265.9 690.4 259.7Q688.9 253.6 691.4 247.4Q690.6 241.3 693.1 235.1Q692.8 229 695.3 222.9Q697.3 216.7 699.8 210.6Q699 204.4 701.5 198.3Q701.7 192.1 704.2 186Q713 204.4 710.5 198.3Q714.7 216.7 712.2 210.6Q719.2 229 716.7 222.9Q721.4 241.3 718.9 235.1Q723.1 253.6 720.6 247.4Q724.1 265.9 721.6 259.7Q725.7 278.1 723.2 272ZM727.9 262Q727 257.4 729.5 252.9Q728.5 248.3 731 243.7Q731.2 239.1 733.7 234.6Q732.8 230 735.3 225.4Q734.6 220.9 737.1 216.3Q735 211.7 737.5 207.1Q737.1 202.6 739.6 198Q749 211.7 746.5 207.1Q749.4 220.9 746.9 216.3Q751.2 230 748.7 225.4Q752.8 239.1 750.3 234.6Q755.5 248.3 753 243.7Q757 257.4 754.5 252.9Q758.6 266.6 756.1 262ZM759.2 270Q758.3 264.3 760.8 258.6Q760.2 252.9 762.7 247.1Q762.5 241.4 765 235.7Q764.3 230 766.8 224.3Q768 218.6 770.5 212.9Q768.8 207.1 771.3 201.4Q771.5 195.7 774 190Q783.2 207.1 780.7 201.4Q784 218.6 781.5 212.9Q787.7 230 785.2 224.3Q789.5 241.4 787 235.7Q791.8 252.9 789.3 247.1Q793.7 264.3 791.2 258.6Q795.3 275.7 792.8 270Z")}${F("tykS","M612 262L624.5 262L623.7 253.7L621 245.4L621 237.1L617.9 228.9L617.2 220.6L614.8 212.3L612 204ZM640 270L656.1 270L655.2 258.9L653.3 247.7L651 236.6L649.6 225.4L646.8 214.3L645 203.1L640 192ZM668 258L678.9 258L679.5 250.6L677.9 243.1L674.8 235.7L673.6 228.3L673.3 220.9L670.6 213.4L668 206ZM706 272L723.2 272L721.6 259.7L720.6 247.4L718.9 235.1L716.7 222.9L712.2 210.6L710.5 198.3L706 186ZM742 262L756.1 262L754.5 252.9L753 243.7L750.3 234.6L748.7 225.4L746.9 216.3L746.5 207.1L742 198ZM776 270L792.8 270L791.2 258.6L789.3 247.1L787 235.7L785.2 224.3L781.5 212.9L780.7 201.4L776 190Z",' opacity=".55"')}${F("tykG","M615 236.4l3 -2l2 3l-3 2zM614.9 241.3l3 -2l2 3l-3 2zM613.1 236.4l3 -2l2 3l-3 2zM647.6 226.5l3 -2l2 3l-3 2zM643 219.6l3 -2l2 3l-3 2zM648.6 244.8l3 -2l2 3l-3 2zM670.6 226.4l3 -2l2 3l-3 2zM668.8 227.6l3 -2l2 3l-3 2zM672.3 238.7l3 -2l2 3l-3 2zM713.1 235.3l3 -2l2 3l-3 2zM706.7 250.2l3 -2l2 3l-3 2zM706.4 254.1l3 -2l2 3l-3 2zM742.7 219.8l3 -2l2 3l-3 2zM749.3 250.2l3 -2l2 3l-3 2zM747.9 236.1l3 -2l2 3l-3 2zM780.4 250l3 -2l2 3l-3 2zM779.9 225.5l3 -2l2 3l-3 2zM777.6 249.4l3 -2l2 3l-3 2z",' opacity=".5"')}
+<path style="fill:none;stroke:var(--track);stroke-width:1.6;stroke-linecap:round" d="M300 300C340 276 400 256 470 246M310 300C350 278 408 259 476 249"/>
+${F("kota","M486 240 511 198 536 240Z")}${F("kotaS","M511 198 536 240H511Z")}
+<path style="fill:none;stroke:var(--kotaS);stroke-width:1.6;stroke-linecap:round" d="M507 203 502 191M515 203 520 191M511 199V189"/>
+${F("door","M505 240v-11a6 6 0 0 1 12 0v11z")}
+<path style="fill:none;stroke:var(--smoke);stroke-width:3;stroke-linecap:round;opacity:.5" d="M512 186C506 178 518 172 512 164S518 152 514 144"/>
+<g transform="translate(392 238)">${F("deer","M10 -27C16 -30 32 -30 40 -27.5C45 -26 47 -22 46 -18L45.5 0H43L42.5 -13H40.5L40 0H37.5L37 -14C30 -12 20 -12 15 -14L14.5 0H12L11.5 -13H10L9.5 0H7L7 -17C5 -20 4 -24 3.5 -28L0 -31L-6.5 -30.5C-8 -30.5 -8.5 -32 -7.5 -33L-2 -36C1 -37.5 3 -36 5 -33C7 -30 8 -28 10 -27Z")}<path style="fill:none;stroke:var(--deer);stroke-width:1.6;stroke-linecap:round" d="M-1 -36.5C-2 -42 0 -47 4 -50M.5 -45-4 -47.5M-.5 -41-4.5 -42.5M1.5 -37C1 -42 4 -46 8 -48M5 -44.5 9 -43"/></g>`,
+
+paris:u=>`<defs>${LG(u+"S","sky1","sky2")}${LG(u+"W","river1","river2")}${RG(u+"R","glow")}</defs>
+<rect width="800" height="300" fill="url(#${u}S)"/>${STARS(NIGHT)}
+<circle cx="430" cy="144" r="104" fill="url(#${u}R)"/><circle cx="430" cy="144" r="16" style="fill:var(--sun)"/>
+${F("far","M0 205L0 171L4 162.3L19.1 162.3L19.1 153.9L24.1 153.9L24.1 162.3L12.7 162.3L12.7 154.1L17.7 154.1L17.7 162.3L42.7 162.3L46.7 171L46.7 169.3L50.7 163.5L62.3 163.5L62.3 158.1L67.3 158.1L67.3 163.5L75.2 163.5L75.2 155.7L80.2 155.7L80.2 163.5L90 163.5L94 169.3L94 180.5L98 171.6L110.2 171.6L110.2 163.3L115.2 163.3L115.2 171.6L125.2 171.6L129.2 180.5L129.2 159.3L133.2 150.8L147.9 150.8L147.9 144.5L152.9 144.5L152.9 150.8L160.9 150.8L164.9 159.3L164.9 160.2L168.9 154.3L187.2 154.3L187.2 146.6L192.2 146.6L192.2 154.3L186 154.3L186 148.2L191 148.2L191 154.3L211.5 154.3L215.5 160.2L215.5 180.3L219.5 171.9L236.1 171.9L236.1 166L241.1 166L241.1 171.9L235 171.9L235 166.6L240 166.6L240 171.9L273.4 171.9L277.4 180.3L277.4 167.2L281.4 158.8L287.6 158.8L287.6 153.7L292.6 153.7L292.6 158.8L308.3 158.8L308.3 153L313.3 153L313.3 158.8L328.9 158.8L332.9 167.2L332.9 157.7L336.9 151.2L356.8 151.2L356.8 143.9L361.8 143.9L361.8 151.2L348.4 151.2L348.4 143.5L353.4 143.5L353.4 151.2L388.8 151.2L392.8 157.7L392.8 161.9L396.8 156.8L417.1 156.8L417.1 151.4L422.1 151.4L422.1 156.8L406.1 156.8L406.1 151.4L411.1 151.4L411.1 156.8L432.3 156.8L436.3 161.9L436.3 173.2L440.3 167.5L450.4 167.5L450.4 161.8L455.4 161.8L455.4 167.5L467.9 167.5L471.9 173.2L471.9 160.5L475.9 152.9L492.8 152.9L492.8 143.9L497.8 143.9L497.8 152.9L522.4 152.9L526.4 160.5L526.4 177.9L530.4 169L546.4 169L546.4 163.9L551.4 163.9L551.4 169L536.7 169L536.7 160L541.7 160L541.7 169L556.4 169L560.4 177.9L560.4 167.9L564.4 162.7L574.6 162.7L574.6 156.7L579.6 156.7L579.6 162.7L607.3 162.7L611.3 167.9L611.3 163.4L615.3 157.2L621.8 157.2L621.8 151.4L626.8 151.4L626.8 157.2L662.9 157.2L666.9 163.4L666.9 156.8L670.9 150.3L678.7 150.3L678.7 143L683.7 143L683.7 150.3L699.8 150.3L699.8 144.8L704.8 144.8L704.8 150.3L714.8 150.3L718.8 156.8L718.8 170L722.8 163.8L745.4 163.8L745.4 157.8L750.4 157.8L750.4 163.8L759.6 163.8L763.6 170L763.6 175L767.6 166.3L783.5 166.3L783.5 159.7L788.5 159.7L788.5 166.3L798.9 166.3L802.9 175L802.9 156.9L806.9 151.7L811.9 151.7L811.9 142.9L816.9 142.9L816.9 151.7L846.4 151.7L850.4 156.9L850.4 205Z",' transform="translate(0 -10)"')}
+<g transform="translate(706 206) scale(.86)">${F("eif","M-1.2 -202H1.2V-188L3.5 -186V-180L5 -178L10 -113H15V-106H12Q16 -80 24 -63H31V-56H27Q30 -20 50 0H34C30 -22 16 -36 0 -36C-16 -36 -30 -22 -34 0H-50Q-30 -20 -27 -56H-31V-63H-24Q-16 -80 -12 -106H-15V-113H-10L-5 -178L-3.5 -180V-186L-1.2 -188Z")}<g class="spark" style="fill:#fff;opacity:var(--night)">${[[0,-172],[-3,-150],[4,-136],[-6,-122],[8,-98],[-11,-88],[14,-76],[-18,-66],[22,-48],[-25,-40],[30,-24],[-34,-14],[2,-110]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.7"/>`).join("")}</g></g>
+<g transform="translate(0 -46)">${F("fac","M-10 252V218.7H42.7V252ZM42.7 252V216.9H111.7V252ZM111.7 252V218.2H162.7V252ZM162.7 252V218.5H215V252ZM215 252V213.7H278.2V252ZM278.2 252V206.4H330V252ZM330 252V206.8H388.4V252ZM388.4 252V215.8H444.8V252ZM444.8 252V225H500.9V252ZM500.9 252V219.8H565.3V252ZM565.3 252V205.7H615.2V252ZM615.2 252V221.5H686.7V252ZM686.7 252V218.4H733.3V252ZM733.3 252V214.7H799.8V252ZM799.8 252V217.8H847.9V252Z")}${F("roof","M-11 218.7L-5 208.7H37.7L43.7 218.7ZM41.7 216.9L47.7 206.7H106.7L112.7 216.9ZM110.7 218.2L116.7 209H157.7L163.7 218.2ZM161.7 218.5L167.7 206.1H210L216 218.5ZM214 213.7L220 201H273.2L279.2 213.7ZM277.2 206.4L283.2 196.3H325L331 206.4ZM329 206.8L335 197.1H383.4L389.4 206.8ZM387.4 215.8L393.4 206.3H439.8L445.8 215.8ZM443.8 225L449.8 212H495.9L501.9 225ZM499.9 219.8L505.9 208.4H560.3L566.3 219.8ZM564.3 205.7L570.3 196.6H610.2L616.2 205.7ZM614.2 221.5L620.2 208.6H681.7L687.7 221.5ZM685.7 218.4L691.7 207.5H728.3L734.3 218.4ZM732.3 214.7L738.3 201.7H794.8L800.8 214.7ZM798.8 217.8L804.8 205.8H842.9L848.9 217.8Z")}${F("win","M-1 217.7V212.7h5V217.7ZM17 217.7V212.7h5V217.7ZM-0.2 223.7h5v7h-5ZM10.8 223.7h5v7h-5ZM21.8 223.7h5v7h-5ZM-0.2 234.7h5v7h-5ZM10.8 234.7h5v7h-5ZM21.8 234.7h5v7h-5ZM51.7 215.9V210.7h5V215.9ZM69.7 215.9V210.7h5V215.9ZM87.7 215.9V210.7h5V215.9ZM49.7 221.9h5v7h-5ZM60.7 221.9h5v7h-5ZM71.7 221.9h5v7h-5ZM82.7 221.9h5v7h-5ZM93.7 221.9h5v7h-5ZM49.7 232.9h5v7h-5ZM60.7 232.9h5v7h-5ZM71.7 232.9h5v7h-5ZM82.7 232.9h5v7h-5ZM93.7 232.9h5v7h-5ZM120.7 217.2V213h5V217.2ZM138.7 217.2V213h5V217.2ZM120.7 223.2h5v7h-5ZM131.7 223.2h5v7h-5ZM142.7 223.2h5v7h-5ZM120.7 234.2h5v7h-5ZM131.7 234.2h5v7h-5ZM142.7 234.2h5v7h-5ZM171.7 217.5V210.1h5V217.5ZM189.7 217.5V210.1h5V217.5ZM172.3 223.5h5v7h-5ZM183.3 223.5h5v7h-5ZM194.3 223.5h5v7h-5ZM172.3 234.5h5v7h-5ZM183.3 234.5h5v7h-5ZM194.3 234.5h5v7h-5ZM224 212.7V205h5V212.7ZM242 212.7V205h5V212.7ZM260 212.7V205h5V212.7ZM224.6 218.7h5v7h-5ZM235.6 218.7h5v7h-5ZM246.6 218.7h5v7h-5ZM257.6 218.7h5v7h-5ZM224.6 229.7h5v7h-5ZM235.6 229.7h5v7h-5ZM246.6 229.7h5v7h-5ZM257.6 229.7h5v7h-5ZM224.6 240.7h5v7h-5ZM235.6 240.7h5v7h-5ZM246.6 240.7h5v7h-5ZM257.6 240.7h5v7h-5ZM287.2 205.4V200.3h5V205.4ZM305.2 205.4V200.3h5V205.4ZM287.6 211.4h5v7h-5ZM298.6 211.4h5v7h-5ZM309.6 211.4h5v7h-5ZM287.6 222.4h5v7h-5ZM298.6 222.4h5v7h-5ZM309.6 222.4h5v7h-5ZM287.6 233.4h5v7h-5ZM298.6 233.4h5v7h-5ZM309.6 233.4h5v7h-5ZM339 205.8V201.1h5V205.8ZM357 205.8V201.1h5V205.8ZM375 205.8V201.1h5V205.8ZM337.2 211.8h5v7h-5ZM348.2 211.8h5v7h-5ZM359.2 211.8h5v7h-5ZM370.2 211.8h5v7h-5ZM337.2 222.8h5v7h-5ZM348.2 222.8h5v7h-5ZM359.2 222.8h5v7h-5ZM370.2 222.8h5v7h-5ZM337.2 233.8h5v7h-5ZM348.2 233.8h5v7h-5ZM359.2 233.8h5v7h-5ZM370.2 233.8h5v7h-5ZM397.4 214.8V210.3h5V214.8ZM415.4 214.8V210.3h5V214.8ZM394.6 220.8h5v7h-5ZM405.6 220.8h5v7h-5ZM416.6 220.8h5v7h-5ZM427.6 220.8h5v7h-5ZM394.6 231.8h5v7h-5ZM405.6 231.8h5v7h-5ZM416.6 231.8h5v7h-5ZM427.6 231.8h5v7h-5ZM394.6 242.8h5v7h-5ZM405.6 242.8h5v7h-5ZM416.6 242.8h5v7h-5ZM427.6 242.8h5v7h-5ZM453.8 224V216h5V224ZM471.8 224V216h5V224ZM450.8 230h5v7h-5ZM461.8 230h5v7h-5ZM472.8 230h5v7h-5ZM483.8 230h5v7h-5ZM450.8 241h5v7h-5ZM461.8 241h5v7h-5ZM472.8 241h5v7h-5ZM483.8 241h5v7h-5ZM509.9 218.8V212.4h5V218.8ZM527.9 218.8V212.4h5V218.8ZM545.9 218.8V212.4h5V218.8ZM511.1 224.8h5v7h-5ZM522.1 224.8h5v7h-5ZM533.1 224.8h5v7h-5ZM544.1 224.8h5v7h-5ZM511.1 235.8h5v7h-5ZM522.1 235.8h5v7h-5ZM533.1 235.8h5v7h-5ZM544.1 235.8h5v7h-5ZM574.3 204.7V200.6h5V204.7ZM592.3 204.7V200.6h5V204.7ZM573.8 210.7h5v7h-5ZM584.8 210.7h5v7h-5ZM595.8 210.7h5v7h-5ZM573.8 221.7h5v7h-5ZM584.8 221.7h5v7h-5ZM595.8 221.7h5v7h-5ZM573.8 232.7h5v7h-5ZM584.8 232.7h5v7h-5ZM595.8 232.7h5v7h-5ZM624.2 220.5V212.6h5V220.5ZM642.2 220.5V212.6h5V220.5ZM660.2 220.5V212.6h5V220.5ZM623.5 226.5h5v7h-5ZM634.5 226.5h5v7h-5ZM645.5 226.5h5v7h-5ZM656.5 226.5h5v7h-5ZM667.5 226.5h5v7h-5ZM623.5 237.5h5v7h-5ZM634.5 237.5h5v7h-5ZM645.5 237.5h5v7h-5ZM656.5 237.5h5v7h-5ZM667.5 237.5h5v7h-5ZM695.7 217.4V211.5h5V217.4ZM713.7 217.4V211.5h5V217.4ZM693.5 223.4h5v7h-5ZM704.5 223.4h5v7h-5ZM715.5 223.4h5v7h-5ZM693.5 234.4h5v7h-5ZM704.5 234.4h5v7h-5ZM715.5 234.4h5v7h-5ZM742.3 213.7V205.7h5V213.7ZM760.3 213.7V205.7h5V213.7ZM778.3 213.7V205.7h5V213.7ZM739 219.7h5v7h-5ZM750 219.7h5v7h-5ZM761 219.7h5v7h-5ZM772 219.7h5v7h-5ZM783 219.7h5v7h-5ZM739 230.7h5v7h-5ZM750 230.7h5v7h-5ZM761 230.7h5v7h-5ZM772 230.7h5v7h-5ZM783 230.7h5v7h-5ZM739 241.7h5v7h-5ZM750 241.7h5v7h-5ZM761 241.7h5v7h-5ZM772 241.7h5v7h-5ZM783 241.7h5v7h-5ZM808.8 216.8V209.8h5V216.8ZM826.8 216.8V209.8h5V216.8ZM807.3 222.8h5v7h-5ZM818.3 222.8h5v7h-5ZM829.3 222.8h5v7h-5ZM807.3 233.8h5v7h-5ZM818.3 233.8h5v7h-5ZM829.3 233.8h5v7h-5Z")}</g>
+${F("tree","M289.9 240a10.1 8.5 0 1 1 20.1 0a10.1 8.5 0 1 1 -20.1 0ZM308.6 239.4a11.6 9.8 0 1 1 23.1 0a11.6 9.8 0 1 1 -23.1 0ZM335.7 239.7a10.8 9.2 0 1 1 21.6 0a10.8 9.2 0 1 1 -21.6 0ZM362.9 239.8a10.5 8.9 0 1 1 21 0a10.5 8.9 0 1 1 -21 0ZM386.3 239.8a10.4 8.8 0 1 1 20.8 0a10.4 8.8 0 1 1 -20.8 0ZM408.8 239.2a11.9 10.1 0 1 1 23.9 0a11.9 10.1 0 1 1 -23.9 0ZM438.1 240.4a9 7.7 0 1 1 18.1 0a9 7.7 0 1 1 -18.1 0ZM463.4 239.6a11 9.3 0 1 1 22 0a11 9.3 0 1 1 -22 0ZM489.4 239.5a11.3 9.6 0 1 1 22.5 0a11.3 9.6 0 1 1 -22.5 0ZM512.3 239.4a11.6 9.8 0 1 1 23.2 0a11.6 9.8 0 1 1 -23.2 0ZM540.2 239.7a10.8 9.2 0 1 1 21.6 0a10.8 9.2 0 1 1 -21.6 0ZM566 239.6a11.1 9.4 0 1 1 22.1 0a11.1 9.4 0 1 1 -22.1 0ZM589.4 239.6a10.9 9.3 0 1 1 21.8 0a10.9 9.3 0 1 1 -21.8 0ZM611.5 240.3a9.4 8 0 1 1 18.7 0a9.4 8 0 1 1 -18.7 0ZM636.6 240.8a8 6.8 0 1 1 16.1 0a8 6.8 0 1 1 -16.1 0ZM656.9 239.8a10.6 9 0 1 1 21.1 0a10.6 9 0 1 1 -21.1 0ZM683.5 240.4a8.9 7.6 0 1 1 17.9 0a8.9 7.6 0 1 1 -17.9 0ZM709.4 239.7a10.7 9.1 0 1 1 21.3 0a10.7 9.1 0 1 1 -21.3 0ZM732.1 239.7a10.6 9 0 1 1 21.3 0a10.6 9 0 1 1 -21.3 0ZM757.2 239.9a10.1 8.6 0 1 1 20.3 0a10.1 8.6 0 1 1 -20.3 0ZM778.4 239.2a12 10.2 0 1 1 24 0a12 10.2 0 1 1 -24 0ZM804.7 239.7a10.8 9.2 0 1 1 21.6 0a10.8 9.2 0 1 1 -21.6 0Z",' transform="translate(0 -40)"')}
+${F("quay","M0 204H800V210H0Z")}
+<rect y="210" width="800" height="90" fill="url(#${u}W)"/>
+<path class="streak" d="M412 220h36M418 231h24M422 242h16"/>
+<path class="wave" d="M40 236h40M140 258h30M210 224h24M470 266h30M640 252h36M760 270h28"/>
+${F("bridgeS","M516 203H764V207H516Z")}
+<path style="fill:var(--bridge)" fill-rule="evenodd" d="M520 207H760V226H520ZM535 226V220Q535 213 565 213Q595 213 595 220V226ZM610 226V220Q610 213 640 213Q670 213 670 220V226ZM685 226V220Q685 213 715 213Q745 213 745 220V226Z"/>
+<path style="fill:#000;opacity:.12" d="M520 226H760V231H520Z"/>
+<g style="fill:var(--lamp);opacity:var(--night)">${[527,551,575,599,623,647,671,695,719,743].map(x=>`<circle cx="${x}" cy="205" r="1.4"/>`).join("")}</g>
+${F("boatW","M300 236V229H378L384 236Z")}${F("boat","M288 236H392L386 244H296Z")}
+<path style="fill:none;stroke:var(--boat);stroke-width:1.5" d="M299 229H379"/><path style="fill:none;stroke:var(--boat);stroke-width:.8;opacity:.5" d="M313 230v5M326 230v5M339 230v5M352 230v5M365 230v5"/>
+<path class="wave" d="M394 240h20M398 245h12"/>`,
+
+roma:u=>`<defs>${LG(u+"S","sky1","sky2")}${LG(u+"P","plaza","plaza2")}${RG(u+"R","glow")}</defs>
+<rect width="800" height="300" fill="url(#${u}S)"/>${STARS(NIGHT)}
+<circle cx="512" cy="160" r="120" fill="url(#${u}R)"/><circle cx="512" cy="160" r="18" style="fill:var(--sun)"/>
+${F("hill","M0 196C90 182 170 180 250 186C330 192 390 184 470 188C550 192 640 186 800 192V240H0Z")}
+${F("dome","M404 198V184H476V198ZM408 185C408 159 422 148 440 146C458 148 472 159 472 185ZM435 147V139H445V147ZM433.5 139.5 440 134 446.5 139.5Z")}
+${F("domeS","M440 146C458 148 472 159 472 185H440Z")}
+<path style="fill:none;stroke:var(--domeS);stroke-width:1.6" d="M412 186v11M422 186v11M432 186v11M448 186v11M458 186v11M468 186v11"/>
+<path style="fill:none;stroke:var(--trunk);stroke-width:3;stroke-linecap:round" d="M343 214C342 204 343 194 345 184"/>
+${F("pine","M304 186C300 180 308 172 318 172C322 164 336 162 344 167C352 161 368 163 372 171C382 171 388 180 382 186Z")}
+${F("cyp","M384 214C378 196 379 172 384 152C389 172 390 196 384 214ZM396 214C391 200 392 180 396 164C400 180 401 200 396 214Z")}
+${F("col","M556 236L556 214L561 206L566 207L570 199L590 199L590 186L596 178L601 180L606 166L624 166L624 152L631 146L636 148L642 136L660 133L668 128L676 131L690 124L690 108L800 108L800 236Z")}${F("colH","M575 231V210.2A6.2 6.2 0 0 1 587.4 210.2V231ZM595 231V210.2A6.2 6.2 0 0 1 607.4 210.2V231ZM615 231V210.2A6.2 6.2 0 0 1 627.4 210.2V231ZM635 231V210.2A6.2 6.2 0 0 1 647.4 210.2V231ZM655 231V210.2A6.2 6.2 0 0 1 667.4 210.2V231ZM675 231V210.2A6.2 6.2 0 0 1 687.4 210.2V231ZM695 231V210.2A6.2 6.2 0 0 1 707.4 210.2V231ZM715 231V210.2A6.2 6.2 0 0 1 727.4 210.2V231ZM735 231V210.2A6.2 6.2 0 0 1 747.4 210.2V231ZM755 231V210.2A6.2 6.2 0 0 1 767.4 210.2V231ZM775 231V210.2A6.2 6.2 0 0 1 787.4 210.2V231ZM605 193V176.2A6.2 6.2 0 0 1 617.4 176.2V193ZM625 193V176.2A6.2 6.2 0 0 1 637.4 176.2V193ZM645 193V176.2A6.2 6.2 0 0 1 657.4 176.2V193ZM665 193V176.2A6.2 6.2 0 0 1 677.4 176.2V193ZM685 193V176.2A6.2 6.2 0 0 1 697.4 176.2V193ZM705 193V176.2A6.2 6.2 0 0 1 717.4 176.2V193ZM725 193V176.2A6.2 6.2 0 0 1 737.4 176.2V193ZM745 193V176.2A6.2 6.2 0 0 1 757.4 176.2V193ZM765 193V176.2A6.2 6.2 0 0 1 777.4 176.2V193ZM785 193V176.2A6.2 6.2 0 0 1 797.4 176.2V193ZM647 159V144.2A6.2 6.2 0 0 1 659.4 144.2V159ZM667 159V144.2A6.2 6.2 0 0 1 679.4 144.2V159ZM687 159V144.2A6.2 6.2 0 0 1 699.4 144.2V159ZM707 159V144.2A6.2 6.2 0 0 1 719.4 144.2V159ZM727 159V144.2A6.2 6.2 0 0 1 739.4 144.2V159ZM747 159V144.2A6.2 6.2 0 0 1 759.4 144.2V159ZM767 159V144.2A6.2 6.2 0 0 1 779.4 144.2V159ZM787 159V144.2A6.2 6.2 0 0 1 799.4 144.2V159ZM703 125h7v-8h-7ZM723 125h7v-8h-7ZM743 125h7v-8h-7ZM763 125h7v-8h-7ZM783 125h7v-8h-7Z")}
+<path style="fill:none;stroke:var(--colS);stroke-width:2" d="M572 199H800M608 166H800M654 134H800"/>
+<path style="fill:#000;opacity:.1" d="M740 108H800V236H762C754 190 748 150 740 108Z"/>
+<rect y="236" width="800" height="64" fill="url(#${u}P)"/>
+<path style="fill:none;stroke:var(--plaza2);stroke-width:1.5" d="M0 270H800M0 286H800"/>
+<g transform="translate(0 -40)">${F("fac","M-6 300V260.2H68.6V300ZM66.6 300V264.1H137.6V300ZM135.6 300V263.8H202.9V300ZM200.9 300V261.4H259.1V300ZM257.1 300V257.7H320.5V300ZM318.5 300V257.4H382.3V300ZM380.3 300V265.9H446.1V300ZM444.1 300V252.5H512.8V300ZM510.8 300V253.7H574.6V300Z")}${F("roof","M-9 260.2L31.3 249.4L71.6 260.2ZM63.6 264.1L102.1 254.7L140.6 264.1ZM132.6 263.8L169.2 252.3L205.9 263.8ZM197.9 261.4L230 249.9L262.1 261.4ZM254.1 257.7L288.8 248.2L323.5 257.7ZM315.5 257.4L350.4 249.1L385.3 257.4ZM377.3 265.9L413.2 254.3L449.1 265.9ZM441.1 252.5L478.5 241.6L515.8 252.5ZM507.8 253.7L542.7 242.3L577.6 253.7Z")}${F("roofS","M31.3 249.4L71.6 260.2H31.3ZM102.1 254.7L140.6 264.1H102.1ZM169.2 252.3L205.9 263.8H169.2ZM230 249.9L262.1 261.4H230ZM288.8 248.2L323.5 257.7H288.8ZM350.4 249.1L385.3 257.4H350.4ZM413.2 254.3L449.1 265.9H413.2ZM478.5 241.6L515.8 252.5H478.5ZM542.7 242.3L577.6 253.7H542.7Z")}${F("win","M4.3 268.2h6v9h-6ZM18.3 268.2h6v9h-6ZM32.3 268.2h6v9h-6ZM46.3 268.2h6v9h-6ZM4.3 283.2h6v9h-6ZM18.3 283.2h6v9h-6ZM32.3 283.2h6v9h-6ZM46.3 283.2h6v9h-6ZM75.1 272.1h6v9h-6ZM89.1 272.1h6v9h-6ZM103.1 272.1h6v9h-6ZM117.1 272.1h6v9h-6ZM75.1 287.1h6v9h-6ZM89.1 287.1h6v9h-6ZM103.1 287.1h6v9h-6ZM117.1 287.1h6v9h-6ZM149.2 271.8h6v9h-6ZM163.2 271.8h6v9h-6ZM177.2 271.8h6v9h-6ZM149.2 286.8h6v9h-6ZM163.2 286.8h6v9h-6ZM177.2 286.8h6v9h-6ZM210 269.4h6v9h-6ZM224 269.4h6v9h-6ZM238 269.4h6v9h-6ZM210 284.4h6v9h-6ZM224 284.4h6v9h-6ZM238 284.4h6v9h-6ZM268.8 265.7h6v9h-6ZM282.8 265.7h6v9h-6ZM296.8 265.7h6v9h-6ZM268.8 280.7h6v9h-6ZM282.8 280.7h6v9h-6ZM296.8 280.7h6v9h-6ZM330.4 265.4h6v9h-6ZM344.4 265.4h6v9h-6ZM358.4 265.4h6v9h-6ZM330.4 280.4h6v9h-6ZM344.4 280.4h6v9h-6ZM358.4 280.4h6v9h-6ZM393.2 273.9h6v9h-6ZM407.2 273.9h6v9h-6ZM421.2 273.9h6v9h-6ZM393.2 288.9h6v9h-6ZM407.2 288.9h6v9h-6ZM421.2 288.9h6v9h-6ZM451.5 260.5h6v9h-6ZM465.5 260.5h6v9h-6ZM479.5 260.5h6v9h-6ZM493.5 260.5h6v9h-6ZM451.5 275.5h6v9h-6ZM465.5 275.5h6v9h-6ZM479.5 275.5h6v9h-6ZM493.5 275.5h6v9h-6ZM451.5 290.5h6v9h-6ZM465.5 290.5h6v9h-6ZM479.5 290.5h6v9h-6ZM493.5 290.5h6v9h-6ZM522.7 261.7h6v9h-6ZM536.7 261.7h6v9h-6ZM550.7 261.7h6v9h-6ZM522.7 276.7h6v9h-6ZM536.7 276.7h6v9h-6ZM550.7 276.7h6v9h-6Z")}</g>`
+};
+
+/* Destinations. Items: [name, local name, tip, points 1–5]. Quiz: [question, options, correct index, explanation]. */
+const PACKS={
+skargard:{
+  title:"Skärgårdsspaning",sub:"Veckotörn Helsingfors – Åbo",short:"Skärgården",kind:"Segling",lang:"fi",live:true,placeholder:"t.ex. Seglarveckan 2027",
+  ui:{light:{bg:"#ffffff",surface:"#ffffff",sunk:"#eef3f6",line:"#dde5ea",ink:"#0b2534",muted:"#566975",sea:"#0d5e86","sea-ink":"#ffffff","sea-soft":"#e3f0f7",accent:"#c8372a"},
+      dark:{bg:"#06121a",surface:"#0e1f2a",sunk:"#152a37",line:"#20394a",ink:"#e6eff4",muted:"#9fb3bf",sea:"#58aed8","sea-ink":"#04131c","sea-soft":"#123244",accent:"#ff7e68"}},
+  sc:{light:{"scene-ink":"#0b2534",sky1:"#b9d9ea",sky2:"#f8e8d2",sun:"#ffd28a",glow:"#ffe6bd",far:"#a7c0cd",mid:"#6f8e9b",mid2:"#4f6f7c",w1:"#3d8cb2",w2:"#0d5e86",rock:"#d1a691",rock2:"#a97b67",rock3:"#f0cdb9",house:"#a3352b",roof:"#33434c",win:"#eaf3f7",tower:"#f7f5f0",band:"#c8372a",sailS:"#dce2e5",flag:"#1f5fa8",beam:"0",stars:"0",streak:".35"},
+      dark:{"scene-ink":"#eef4f8",sky1:"#07131f",sky2:"#24405a",sun:"#efe6cc",glow:"#36536b",far:"#1d3447",mid:"#132737",mid2:"#0d1e2c",w1:"#11304a",w2:"#04111a",rock:"#4b4648",rock2:"#343033",rock3:"#6c6466",house:"#6c2a24",roof:"#1a2228",win:"#ffcf73",tower:"#bcc5cc",band:"#8e2e25",sailS:"#8995a0",flag:"#2b4f7d",beam:"1",stars:".85",streak:".16"}},
+  cats:{
+    vessels:{label:"Fartyg",icon:"ship",items:[
+      ["Bilfärja","Autolautta","Viking/Silja korsar rutten dagligen.",1],
+      ["Fraktfartyg","Rahtilaiva","Bulk eller container på djupleden.",1],
+      ["Segelbåt","Purjevene","Tätast i juli, kring Nagu.",1],
+      ["Motoryacht","Moottorivene","",1],
+      ["Fiskebåt","Kalastusvene","Tidig morgon, nära grynnor.",2],
+      ["Förbindelsefärja","Yhteysalus","Gula vägfärjan mellan öar.",2],
+      ["Bogserbåt","Hinaaja","Oftast nära hamnar.",2],
+      ["Tankfartyg","Säiliöalus","Olja/kemikalie — djupt lastad.",2],
+      ["Roro-fartyg","Ro-ro-alus","Hög, lådformad, lastramp akter.",2],
+      ["Mudderverk","Ruoppaaja","Vid farledsarbeten.",3],
+      ["Lotsbåt","Luotsivene","Snabb, möter stora fartyg.",3],
+      ["Sjöbevakning","Merivartiosto","Gränsbevakningens båt.",3],
+      ["Marinfartyg","Sota-alus","Grå, ev. vid Pansio/Åbo.",4],
+      ["Isbrytare","Jäänmurtaja","Mest vintertid — sällsynt nu.",5],
+      ["Skuta","Purjelaiva","Riggad träsegelfartyg.",5],
+      ["Kryssningsfartyg","Risteilyalus","Vid horisonten mot Stockholm.",3]]},
+    seabirds:{label:"Sjöfåglar",icon:"duck",items:[
+      ["Gräsand","Sinisorsa","Hanen grönt huvud.",1],
+      ["Knölsvan","Kyhmyjoutsen","Orange näbb med svart knöl.",1],
+      ["Ejder","Haahka","Hanen svartvit, kring kobbar.",2],
+      ["Vigg","Tukkasotka","Svartvit dykand med tofs.",1],
+      ["Storskrake","Isokoskelo","Lång smal röd näbb.",1],
+      ["Småskrake","Tukkakoskelo","Rufsig tofs, fiskande.",2],
+      ["Skäggdopping","Silkkiuikku","Lång hals, dyker länge.",2],
+      ["Storskarv","Merimetso","Sitter med utbredda vingar.",2],
+      ["Kanadagås","Kanadanhanhi","Stor, svart hals, vit haka.",1],
+      ["Vitkindad gås","Valkoposkihanhi","Stora flockar vår/höst.",2],
+      ["Grågås","Merihanhi","Helt grå, kraftig näbb.",2],
+      ["Svärta","Pilkkasiipi","Mörk dykand, vit vingfläck.",3],
+      ["Storlom","Kuikka","Ligger lågt, dyker, klagande rop.",4],
+      ["Smålom","Kaakkuri","Uppåtböjd näbb, yttre vatten.",4]]},
+    gulls:{label:"Måsar, tärnor & alkor",icon:"gull",items:[
+      ["Gråtrut","Harmaalokki","Störst av måsarna, ljus rygg.",1],
+      ["Havstrut","Merilokki","Svart rygg, riktigt stor.",2],
+      ["Fiskmås","Kalalokki","Gul näbb, mindre.",1],
+      ["Skrattmås","Naurulokki","Chokladbrunt huvud sommartid.",1],
+      ["Silltrut","Selkälokki","Mörk rygg, gula ben.",2],
+      ["Fisktärna","Kalatiira","Röd näbb m. svart spets, dyker.",2],
+      ["Silvertärna","Lapintiira","Helröd näbb, spetsiga dyk.",2],
+      ["Skräntärna","Räyskä","Störst av tärnor, klarröd näbb.",4],
+      ["Sillgrissla","Etelänkiisla","På yttre klippor, upprätt.",3],
+      ["Tordmule","Ruokki","Tjock näbb m. vit linje.",3],
+      ["Tobisgrissla","Riskilä","Röda fötter, svart kropp.",3]]},
+    waders:{label:"Vadare & rovfåglar",icon:"raptor",items:[
+      ["Strandskata","Meriharakka","Lysande orange näbb, svartvit.",2],
+      ["Drillsnäppa","Rantasipi","Vippar stjärten vid strandkant.",2],
+      ["Rödbena","Punajalkaviklo","Orange ben, gäll vissling.",2],
+      ["Roskarl","Karikukko","Brokig vadare på stenstränder.",3],
+      ["Större strandpipare","Tylli","Litet halsband, springer-stannar.",3],
+      ["Fiskgjuse","Sääksi","Svävar, dyker fötterna först.",4],
+      ["Havsörn","Merikotka","Enormt vingspann — skanna himlen.",5],
+      ["Brun kärrhök","Ruskosuohaukka","Lågt över vass, V-vingar.",3],
+      ["Mås på stolpe","Tolppalokki","Klassiskt motiv — gratis poäng!",1]]},
+    flora:{label:"Flora & land",icon:"pine",items:[
+      ["En (buske)","Kataja","Pelarformad, överallt på hällar.",1],
+      ["Tall på häll","Kalliomänty","Vindpinad, krokig.",1],
+      ["Vass","Ruoko","Höga bladvassar i vikar.",1],
+      ["Blåstång","Rakkolevä","Brun tång i strandlinjen.",1],
+      ["Ljung","Kanerva","Lila matta sensommar.",2],
+      ["Blåklocka","Kissankello","På torra ängar.",2],
+      ["Betesö / får","Laidun","Håller landskapet öppet.",2],
+      ["Röd stuga","Punainen mökki","Faluröd — överallt.",1],
+      ["Strandbastu","Rantasauna","Liten stuga vid vattenbrynet.",1],
+      ["Väderkvarn","Tuulimylly","Bevarad på flera öar.",3],
+      ["Kyrktorn","Kirkontorni","Nagu, Pargas siluett.",2],
+      ["Fyr","Majakka","Bengtskär är Nordens högsta fyr.",3],
+      ["Kalt klippskär","Luoto","Slipad granit utan träd.",1],
+      ["Fiskodling","Kalankasvatus","Flytande kassar i sundet.",2]]},
+    sealife:{label:"Sjöliv & väder",icon:"wave",items:[
+      ["Gråsäl","Halli","Solar på yttre kobbar.",5],
+      ["Tumlare","Pyöriäinen","Mycket sällsynt — livsmål!",5],
+      ["Fiskstim vid ytan","Kalaparvi","Krusning + matande fåglar.",2],
+      ["Maneter","Meduusat","Genomskinliga öronmaneter.",1],
+      ["Kardinalmärke","Kardinaaliviitta","Gul/svart — visar säkert vatten.",2],
+      ["Lateralmärke","Lateraaliviitta","Röd babord, grön styrbord.",1],
+      ["Båk / dagermärke","Pooki","Stort byggt sjömärke på ö.",3],
+      ["Vindkraftverk","Tuulivoimala","",2],
+      ["Flaggstång m. vimpel","Lipputanko","Vid nästan varje stuga.",1],
+      ["Regnbåge","Sateenkaari","Efter en skur.",4],
+      ["Åskmoln (bymoln)","Ukkospilvi","Städformat — håll utkik.",3],
+      ["Solnedgång i havsband","Auringonlasku","Sen kväll mot öppna havet.",2],
+      ["Stjärnklart / Vintergatan","Linnunrata","Mörk natt utan månsken.",3],
+      ["Morgondimma","Aamusumu","Lugn morgon över sundet.",2]]}},
+  guide:{tab:"Läten",icon:"bars",type:"sounds",title:"Fågelläten",intro:"Så låter skärgårdens vanligaste fåglar. Beskrivningarna fungerar offline; inspelningarna öppnas på xeno-canto.",items:[
+    ["Havsörn","Merikotka","Haliaeetus-albicilla","Ett gällt, skrattande <b>kli-kli-kli-kli</b> — förvånansvärt högt och pipigt för en så stor fågel."],
+    ["Storlom","Kuikka","Gavia-arctica","Klagande, jamande <b>aa-oo</b> som bär långt över stilla vatten, ofelbart skärgårdskvällar."],
+    ["Storskarv","Merimetso","Phalacrocorax-carbo","Djupa, grymtande <b>krora-krora</b> från kolonin — låter nästan som grisar."],
+    ["Knölsvan","Kyhmyjoutsen","Cygnus-olor","Mest tyst, men vingarna ger ett rytmiskt <b>vin-vin-vin</b> i flykten — hörs på långt håll."],
+    ["Ejder","Haahka","Somateria-mollissima","Hanens mjuka, förvånade <b>a-OOH-e</b> — ett klassiskt vårljud bland kobbarna."],
+    ["Fisktärna","Kalatiira","Sterna-hirundo","Skarpt, nedåtgående <b>kee-arr</b> och ettrigt <b>kik-kik</b> vid kolonin."],
+    ["Silvertärna","Lapintiira","Sterna-paradisaea","Likt fisktärnan men kortare, vassare <b>kii-kii</b> och ett pipigt <b>pii-pii</b>."],
+    ["Skräntärna","Räyskä","Hydroprogne-caspia","Hest, häftigt kråkliknande <b>kraa-aa</b> — kraftfullt, matchar den stora kroppen."],
+    ["Gråtrut","Harmaalokki","Larus-argentatus","Det klassiska skrattande <b>kjau-kjau-kjau</b> — själva ljudet av hamn och hav."],
+    ["Skrattmås","Naurulokki","Chroicocephalus-ridibundus","Sträva, gnälliga <b>krriarr</b> i livliga kolonier — ger arten dess namn."],
+    ["Strandskata","Meriharakka","Haematopus-ostralegus","Genomträngande, pipande <b>kli-kli-kliip</b> som stegras när den blir störd."],
+    ["Fiskgjuse","Sääksi","Pandion-haliaetus","Ljusa, visslande <b>pyu-pyu-pyu</b> — mjukare och vekare än man väntar av en rovfågel."]]},
+  quizIntro:"Tolv frågor om Skärgårdshavet, i ny ordning varje gång.",
+  done:["Skärgårdsmästare – alla rätt.","Vasskipper – bra koll på skärgården.","Mer tid på däck behövs."],
+  quiz:[
+    ["Ungefär hur många öar och skär har Skärgårdshavet enligt den vidaste räkningen?",["Cirka 5 000","Cirka 50 000","Cirka 500 000"],1,"Räknar man med de minsta kobbarna och skären landar uppskattningarna på 40 000–50 000 — en av världens tätaste öskärgårdar."],
+    ["Varför fortsätter nya skär att stiga ur havet här?",["Sjunkande havsnivå","Landhöjning efter istiden","Tidvatten"],1,"Landet reser sig fortfarande efter inlandsisens tyngd — här cirka 3–5 mm per år, i Kvarken upp mot 9 mm."],
+    ["Vad är berggrunden i skärgården mest gjord av?",["Kalksten","Granit och gnejs","Sandsten"],1,"Hård granit och gnejs — därför vinner landhöjningen över erosionen och öarna består."],
+    ["Sedan vilket år är Skärgårdshavet ett UNESCO-biosfärområde?",["1982","1994","2007"],1,"Området utsågs 1994. Skärgårdshavets nationalpark ingår i det."],
+    ["Vad är ungefär medeldjupet i Skärgårdshavet?",["5–10 m","Drygt 20 m","60–80 m"],1,"Ganska grunt — i snitt runt 23 m, vilket gör havet känsligt för näringsbelastning."],
+    ["Vilken är Nordens största rovfågel, med upp till cirka 2,4 m vingbredd?",["Havsörn","Fiskgjuse","Brun kärrhök"],0,"Havsörnen har en betydande häckande stam just i Skärgårdshavet."],
+    ["Vad kallas den gula vägfärjan som binder ihop öarna?",["Förbindelsefärja","Isbrytare","Lotsbåt"],0,"Förbindelsefärjorna (yhteysalus) är ofta gratis och en del av vägnätet."],
+    ["Vilket sjödäggdjur kan du med tur se sola på yttre kobbar?",["Utter","Gråsäl","Bäver"],1,"Gråsälen är vanligast; den mycket sällsynta tumlaren är skärgårdens stora drömsyn."],
+    ["Vad visar ett kardinalmärke (gul/svart prick) för sjöfararen?",["Var det är säkert att passera","Var fisket är förbjudet","Var man får ankra"],0,"Kardinalmärken pekar mot säkert vatten i förhållande till en fara."],
+    ["Vilken stad är den traditionella start-/slutpunkten för Skärgårdens ringväg?",["Helsingfors","Åbo","Mariehamn"],1,"Åbo räknas som ringvägens utgångspunkt genom Pargas, Nagu, Korpo m.fl."],
+    ["Storskarven sprider ofta ut vingarna sittande. Varför?",["För att skrämmas","För att torka fjädrarna","För att kyla sig"],1,"Skarvens fjädrar är inte helt vattentäta, så den torkar dem efter dyk."],
+    ["Vilket är ett klassiskt finländskt sommarljud bland kobbarna om våren?",["Ejderhanens 'a-ooh-e'","Påfågelns skrik","Göktytans hammrande"],0,"Ejderhanens mjuka, nästan förvånade kuttrande hörs vida kring häckkobbarna."]]
+},
+
+lappland:{
+  title:"Fjällspaning",sub:"Skidresa till Lappland",short:"Lappland",kind:"Skidresa",lang:"fi",live:false,placeholder:"t.ex. Sportlov i Levi",
+  ui:{light:{bg:"#ffffff",surface:"#ffffff",sunk:"#eef2f8",line:"#dbe3ee",ink:"#0e1d33",muted:"#55647a",sea:"#2d5ea8","sea-ink":"#ffffff","sea-soft":"#e6eefa",accent:"#c8372a"},
+      dark:{bg:"#060c18",surface:"#0d1628",sunk:"#141f36",line:"#1f2d4a",ink:"#e8eef8",muted:"#a0aec4",sea:"#7fa8ef","sea-ink":"#06122a","sea-soft":"#16264a",accent:"#ff7e68"}},
+  sc:{light:{"scene-ink":"#0e1d33",sky1:"#a7c3e3",sky2:"#f6dcd8",sun:"#ffd2a8",glow:"#ffe0d0",fellB:"#d7e1ee",fell:"#e9eff7",fell2:"#d9e2ef",far:"#5c6f84",snow:"#f7f9fc",snow2:"#dbe4ef",tyk:"#ffffff",tykS:"#c3d0e2",tykG:"#4f6b5a",kota:"#7b5b45",kotaS:"#5d4434",door:"#3a2a20",smoke:"#ffffff",deer:"#4a3a30",lift:"#4a586c",track:"#c2cfe0",aur1:"#5ff0a6",aur2:"#7fd8ff",night:"0"},
+      dark:{"scene-ink":"#eef3fa",sky1:"#040a19",sky2:"#16294d",sun:"#eef1f7",glow:"#233a66",fellB:"#1b2a47",fell:"#2a3b5d",fell2:"#233352",far:"#0b1426",snow:"#2b3b5a",snow2:"#0f1a2f",tyk:"#c3cfe3",tykS:"#7e90ad",tykG:"#1c3530",kota:"#3a2e29",kotaS:"#2a211d",door:"#ffb45a",smoke:"#9fb0c8",deer:"#0c1220",lift:"#8d9db8",track:"#3d5174",aur1:"#57f0a0",aur2:"#6fc9ff",night:"1"}},
+  cats:{
+    djur:{label:"Djur & fåglar",icon:"reindeer",items:[
+      ["Ren","Poro","Står ofta mitt på vägen. Sakta in!",1],
+      ["Lavskrika","Kuukkeli","Orädd, kommer fram till grillplatsen.",2],
+      ["Korp","Korppi","Stor och svart, klonkande rop.",1],
+      ["Talgoxe","Talitiainen","Vid fågelbordet i byn.",1],
+      ["Dalripa","Riekko","Vit vinterdräkt, svart stjärt.",2],
+      ["Rödräv","Kettu","Rött mot snön, ofta i skymningen.",2],
+      ["Fjällripa","Kiiruna","Kalfjället ovanför trädgränsen.",3],
+      ["Lappmes","Lapintiainen","Brun keps, liten och lätt.",3],
+      ["Tallbit","Taviokuurna","Rosaröd hane, äter rönnbär.",3],
+      ["Skogshare","Metsäjänis","Vit vinterpäls, svarta öronspetsar.",3],
+      ["Älg","Hirvi","Vid vägkanter och myrar.",3],
+      ["Hermelin","Kärppä","Vit med svart svanstipp.",4],
+      ["Kungsörn","Maakotka","Glidflyger över fjällsluttningen.",4],
+      ["Järv","Ahma","Skygg — de flesta ser bara spåren.",5],
+      ["Lodjur","Ilves","Nästan aldrig sedd. Livsmål!",5]]},
+    backe:{label:"Backe & spår",icon:"gondola",items:[
+      ["Stolslift","Tuolihissi","Ta en tur upp i kylan.",1],
+      ["Ankarlift","Ankkurihissi","T-bygeln som drar dig uppför.",1],
+      ["Längdspår","Latu","Dubbla spår för klassisk stil.",1],
+      ["Snöskoter","Moottorikelkka","Följer egna skoterleder.",1],
+      ["Gondol","Gondolihissi","Stängd korg som tar dig till toppen.",2],
+      ["Pistmaskin","Rinnekone","Preparerar backen kvällstid.",2],
+      ["Snökanon","Lumitykki","Sprutar konstsnö, hörs långt.",2],
+      ["Snowpark","Lumipuisto","Hopp och rails för freestyle.",2],
+      ["Upplyst spår","Valaistu latu","Elljusspår i mörkertiden.",2],
+      ["Rastkåta längs spåret","Taukotupa","Eld och ved för en paus längs spåret.",2],
+      ["Skidpatrull","Rinnepartio","Ser till att alla tar sig ner tryggt.",2],
+      ["Puckelpist","Kumparerinne","Knän av stål krävs.",3],
+      ["Svart pist","Musta rinne","Brantaste klassen — åk den för poängen.",3],
+      ["Hundspann","Koiravaljakko","Huskyspann hörs innan de syns.",3],
+      ["Rensafari","Poroajelu","Renen drar en pulka genom skogen.",3]]},
+    natur:{label:"Natur & väder",icon:"snow",items:[
+      ["Kronsnö","Tykky","Snötunga granar som vita figurer.",1],
+      ["Kalfjäll","Tunturi","Trädlösa, rundade fjälltoppar.",1],
+      ["Fjällbjörk","Tunturikoivu","Låg och krokig på sluttningen.",1],
+      ["Rimfrost","Kuura","Frostkristaller på allt.",1],
+      ["Kaamos","Kaamos","Solen går inte upp. Blått ljus mitt på dagen.",2],
+      ["Stjärnhimmel","Tähtitaivas","Vintergatan utan stadsljus.",2],
+      ["Fullmåne över fjället","Täysikuu","Snön lyser i månskenet.",2],
+      ["Norrsken","Revontulet","Mörk, klar natt — titta mot norr.",3],
+      ["Halo kring solen","Haloilmiö","Ljusring i kall, klar luft.",3],
+      ["Under −25 °C","Pakkanen","Kolla termometern på morgonen.",3],
+      ["Snöstorm","Lumimyrsky","Vänd om i tid.",3],
+      ["Frusen fors","Jäätynyt koski","Isskulpturer vid strömmande vatten.",3],
+      ["Bisol","Sivuaurinko","Ljus fläck bredvid solen.",4],
+      ["Diamantdamm","Timanttipöly","Glittrande iskristaller i luften.",4]]},
+    kultur:{label:"Kultur & mat",icon:"kota",items:[
+      ["Kåta","Kota","Konformad hydda med eld i mitten.",1],
+      ["Korv vid lägerelden","Makkara nuotiolla","Grillas i ett vindskydd.",1],
+      ["Glögg","Glögi","Varm och kryddig efter backen.",1],
+      ["Varning för ren-skylt","Porovaroitus","Triangelskylt med en ren.",1],
+      ["Renskav","Poronkäristys","Med potatismos och lingon.",2],
+      ["Laxsoppa","Lohikeitto","Krämig, med dill.",2],
+      ["Renstängsel","Poroaita","Långa stängsel genom skogen.",2],
+      ["Snöborg eller iglo","Lumilinna","Bygg en eller sov i en.",2],
+      ["Kuksa","Kuksa","Träkåsa av björkvril.",2],
+      ["Kaffeost med hjortron","Leipäjuusto ja lakat","Gnisslar mellan tänderna.",3],
+      ["Bastu och snöbad","Sauna ja lumi","Rulla dig i snön efter bastun.",3],
+      ["Samiska flaggan","Saamen lippu","Rött, grönt, gult och blått med en ring.",3],
+      ["Polcirkeln","Napapiiri","Markeringen norr om Rovaniemi.",3],
+      ["Isvak","Avanto","Ett dopp i isvaken. Modigt!",4]]}},
+  guide:{tab:"Spår",icon:"paw",type:"tracks",title:"Spår i snön",intro:"Vem har gått här? Spåren syns bäst på morgonen efter ett nattligt snöfall. Storlekarna gäller ett enskilt avtryck.",items:[
+    ["Skogshare","Metsäjänis","bakfot ca 10–15 cm","Två stora bakfötter framför två små framfötter, som ett Y. Långa hopp mellan grupperna."],
+    ["Rödräv","Kettu","ca 5 × 4 cm","Smala, ovala tassar som sätts nästan på rad, som ett pärlband genom snön."],
+    ["Ren","Poro","ca 9 cm","Breda, kluvna klövar. Ofta många spår tillsammans där en hjord har grävt efter lav."],
+    ["Älg","Hirvi","ca 13–15 cm","Stora kluvna klövar som trampar djupt. Spåren går ofta rakt genom snårskog."],
+    ["Lodjur","Ilves","ca 8 cm, runt","Runda avtryck utan klomärken, lika breda som långa. Går gärna i egna gamla spår."],
+    ["Varg","Susi","ca 10–12 cm","Som en stor hund men i snörrät linje, med klomärken. Mycket ovanlig i renskötselområdet."],
+    ["Järv","Ahma","ca 10 cm, brett","Breda femtåiga tassar, ofta parvis i galopp. Kan följa samma led i många kilometer."],
+    ["Hermelin","Kärppä","ca 2–3 cm","Små avtryck i par med jämna hopp. Försvinner ofta ner i snön och dyker upp igen."],
+    ["Ekorre","Orava","ca 4–5 cm","Fyra avtryck i en tät grupp. Spåret börjar och slutar vid ett träd."],
+    ["Dalripa","Riekko","ca 6 cm","Fjäderklädda tår som ger ett suddigt stjärnspår. Vingavtryck där den har lyft."]]},
+  quizIntro:"Tolv frågor om Lappland, fjällen och vintern.",
+  done:["Tunturimästare – alla rätt.","Bra koll – du hittar till kåtan.","Mer tid i fjällen behövs."],
+  quiz:[
+    ["Vad kallas perioden då solen inte går upp över horisonten i norra Lappland?",["Kaamos","Ruska","Midnattssol"],0,"Kaamos är polarnatten. I Utsjoki varar den runt 50 dygn, men det är inte beckmörkt: mitt på dagen lyser ett blått skymningsljus."],
+    ["Vad betyder ruska?",["Höstens färgprakt på fjället","En sorts snöskoter","Renens vinterpäls"],0,"Ruska är när fjällbjörk, blåbärsris och dvärgbjörk färgas röda och gula i september."],
+    ["Vad heter Lapplands huvudstad, alldeles vid polcirkeln?",["Rovaniemi","Kittilä","Uleåborg"],0,"Rovaniemi ligger strax söder om polcirkeln och kallas ofta jultomtens hemstad."],
+    ["Ungefär hur många renar finns det i Finland?",["Cirka 20 000","Cirka 200 000","Cirka 2 miljoner"],1,"Runt 200 000 renar räknas efter höstens slakt. Varje ren har en ägare, och ägarens märke skärs in i renens öra."],
+    ["Var ligger Finlands högsta punkt?",["Haltitunturi","Saana","Ylläs"],0,"Haltis sluttning når 1 324 meter på finska sidan. Själva toppen, 1 365 meter, ligger i Norge."],
+    ["Vad är tykky?",["Snö och rimfrost som tynger ner granarna","En samisk kåta","En hjortronlikör"],0,"Kronsnö bildas när fukt fryser fast och snö samlas på träden — ibland så tungt att toppen knäcks."],
+    ["Vad orsakar norrsken?",["Partiklar från solen som träffar atmosfären","Månljus som speglas i isen","Stadsljus mot molnen"],0,"Laddade partiklar från solen krockar med gaser i atmosfären, ungefär 100–300 km upp. Det gröna ljuset kommer från syre."],
+    ["Varför blir skogsharen vit på vintern?",["Kamouflage mot snön","Pälsen fryser","Den äter lav"],0,"Pälsbytet styrs av dagslängden, inte av snön — därför syns en vit hare tydligt en snöfattig höst."],
+    ["Vad är ett tunturi?",["Ett trädlöst, rundat fjäll","En frusen sjö","En renhage"],0,"Tunturi är ett rundat fjäll som når över trädgränsen — Lapplands mest typiska landform."],
+    ["Hur många samiska språk talas i Finland?",["Ett","Tre","Sju"],1,"Nordsamiska, enaresamiska och skoltsamiska. Alla tre har officiell ställning i samernas hembygdsområde."],
+    ["Vilken fågel är känd för att orädd komma fram till grillplatsen?",["Lavskrika","Korp","Dalripa"],0,"Lavskrikan är nyfiken och följer gärna skidåkare genom skogen i hopp om smulor."],
+    ["Vilken färg har de svåraste nedfarterna i finska skidbackar?",["Röd","Blå","Svart"],2,"Grönt och blått är lättast, rött medelsvårt och svart svårast."]]
+},
+
+paris:{
+  title:"Parisspaning",sub:"Stadsresa till Paris",short:"Paris",kind:"Stadsresa",lang:"fr",live:false,placeholder:"t.ex. Mammas 60-årsresa",
+  ui:{light:{bg:"#ffffff",surface:"#ffffff",sunk:"#f0f1f7",line:"#e0e3ee",ink:"#131a33",muted:"#5a6079",sea:"#2a4a9a","sea-ink":"#ffffff","sea-soft":"#e8ecf8",accent:"#c8372a"},
+      dark:{bg:"#080a17",surface:"#111427",sunk:"#181c34",line:"#252a48",ink:"#eceef8",muted:"#a5aac4",sea:"#8eaaf0","sea-ink":"#0a1230","sea-soft":"#1a2250",accent:"#ff7e68"}},
+  sc:{light:{"scene-ink":"#131a33",sky1:"#a9c6e6",sky2:"#f6e2d4",sun:"#ffd9a0",glow:"#ffe8cc",far:"#c9d2e1",eif:"#5a4a3e",fac:"#ede3d1",roof:"#7d8ba1",win:"#97a9bf",tree:"#6b8b5a",quay:"#d3c5a7",river1:"#86abc9",river2:"#4b7aa1",bridge:"#ddd0b7",bridgeS:"#b9a98a",lamp:"#3b4252",boat:"#2b3550",boatW:"#e5edf3",streak:".3",night:"0"},
+      dark:{"scene-ink":"#f0f3fb",sky1:"#050a1a",sky2:"#1f2b53",sun:"#efe8d2",glow:"#34416f",far:"#18213e",eif:"#e2ad4c",fac:"#232a4b",roof:"#12172d",win:"#ffcf73",tree:"#0f1e1c",quay:"#272b46",river1:"#152548",river2:"#050916",bridge:"#33385a",bridgeS:"#23273f",lamp:"#ffd27a",boat:"#0b1024",boatW:"#ffd58a",streak:".14",night:"1"}},
+  cats:{
+    landmarks:{label:"Landmärken",icon:"tower",items:[
+      ["Eiffeltornet","La tour Eiffel","Syns från nästan hela stan.",1],
+      ["Triumfbågen","L'Arc de Triomphe","Mitt i rondellen vid Étoile.",1],
+      ["Notre-Dame","Notre-Dame de Paris","Öppnade igen i december 2024.",1],
+      ["Louvrens pyramid","La Pyramide du Louvre","Glaspyramiden från 1989.",1],
+      ["Sacré-Cœur","Le Sacré-Cœur","Vit kyrka högst upp på Montmartre.",2],
+      ["Pont Neuf","Le Pont Neuf","Paris äldsta bro, trots namnet.",2],
+      ["Pont Alexandre III","Le pont Alexandre-III","Guldstatyer och smideslyktor.",2],
+      ["Panthéon","Le Panthéon","Kupolen i Latinkvarteret.",2],
+      ["Invaliddomen","Les Invalides","Förgylld kupol över Napoleons grav.",2],
+      ["Moulin Rouge","Le Moulin Rouge","Röd väderkvarn i Pigalle.",2],
+      ["Place de la Concorde","Place de la Concorde","Över 3 000 år gammal obelisk från Luxor.",2],
+      ["Eiffeltornet glittrar","Le scintillement","Fem minuter varje hel timme efter mörkrets inbrott.",3],
+      ["Eiffeltornets topp","Le sommet","Uppe på 276 meters höjd.",3],
+      ["Grande Arche","La Grande Arche","Kubformad båge längst ut i La Défense.",3]]},
+    street:{label:"Gatuliv",icon:"lamp",items:[
+      ["Affischpelare","Colonne Morris","Grön och rund, full av teateraffischer.",1],
+      ["Bouquinist","Bouquiniste","Gröna boklådor längs Seine.",1],
+      ["Lånecykel","Vélib'","Gröna eller blå, överallt.",1],
+      ["Bateau-mouche","Bateau-mouche","Glasbåt med turister på Seine.",1],
+      ["Smidesbalkong","Balcon en fer forgé","Svarta räcken längs hela fasaden.",1],
+      ["Baguette under armen","Baguette sous le bras","Klassisk parisisk accessoar.",1],
+      ["Metroentré i jugend","Entrée Guimard","Grönt gjutjärn och bärnstenslampor.",2],
+      ["Wallacefontän","Fontaine Wallace","Grön dricksfontän med fyra kvinnofigurer.",2],
+      ["Gatumålare","Peintre de rue","Staffli på Place du Tertre.",2],
+      ["Musiker i metron","Musicien du métro","Dragspel eller fiol i gången.",2],
+      ["Hund på restaurang","Chien au restaurant","Helt normalt i Paris.",2],
+      ["Kärlekslås","Cadenas d'amour","Hänger kvar här och där, trots förbud.",3],
+      ["Mim","Mime","Vitsminkad och helt tyst.",3]]},
+    food:{label:"Mat & café",icon:"croissant",items:[
+      ["Croissant","Un croissant","Smörigt och flagnande.",1],
+      ["Pain au chocolat","Un pain au chocolat","Eller chocolatine, beroende på vem du frågar.",1],
+      ["Café crème","Un café crème","Fransmännens latte, gärna till frukost.",1],
+      ["Uteservering","Une terrasse","Stolarna vända mot gatan.",1],
+      ["Crêpe från ett stånd","Une crêpe","Med Nutella eller socker och citron.",1],
+      ["Kö till bageriet","La queue à la boulangerie","Morgonens baguette är helig.",1],
+      ["Macarons","Des macarons","Pastellfärgade, i ask.",2],
+      ["Croque-monsieur","Un croque-monsieur","Varm smörgås med skinka och ost.",2],
+      ["Löksoppa","La soupe à l'oignon","Med gratinerad ost på toppen.",2],
+      ["Ostbricka","Un plateau de fromages","Före efterrätten, inte efter.",2],
+      ["Crème brûlée","Une crème brûlée","Knäck sockertäcket med skeden.",2],
+      ["Matmarknad","Le marché","Grönsaker, ost och blommor.",2],
+      ["Escargots","Des escargots","Med vitlökssmör. Vågar du?",3],
+      ["Berthillon-glass","Une glace Berthillon","Klassisk glass på Île Saint-Louis.",3]]},
+    art:{label:"Konst & kultur",icon:"frame",items:[
+      ["Gatukonst av Invader","Space Invader","Små mosaiker högt upp i gathörnen.",1],
+      ["Gargoyl","Gargouille","Vattenkastare på Notre-Dame.",2],
+      ["Rosettfönster","Rosace","Runt glasmålningsfönster i en kyrka.",2],
+      ["Operan Garnier","Opéra Garnier","Förgyllt operahus från 1875.",2],
+      ["Mona Lisa","La Joconde","Bakom glas och folkmassor i Louvren.",2],
+      ["Venus från Milo","Vénus de Milo","Armlös marmorgudinna i Louvren.",3],
+      ["Bevingade Nike","Victoire de Samothrace","Högst upp i Louvrens stora trappa.",3],
+      ["Orsay-klockan","L'horloge d'Orsay","Jätteklockan i den gamla järnvägsstationen.",3],
+      ["Monets näckrosor","Les Nymphéas","Ovala salar på Orangerie-museet.",3],
+      ["Tänkaren","Le Penseur","I trädgården vid Musée Rodin.",3],
+      ["Shakespeare and Company","Shakespeare and Company","Bokhandeln mittemot Notre-Dame.",3],
+      ["Père-Lachaise","Cimetière du Père-Lachaise","Chopin, Piaf och Jim Morrison ligger här.",3],
+      ["Kärleksväggen","Le mur des je t'aime","Jag älskar dig på 250 språk, Montmartre.",3]]}},
+  guide:{tab:"Fraser",icon:"speech",type:"phrases",voice:"fr-FR",title:"Franska fraser",intro:"Tolv fraser som räcker långt. Börja alltid med bonjour när du kommer in någonstans.",items:[
+    ["Bonjour","bångsjor","God dag. Säg det alltid när du kommer in i en butik."],
+    ["Bonsoir","bångsoar","God kväll."],
+    ["Merci beaucoup","märsi bokó","Tack så mycket."],
+    ["S'il vous plaît","sil vo plä","Tack, när du ber om något."],
+    ["Excusez-moi","exkysé moa","Ursäkta mig."],
+    ["Je voudrais…","sjö vodrä","Jag skulle vilja ha…"],
+    ["Un café, s'il vous plaît","öng kafé sil vo plä","En kaffe, tack. Du får en espresso."],
+    ["L'addition, s'il vous plaît","ladisjång sil vo plä","Notan, tack."],
+    ["Où est le métro ?","o ä lö metró","Var är tunnelbanan?"],
+    ["Parlez-vous anglais ?","parlé vo anglä","Talar ni engelska?"],
+    ["C'est délicieux !","sä delisjö","Det är jättegott!"],
+    ["Au revoir","o rövoar","Hej då."]]},
+  quizIntro:"Tolv frågor om Paris, i ny ordning varje gång.",
+  done:["Vraiment parisien – alla rätt.","Très bien – du klarar dig i Paris.","Dags för en vecka till på café."],
+  quiz:[
+    ["Ungefär hur högt är Eiffeltornet, med antenner?",["Cirka 180 m","Cirka 330 m","Cirka 540 m"],1,"Omkring 330 meter. När det byggdes var det världens högsta byggnadsverk."],
+    ["Vilket år invigdes Eiffeltornet?",["1789","1889","1937"],1,"Till världsutställningen 1889, hundra år efter revolutionen. Det var tänkt att rivas efter 20 år."],
+    ["Vilken flod rinner genom Paris?",["Loire","Seine","Rhône"],1,"Seine delar staden i Rive Droite i norr och Rive Gauche i söder."],
+    ["Hur många arrondissement (stadsdelar) har Paris?",["12","20","32"],1,"Tjugo, numrerade i en snigelspiral medurs från centrum."],
+    ["Vem målade Mona Lisa?",["Michelangelo","Leonardo da Vinci","Rafael"],1,"Leonardo tog med sig målningen till Frankrike. Den stals från Louvren 1911 och kom tillbaka två år senare."],
+    ["Vad hände med Notre-Dame i april 2019?",["Den brann","Den flyttades","Den blev museum"],0,"Takstolen och spiran brann ner. Katedralen öppnade igen i december 2024."],
+    ["Vilken stadsdel på en kulle var konstnärernas kvarter kring år 1900?",["Montmartre","Marais","La Défense"],0,"Picasso, Renoir och Toulouse-Lautrec bodde och målade på Montmartre."],
+    ["Vilken kung gjorde Versailles till ett jättelikt slott?",["Ludvig XIV","Napoleon","Karl den store"],0,"Solkungen Ludvig XIV flyttade hovet till Versailles 1682."],
+    ["Vem ritade glaspyramiden vid Louvren?",["I. M. Pei","Gustave Eiffel","Le Corbusier"],0,"Den kinesisk-amerikanske arkitekten I. M. Pei. Pyramiden invigdes 1989 och var omstridd från början."],
+    ["Vilken aveny går mellan Place de la Concorde och Triumfbågen?",["Champs-Élysées","Boulevard Saint-Germain","Rue de Rivoli"],0,"Champs-Élysées, knappt två kilometer lång."],
+    ["Vad gör Eiffeltornet varje hel timme efter mörkrets inbrott?",["Glittrar i fem minuter","Lyser rött","Spelar musik"],0,"Omkring 20 000 lampor blinkar i fem minuter. Glittret har funnits sedan millennieskiftet."],
+    ["Hur många gånger har Paris varit värd för sommar-OS?",["En","Två","Tre"],2,"1900, 1924 och 2024 — exakt hundra år mellan de två senaste."]]
+},
+
+roma:{
+  title:"Romspaning",sub:"Sol och kultur i Rom",short:"Rom",kind:"Sol och kultur",lang:"it",live:false,placeholder:"t.ex. Klassresa till Rom",
+  ui:{light:{bg:"#ffffff",surface:"#ffffff",sunk:"#f7f0ea",line:"#ece0d5",ink:"#2a1a12",muted:"#6c5a4e",sea:"#a3461f","sea-ink":"#ffffff","sea-soft":"#f9eae2",accent:"#1d5a8e"},
+      dark:{bg:"#120c0a",surface:"#1d1512",sunk:"#271d18",line:"#382a23",ink:"#f6ede6",muted:"#c0ab9d",sea:"#f08c5f","sea-ink":"#1e0c05","sea-soft":"#3a2116",accent:"#7fb2ec"}},
+  sc:{light:{"scene-ink":"#2a1a12",sky1:"#9ec7e7",sky2:"#fde1be",sun:"#ffcf73",glow:"#ffe0a8",hill:"#cfc7a8",dome:"#c6c1b6",domeS:"#a9a294",pine:"#53723f",trunk:"#6e4c34",cyp:"#36522f",col:"#e7cfa8",colS:"#c9a77b",colH:"#946a43",fac:"#e8a56b",roof:"#b6542f",roofS:"#903f22",win:"#5e7753",plaza:"#ecdcc1",plaza2:"#d7bf98",night:"0"},
+      dark:{"scene-ink":"#fbf1e8",sky1:"#090d22",sky2:"#3b2c47",sun:"#f4ecd6",glow:"#4c3b57",hill:"#201c2c",dome:"#3e3b4e",domeS:"#2d2b3b",pine:"#151d19",trunk:"#1d1712",cyp:"#101914",col:"#6f553a",colS:"#523e2b",colH:"#ffb85e",fac:"#4e3228",roof:"#301c15",roofS:"#23140f",win:"#ffc66e",plaza:"#2e242a",plaza2:"#1d161a",night:"1"}},
+  cats:{
+    antiquity:{label:"Antiken",icon:"temple",items:[
+      ["Colosseum","Colosseo","Byggt för omkring 50 000 åskådare.",1],
+      ["Forum Romanum","Foro Romano","Ruinerna av det antika centrumet.",1],
+      ["Pantheon","Pantheon","Hål i kupolen — regnet faller rakt in.",1],
+      ["Palatinen","Palatino","Kejsarnas kulle ovanför Forum.",2],
+      ["Konstantinbågen","Arco di Costantino","Triumfbåge intill Colosseum.",2],
+      ["Circus Maximus","Circo Massimo","Antik kapplöpningsbana, nu en gräsplan.",2],
+      ["Trajanus kolonn","Colonna Traiana","Spiralfris med krigsscener.",2],
+      ["Engelsborg","Castel Sant'Angelo","Hadrianus mausoleum vid Tibern.",2],
+      ["Kapitolinska varginnan","Lupa Capitolina","Vargen som ammar tvillingarna.",2],
+      ["Caracallas termer","Terme di Caracalla","Jättelika ruiner av ett badhus.",3],
+      ["Akvedukt","Acquedotto","Parco degli Acquedotti i sydost.",3],
+      ["Via Appia","Via Appia Antica","Romersk väg med originalstenar.",3],
+      ["Katterna vid Largo Argentina","Gatti di Torre Argentina","Katthem bland ruinerna där Caesar dödades.",3],
+      ["Katakomber","Catacombe","Underjordiska gravgångar längs Via Appia.",4]]},
+    churches:{label:"Kyrkor & piazzor",icon:"dome",items:[
+      ["Peterskyrkan","Basilica di San Pietro","Michelangelos kupol syns över hela stan.",1],
+      ["Petersplatsen","Piazza San Pietro","Berninis kolonnader som famnande armar.",1],
+      ["Fontana di Trevi","Fontana di Trevi","Kasta ett mynt med höger hand över vänster axel.",1],
+      ["Spanska trappan","Scalinata di Trinità dei Monti","135 trappsteg — att sitta är förbjudet.",1],
+      ["Piazza Navona","Piazza Navona","Berninis Fyrflodsfontän i mitten.",1],
+      ["Vittoriano","Altare della Patria","Vit marmor. Romarna kallar det skrivmaskinen.",1],
+      ["Obelisk","Obelisco","Tretton antika obelisker finns i stan.",1],
+      ["Schweizergardet","Guardia Svizzera","Randiga uniformer i gult, blått och rött.",2],
+      ["Sixtinska kapellet","Cappella Sistina","Titta upp — men fotografering är förbjuden.",2],
+      ["Campo de' Fiori","Campo de' Fiori","Marknad på förmiddagen.",2],
+      ["Sanningens mun","Bocca della Verità","Stoppa in handen om du vågar.",2],
+      ["Santa Maria in Trastevere","Santa Maria in Trastevere","Guldmosaiker på fasaden.",2],
+      ["Aventinska nyckelhålet","Buco della serratura","Peterskupolen sedd genom ett nyckelhål.",4],
+      ["Påven","Il Papa","Angelus från fönstret, söndagar kl. 12.",4]]},
+    street:{label:"Gatuliv",icon:"vespa",items:[
+      ["Vespa","Vespa","Surrar förbi i varje gränd.",1],
+      ["Nasone","Nasone","Dricksfontän. Håll för pipen så sprutar det uppåt.",1],
+      ["SPQR","SPQR","Står på brunnslock och lyktstolpar.",1],
+      ["Tvätt på lina","Panni stesi","Hänger mellan husen i Trastevere.",1],
+      ["Gröna fönsterluckor","Persiane","På nästan varje fasad.",1],
+      ["Kullersten","Sampietrini","Svarta stenar — inte för klackar.",1],
+      ["Murgröna på fasaden","Edera","Täcker hela hus.",1],
+      ["Gatukatt","Gatto romano","Roms katter skyddas enligt lag.",1],
+      ["Fräck mås","Gabbiano","Stora och orädda, akta din pizza.",1],
+      ["Gammal Fiat 500","Cinquecento","Liten, rund och ofta gul.",2],
+      ["Centurion för foto","Centurione","Utklädd vid Colosseum — vill ha betalt.",2],
+      ["Kreativ parkering","Parcheggio creativo","På tvären, på trottoaren, på torget.",2],
+      ["Dragspelare","Fisarmonicista","Spelar för uteserveringen.",2],
+      ["Carabinieri","Carabinieri","Röd rand längs byxbenen.",2]]},
+    food:{label:"Mat & dryck",icon:"gelato",items:[
+      ["Gelato","Gelato","Äkta glass har dova färger, inte neon.",1],
+      ["Espresso vid disken","Caffè al banco","Stående vid baren är billigare.",1],
+      ["Cappuccino till frukost","Cappuccino","Romare dricker den sällan efter lunch.",1],
+      ["Pizza al taglio","Pizza al taglio","Fyrkantiga bitar, betalas per vikt.",1],
+      ["Carbonara","Carbonara","Ägg, pecorino, guanciale — aldrig grädde.",1],
+      ["Tiramisù","Tiramisù","Mascarpone och kaffe.",1],
+      ["Supplì","Supplì","Friterad risboll med smält mozzarella.",2],
+      ["Cacio e pepe","Cacio e pepe","Bara pecorino och svartpeppar.",2],
+      ["Amatriciana","Amatriciana","Tomat, guanciale och pecorino.",2],
+      ["Aperitivo","Aperitivo","Spritz och tilltugg i skymningen.",2],
+      ["Judisk kronärtskocka","Carciofo alla giudia","Friterad, i gamla gettot.",3],
+      ["Maritozzo","Maritozzo","Bulle fylld med vispgrädde, till frukost.",3],
+      ["Trapizzino","Trapizzino","Fylld ficka av pizzadeg.",3],
+      ["Grattachecca","Grattachecca","Hyvlad is med sirap vid Tibern, sommartid.",3]]}},
+  guide:{tab:"Fraser",icon:"speech",type:"phrases",voice:"it-IT",title:"Italienska fraser",intro:"Tolv fraser för caféet, trattorian och gatan. Romare uppskattar ett försök.",items:[
+    ["Buongiorno","bonn-djórno","God morgon, god dag."],
+    ["Buonasera","bonna-séra","God kväll, från sen eftermiddag."],
+    ["Grazie mille","gráttsie mílle","Tusen tack."],
+    ["Per favore","pär favóre","Tack, när du ber om något."],
+    ["Prego","prégo","Varsågod, ingen orsak."],
+    ["Scusi","skúsi","Ursäkta."],
+    ["Un caffè, per favore","unn kaffé pär favóre","En kaffe, tack. Du får en espresso."],
+    ["Il conto, per favore","ill kónto pär favóre","Notan, tack."],
+    ["Quanto costa?","kwánto kósta","Vad kostar det?"],
+    ["Dov'è…?","dovvé","Var är…?"],
+    ["Che bello!","ke béllo","Så vackert!"],
+    ["Arrivederci","arrivedértji","Hej då, på återseende."]]},
+  quizIntro:"Tolv frågor om Rom – från antiken till gelato.",
+  done:["Vero romano – alla rätt.","Bravo – du hittar i Rom.","Kasta ett mynt i Trevi och kom tillbaka."],
+  quiz:[
+    ["Vilka tvillingar grundade Rom år 753 f.Kr. enligt legenden?",["Romulus och Remus","Castor och Pollux","Caesar och Augustus"],0,"Tvillingarna ammades av en varginna. Romulus dödade sin bror och gav staden sitt namn."],
+    ["På hur många kullar byggdes antikens Rom?",["Tre","Sju","Tolv"],1,"Aventinen, Caelius, Capitolium, Esquilinen, Palatinen, Quirinalen och Viminalen."],
+    ["Vilken är världens minsta självständiga stat, mitt i Rom?",["Monaco","San Marino","Vatikanstaten"],2,"Vatikanstaten är bara cirka 0,44 km², ungefär 60 fotbollsplaner."],
+    ["Vem målade Sixtinska kapellets tak?",["Michelangelo","Rafael","Caravaggio"],0,"Michelangelo målade taket 1508–1512, stående på ställningar med huvudet bakåtböjt."],
+    ["Vad händer med mynten som kastas i Fontana di Trevi?",["De går till välgörenhet","De smälts om","De ställs ut på museum"],0,"Över en miljon euro om året samlas in och går till välgörenhet via Caritas."],
+    ["Vad står SPQR för?",["Senatus Populusque Romanus","Sancta Pax Quies Roma","Sono Pazzi Questi Romani"],0,"Senaten och romerska folket. Det står fortfarande på stadens brunnslock."],
+    ["Ungefär hur många åskådare rymde Colosseum?",["5 000","50 000","500 000"],1,"Uppskattningarna ligger på 50 000–80 000. Det invigdes år 80 e.Kr."],
+    ["Vad är speciellt med Pantheons kupol?",["Världens största kupol av oarmerad betong","Den är förgylld","Den byggdes på 1900-talet"],0,"Nästan 2 000 år gammal och fortfarande rekord. Hålet i toppen är omkring 8 meter brett."],
+    ["Vilken flod rinner genom Rom?",["Arno","Tibern","Po"],1,"Tibern (il Tevere). Arno rinner genom Florens."],
+    ["Vad kallas Roms små dricksvattenfontäner?",["Nasoni","Piazzette","Gelaterie"],0,"Stornäsorna. Vattnet är kallt och gott, och det är gratis."],
+    ["Vilken stadsdels namn betyder ”bortom Tibern”?",["Trastevere","Monti","Prati"],0,"Trastevere — kullerstensgränder, tvättlinor och trattorior."],
+    ["Var mördades Julius Caesar år 44 f.Kr.?",["Vid nuvarande Largo di Torre Argentina","På Colosseum","I Pantheon"],0,"Platsen är i dag ett katthem bland ruinerna. Colosseum byggdes först över hundra år senare."]]
+}
+};
+for(const id in PACKS){
+  const p=PACKS[id];p.id=id;p.scene=SCENES[id];
+  for(const k in p.cats)p.cats[k].items=p.cats[k].items.map(([n,l,tip,v])=>({n,l,tip,v}));
+  p.all=Object.values(p.cats).reduce((a,g)=>a+g.items.length,0);
+}
+const IDS=Object.keys(PACKS);
+const ALIAS={rom:"roma",rome:"roma",lapland:"lappland",skargarden:"skargard"};
+const RARITY=["","Vanlig","Ovanlig","Sällsynt","Mycket sällsynt","Exceptionell"];
+const shy=n=>n.replace(/([a-zåäöé]{3,})(fartyg|färja|verk|märke|bevakning|dopping|grissla|odling|skata|gardet|bågen|fontän|pelare|väggen|kolonn|kyrkan|platsen|trappan|patrull|stängsel|skylt|kanon|maskin|balkong|parkering|pyramid)$/i,"$1­$2");
+const framed=(()=>{try{return window.top!==window.self}catch(e){return true}})();
+
+/* State: one trip at a time, finds kept per destination. */
+const KEY="resespaning.v3",OLD="skargardsspaning.v2";
+const VIEWS=["spana","live","guide","quiz"];
 let S;
-function fresh(){const f={};for(const k in GAMES)f[k]=[];return{found:f,cat:"vessels",view:"spana"}}
-function normalize(d){
-  const s=fresh();
+const P=()=>PACKS[S.trip.pack],PS=()=>S.packs[S.trip.pack];
+function freshPack(id){const f={};for(const k in PACKS[id].cats)f[k]=[];return{found:f,cat:Object.keys(PACKS[id].cats)[0]}}
+function normPack(id,d){
+  const s=freshPack(id);
   if(d&&typeof d==="object"){
-    if(d.found)for(const k in GAMES){const names=GAMES[k].items.map(x=>x.n);s.found[k]=(Array.isArray(d.found[k])?d.found[k]:[]).filter(n=>names.includes(n))}
-    if(GAMES[d.cat])s.cat=d.cat;
-    if(VIEWS.includes(d.view))s.view=d.view;
+    if(d.found&&typeof d.found==="object")for(const k in s.found){const names=PACKS[id].cats[k].items.map(x=>x.n);s.found[k]=(Array.isArray(d.found[k])?d.found[k]:[]).filter((n,i,a)=>names.includes(n)&&a.indexOf(n)===i)}
+    if(PACKS[id].cats[d.cat])s.cat=d.cat;
   }
   return s;
 }
-function readSaved(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function normalize(d){
+  const s={trip:{pack:"skargard",name:""},packs:{},view:"spana",lastLink:""};
+  d=d&&typeof d==="object"?d:{};
+  if(d.trip&&PACKS[d.trip.pack])s.trip={pack:d.trip.pack,name:typeof d.trip.name==="string"?d.trip.name.slice(0,40):""};
+  for(const id of IDS)s.packs[id]=normPack(id,d.packs&&d.packs[id]);
+  if(VIEWS.includes(d.view))s.view=d.view;else if(d.view==="laten")s.view="guide";
+  if(typeof d.lastLink==="string")s.lastLink=d.lastLink;
+  return s;
+}
+function readSaved(){
+  try{const v=JSON.parse(localStorage.getItem(KEY));if(v)return v}catch(e){}
+  try{const o=JSON.parse(localStorage.getItem(OLD));if(o&&o.found)return{packs:{skargard:{found:o.found,cat:o.cat}},view:o.view}}catch(e){}
+  return null;
+}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-const val=(k,n)=>GAMES[k].items.find(x=>x.n===n).v;
-const catPts=k=>S.found[k].reduce((a,n)=>a+val(k,n),0);
-function totals(){let n=0,p=0;for(const k in GAMES){n+=S.found[k].length;p+=catPts(k)}return{n,p}}
+const val=(k,n)=>P().cats[k].items.find(x=>x.n===n).v;
+const catPts=k=>PS().found[k].reduce((a,n)=>a+val(k,n),0);
+function totals(){let n=0,p=0;for(const k in P().cats){n+=PS().found[k].length;p+=catPts(k)}return{n,p}}
 
 const toastEl=$("#toast");
-function toast(m){toastEl.textContent=m;toastEl.classList.add("show");clearTimeout(toastEl._t);toastEl._t=setTimeout(()=>toastEl.classList.remove("show"),2200)}
+function toast(m){toastEl.textContent=m;toastEl.classList.add("show");clearTimeout(toastEl._t);toastEl._t=setTimeout(()=>toastEl.classList.remove("show"),2600)}
 
+/* Theme: destination colours on top of light or dark. */
+const mq=matchMedia("(prefers-color-scheme: dark)");
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t==="dark"||(t!=="light"&&mq.matches)};
+const varsFor=(id,m)=>Object.assign({},PACKS[id].ui[m],PACKS[id].sc[m]);
+const styleStr=o=>Object.entries(o).map(([k,v])=>`--${k}:${v}`).join(";");
+let applied=[];
+function applyTheme(){
+  if(!S)return;
+  const v=varsFor(S.trip.pack,isDark()?"dark":"light"),st=document.documentElement.style;
+  applied.forEach(k=>st.removeProperty(k));applied=[];
+  for(const k in v){st.setProperty("--"+k,v[k]);applied.push("--"+k)}
+  $("#themeColor").setAttribute("content",v.sky1);
+}
+function onTheme(){applyTheme();if(tripDlg.open)renderDests()}
+if(mq.addEventListener)mq.addEventListener("change",onTheme);else if(mq.addListener)mq.addListener(onTheme);
+const themeObs=new MutationObserver(onTheme);
+themeObs.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+
+/* Render */
+function renderHero(){
+  const p=P();
+  $("#scene").innerHTML=p.scene("h");
+  $("#title").textContent=p.title;
+  $("#tripLbl").textContent=S.trip.name||p.sub;
+  $("#tripBtn").setAttribute("aria-label",`Byt resmål. Nu: ${p.short}${S.trip.name?", "+S.trip.name:""}`);
+  document.title=p.title+(S.trip.name?" · "+S.trip.name:"");
+}
+function renderTabs(){
+  const p=P();
+  $('.tabbar [data-v="live"]').hidden=!p.live;
+  $("#gTab").innerHTML=ic(p.guide.icon)+esc(p.guide.tab);
+  $("#qIntro").textContent=p.quizIntro;
+}
 function renderStats(){
-  const t=totals();
-  $("#wkCount").textContent=t.n;$("#wkAll").textContent=ALL;$("#wkPts").textContent=t.p;
-  $("#wkBar").style.width=(t.n/ALL*100)+"%";
+  const t=totals(),all=P().all;
+  $("#wkCount").textContent=t.n;$("#wkAll").textContent=all;$("#wkPts").textContent=t.p;
+  $("#wkBar").style.width=(t.n/all*100)+"%";
 }
 function renderChips(){
-  $("#chips").innerHTML=Object.entries(GAMES).map(([k,g])=>`<button class="chip" data-k="${k}" aria-pressed="${k===S.cat}">${ic(g.icon)}<span>${g.label}</span><span class="n">${S.found[k].length}/${g.items.length}</span></button>`).join("");
+  $("#chips").innerHTML=Object.entries(P().cats).map(([k,g])=>`<button class="chip" data-k="${k}" aria-pressed="${k===PS().cat}">${ic(g.icon)}<span>${g.label}</span><span class="n">${PS().found[k].length}/${g.items.length}</span></button>`).join("");
 }
 function renderCatHead(){
-  const g=GAMES[S.cat],f=S.found[S.cat];
+  const g=P().cats[PS().cat],f=PS().found[PS().cat];
   $("#catName").textContent=g.label;
-  $("#catMeta").textContent=`${f.length} av ${g.items.length} · ${catPts(S.cat)} p`;
+  $("#catMeta").textContent=`${f.length} av ${g.items.length} · ${catPts(PS().cat)} p`;
   $("#catBar").style.width=(f.length/g.items.length*100)+"%";
 }
 function renderGrid(){
-  const g=GAMES[S.cat],f=S.found[S.cat];
-  $("#grid").innerHTML=g.items.map((it,i)=>`<button class="card${it.rare?" rare":""}" data-i="${i}" aria-pressed="${f.includes(it.n)}">
+  const g=P().cats[PS().cat],f=PS().found[PS().cat],lang=P().lang;
+  $("#grid").innerHTML=g.items.map((it,i)=>`<button class="card${it.v>=3?" rare":""}" data-i="${i}" aria-pressed="${f.includes(it.n)}">
     <span class="top"><span class="tag">${RARITY[it.v]}</span><span class="ck" aria-hidden="true">${ic("check")}</span></span>
-    <span class="nm">${shy(it.n)}</span><span class="fi" lang="fi">${it.fi}</span>
+    <span class="nm">${shy(it.n)}</span><span class="loc" lang="${lang}">${it.l}</span>
     ${it.tip?`<span class="tip">${it.tip}</span>`:""}
     <span class="ft"><span class="pips" aria-hidden="true">${[1,2,3,4,5].map(j=>`<i${j<=it.v?' class="on"':""}></i>`).join("")}</span><span class="pt">${it.v} p</span></span></button>`).join("");
 }
 function renderSpana(){renderChips();renderCatHead();renderGrid()}
-const RARITY=["","Vanlig","Ovanlig","Sällsynt","Mycket sällsynt","Exceptionell"];
-const shy=n=>n.replace(/([a-zåäö]{3,})(fartyg|färja|verk|märke|bevakning|dopping|grissla|odling|skata)$/i,"$1­$2");
+
+const canSpeak="speechSynthesis" in window&&typeof SpeechSynthesisUtterance!=="undefined";
+function renderGuide(){
+  const p=P(),g=p.guide;
+  $("#gTitle").textContent=g.title;
+  $("#gIntro").textContent=g.intro+(g.type==="phrases"&&canSpeak?" Tryck på högtalaren för att höra uttalet.":"");
+  let h;
+  if(g.type==="sounds")h=g.items.map(([n,l,sci,call])=>`<a class="snd" href="https://xeno-canto.org/species/${sci}" target="_blank" rel="noopener"><span class="play">${ic("play")}</span><span><span class="nm">${n}</span><span class="sci">${sci.replace("-"," ")} · <span lang="fi">${l}</span></span><span class="call">${call}</span><span class="src">Lyssna på xeno-canto ${ic("ext")}</span></span></a>`).join("");
+  else if(g.type==="tracks")h=g.items.map(([n,l,size,t])=>`<div class="snd"><span class="play ic">${ic("paw")}</span><span><span class="nm">${n}</span><span class="sci"><span lang="${p.lang}">${l}</span> · ${size}</span><span class="call">${t}</span></span></div>`).join("");
+  else h=g.items.map(([f,pr,m],i)=>`<div class="snd phr">${canSpeak?`<button class="play ic" data-say="${i}" aria-label="Lyssna: ${esc(f)}">${ic("speaker")}</button>`:`<span class="play ic">${ic("speech")}</span>`}<span><span class="nm" lang="${p.lang}">${f}</span><span class="sci">Uttal: ${pr}</span><span class="call">${m}</span></span></div>`).join("");
+  $("#guideList").innerHTML=h;
+}
+$("#guideList").addEventListener("click",e=>{
+  const b=e.target.closest("[data-say]");if(!b||!canSpeak)return;
+  const g=P().guide,u=new SpeechSynthesisUtterance(g.items[+b.dataset.say][0].replace(/…/g,""));
+  u.lang=g.voice;u.rate=.85;
+  try{const v=speechSynthesis.getVoices().find(x=>(x.lang||"").replace("_","-").toLowerCase().startsWith(g.voice.slice(0,2)));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(err){toast("Uppläsning stöds inte här")}
+});
+
+function renderAll(){applyTheme();renderHero();renderTabs();renderStats();renderSpana();renderGuide();setView(S.view)}
 
 $("#grid").addEventListener("click",e=>{
   const c=e.target.closest(".card");if(!c)return;
-  const it=GAMES[S.cat].items[+c.dataset.i],f=S.found[S.cat],at=f.indexOf(it.n);
+  const it=P().cats[PS().cat].items[+c.dataset.i],f=PS().found[PS().cat],at=f.indexOf(it.n);
   if(at<0){f.push(it.n);toast(`+${it.v} p · ${it.n}`)}else f.splice(at,1);
   c.setAttribute("aria-pressed",String(at<0));
   save();renderStats();renderChips();renderCatHead();
 });
 $("#chips").addEventListener("click",e=>{
-  const c=e.target.closest(".chip");if(!c||c.dataset.k===S.cat)return;
-  S.cat=c.dataset.k;save();renderSpana();
-  $(`.chip[data-k="${S.cat}"]`).scrollIntoView({inline:"nearest",block:"nearest"});
+  const c=e.target.closest(".chip");if(!c||c.dataset.k===PS().cat)return;
+  PS().cat=c.dataset.k;save();renderSpana();
+  $(`.chip[data-k="${PS().cat}"]`).scrollIntoView({inline:"nearest",block:"nearest"});
 });
 
 function setView(v){
+  if(v==="live"&&!P().live)v="spana";
   S.view=v;save();
   for(const x of VIEWS)$("#v-"+x).hidden=x!==v;
   document.querySelectorAll(".tabbar button").forEach(b=>b.dataset.v===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
@@ -534,22 +992,91 @@ document.querySelector(".tabbar").addEventListener("click",e=>{
   setView(b.dataset.v);window.scrollTo({top:0});
 });
 
+/* Trip links: ?resa=paris&namn=…#paris when hosted; inside a frame only the #paris hash travels. */
+function linkUrl(){const t=S.trip;return location.href.split(/[?#]/)[0]+"?resa="+t.pack+(t.name?"&namn="+encodeURIComponent(t.name):"")+"#"+t.pack}
+function readLink(){
+  let q=null;try{q=new URLSearchParams(location.search)}catch(e){}
+  let id=q&&q.get("resa"),name=q&&q.get("namn");
+  id=id&&(ALIAS[id.toLowerCase()]||id.toLowerCase());
+  if(!PACKS[id]){let h="";try{h=decodeURIComponent(location.hash.slice(1)).toLowerCase()}catch(e){}h=ALIAS[h]||h;id=PACKS[h]?h:null;name=null}
+  else name=name==null?"":name.trim().slice(0,40);
+  return id?{id,name,key:id+"|"+(name==null?"*":name)}:null;
+}
+function switchTo(id,name){
+  S.trip={pack:id,name:name||""};
+  if(S.view==="live"&&!PACKS[id].live)S.view="spana";
+  Q.order=[];save();
+}
+function applyLink(){
+  const L=readLink();if(!L||L.key===S.lastLink)return false;
+  S.lastLink=L.key;
+  const name=L.name==null?(L.id===S.trip.pack?S.trip.name:""):L.name;
+  if(L.id===S.trip.pack&&name===S.trip.name){save();return false}
+  switchTo(L.id,name);
+  toast(`Resmål: ${PACKS[L.id].short}${name?" · "+name:""}`);
+  return true;
+}
+function markUrl(){
+  const id=S.trip.pack;S.lastLink=id+"|*";save();
+  try{const u=new URL(location.href);if(u.searchParams.has("resa")||u.searchParams.has("namn")){u.searchParams.delete("resa");u.searchParams.delete("namn");u.hash="";history.replaceState(null,"",u.href)}}catch(e){}
+  try{if(location.hash.slice(1)!==id)location.replace("#"+id)}catch(e){}
+  if(location.hash.slice(1)!==id)try{history.replaceState(null,"","#"+id)}catch(e){}
+}
+window.addEventListener("hashchange",()=>{if(applyLink()){renderAll();window.scrollTo({top:0})}});
+
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){return false}}
+async function shareLink(){
+  if(framed){toast(`Resmålet ${P().short} ligger nu i sidans länk. Dela sidan, så öppnar alla samma resa.`);return}
+  const p=P(),url=linkUrl(),title=p.title+(S.trip.name?" · "+S.trip.name:"");
+  try{if(navigator.share){await navigator.share({title,text:`Följ med och spana: ${title}. Öppna länken så spelar vi samma resa.`,url});return}}catch(e){if(e&&e.name==="AbortError")return}
+  toast(await copyText(url)?"Länken är kopierad – skicka den till resesällskapet":"Kunde inte kopiera länken");
+}
+
+/* Destination picker */
+const tripDlg=$("#tripDlg");
+let pick="skargard";
+function renderDests(){
+  const m=isDark()?"dark":"light";
+  $("#dests").innerHTML=IDS.map(id=>{const p=PACKS[id];return `<label class="dest"><input type="radio" name="dest" value="${id}"${id===pick?" checked":""}><span class="dcard"><span class="thumb" style="${styleStr(varsFor(id,m))}"><svg viewBox="0 0 800 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${p.scene("t"+id)}</svg></span><span class="dtxt"><span class="dn">${p.short}<span class="dot" aria-hidden="true">${ic("check")}</span></span><span class="ds">${p.kind} · ${p.all} kort</span></span></span></label>`}).join("");
+}
+function setPh(){$("#tripName").placeholder=PACKS[pick].placeholder}
+$("#tripBtn").addEventListener("click",()=>{
+  pick=S.trip.pack;renderDests();$("#tripName").value=S.trip.name;setPh();
+  $("#tripOnly").hidden=framed;
+  $("#tripShareLbl").textContent=framed?"Starta resan":"Starta och dela länk";
+  $("#tripHelp").textContent=framed?"Arrangören väljer resmål. Det hamnar i sidans länk, så alla som öppnar den spelar samma resa och samlar fynd på sin egen telefon.":"Arrangören väljer resmål och delar länken. Alla som öppnar den spelar samma resa och samlar fynd på sin egen telefon.";
+  if(tripDlg.showModal)tripDlg.showModal();
+});
+$("#dests").addEventListener("change",e=>{if(e.target.name==="dest"){pick=e.target.value;setPh()}});
+$("#tripX").addEventListener("click",()=>tripDlg.close());
+function chooseTrip(share){
+  const name=$("#tripName").value.trim().slice(0,40),changed=pick!==S.trip.pack||name!==S.trip.name;
+  tripDlg.close();
+  if(changed){switchTo(pick,name);renderAll();window.scrollTo({top:0})}
+  markUrl();
+  if(share)shareLink();else if(changed)toast(`Nu gäller ${PACKS[pick].short}`);
+}
+$("#tripOnly").addEventListener("click",()=>chooseTrip(false));
+$("#tripShare").addEventListener("click",()=>chooseTrip(true));
+$("#tripName").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();chooseTrip(!framed)}});
+
 $("#shareBtn").addEventListener("click",async()=>{
-  const t=totals(),lines=["Skärgårdsspaning · veckotörn Helsingfors–Åbo"];
-  for(const[k,g]of Object.entries(GAMES)){const f=S.found[k];if(f.length)lines.push(`${g.label}: ${f.length}/${g.items.length} · ${catPts(k)} p`)}
+  const p=P(),t=totals(),lines=[`${p.title} · ${S.trip.name||p.sub}`];
+  for(const[k,g]of Object.entries(p.cats)){const f=PS().found[k];if(f.length)lines.push(`${g.label}: ${f.length}/${g.items.length} · ${catPts(k)} p`)}
   lines.push(`Totalt: ${t.n} fynd, ${t.p} poäng`);
+  if(!framed)lines.push(`Spela med: ${linkUrl()}`);
   const text=lines.join("\n");
-  try{if(navigator.share){await navigator.share({text});return}}catch(e){if(e&&e.name==="AbortError")return}
-  try{await navigator.clipboard.writeText(text);toast("Resultatet är kopierat")}catch(e){toast("Kunde inte dela resultatet")}
+  try{if(navigator.share&&!framed){await navigator.share({text});return}}catch(e){if(e&&e.name==="AbortError")return}
+  toast(await copyText(text)?"Resultatet är kopierat":"Kunde inte dela resultatet");
 });
 
 const dlg=$("#dlg");
-function doReset(){for(const k in GAMES)S.found[k]=[];save();renderStats();renderSpana();toast("Veckan är nollställd")}
-$("#resetBtn").addEventListener("click",()=>{if(dlg.showModal)dlg.showModal();else doReset()});
+function doReset(){S.packs[S.trip.pack]=Object.assign(freshPack(S.trip.pack),{cat:PS().cat});save();renderStats();renderSpana();toast("Resan är nollställd")}
+$("#resetBtn").addEventListener("click",()=>{$("#dlgTxt").textContent=`Alla markerade fynd i ${P().title} tas bort. Andra resmål påverkas inte. Det går inte att ångra.`;if(dlg.showModal)dlg.showModal();else doReset()});
 $("#dlgNo").addEventListener("click",()=>dlg.close());
 $("#dlgOk").addEventListener("click",()=>{dlg.close();doReset()});
 
-/* Live AIS */
+/* Live AIS (archipelago only) */
 const DIRS=["N","NO","O","SO","S","SV","V","NV"];
 const rad=x=>x*Math.PI/180;
 function haversine(la1,lo1,la2,lo2){const a=Math.sin(rad(la2-la1)/2)**2+Math.cos(rad(la1))*Math.cos(rad(la2))*Math.sin(rad(lo2-lo1)/2)**2;return 6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a))}
@@ -620,30 +1147,27 @@ $("#findBtn").addEventListener("click",async()=>{
   btn.disabled=false;
 });
 
-/* Sounds */
-$("#soundList").innerHTML=SOUNDS.map(s=>`<a class="snd" href="https://xeno-canto.org/species/${s.sci}" target="_blank" rel="noopener"><span class="play">${ic("play")}</span><span><span class="nm">${s.n}</span><span class="sci">${s.sci.replace("-"," ")} · <span lang="fi">${s.fi}</span></span><span class="call">${s.call}</span><span class="src">Lyssna på xeno-canto ${ic("ext")}</span></span></a>`).join("");
-
 /* Quiz */
 const Q={order:[],idx:0,score:0,res:[]};
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function startQuiz(){Q.order=shuffle(QUIZ.map((_,i)=>i));Q.idx=0;Q.score=0;Q.res=[];renderQ()}
+function startQuiz(){Q.order=shuffle(P().quiz.map((_,i)=>i));Q.idx=0;Q.score=0;Q.res=[];renderQ()}
 function renderProg(){
   $("#qProg").innerHTML=Q.order.map((_,i)=>`<i class="${Q.res[i]===true?"ok":Q.res[i]===false?"no":i===Q.idx?"cur":""}"></i>`).join("");
   $("#qNum").textContent=Math.min(Q.idx+1,Q.order.length);$("#qTot").textContent=Q.order.length;$("#qScore").textContent=Q.score;
 }
 function renderQ(){
   renderProg();
-  const box=$("#quizBox"),n=Q.order.length;
+  const box=$("#quizBox"),n=Q.order.length,p=P();
   if(Q.idx>=n){
-    const msg=Q.score===n?"Skärgårdsmästare – alla rätt.":Q.score>=n*.6?"Vasskipper – bra koll på skärgården.":"Mer tid på däck behövs.";
+    const msg=Q.score===n?p.done[0]:Q.score>=n*.6?p.done[1]:p.done[2];
     box.innerHTML=`<div class="qcard qdone"><p class="k">Resultat</p><p class="big">${Q.score}<small> / ${n}</small></p><p>${msg}</p><button class="btn primary" id="qRestart">Spela igen</button></div>`;
     $("#qRestart").addEventListener("click",startQuiz);return;
   }
-  const it=QUIZ[Q.order[Q.idx]];
-  box.innerHTML=`<div class="qcard"><p class="qtext">${it.q}</p>${it.a.map((t,i)=>`<button class="opt" data-i="${i}"><span class="l">${"ABC"[i]}</span><span>${t}</span></button>`).join("")}<div class="qexpl" id="qExpl" hidden>${it.e}</div><button class="btn primary" id="qNext" hidden>${Q.idx+1<n?"Nästa fråga":"Se resultat"}</button></div>`;
+  const[q,opts,c,expl]=p.quiz[Q.order[Q.idx]];
+  box.innerHTML=`<div class="qcard"><p class="qtext">${q}</p>${opts.map((t,i)=>`<button class="opt" data-i="${i}"><span class="l">${"ABC"[i]}</span><span>${t}</span></button>`).join("")}<div class="qexpl" id="qExpl" hidden>${expl}</div><button class="btn primary" id="qNext" hidden>${Q.idx+1<n?"Nästa fråga":"Se resultat"}</button></div>`;
   box.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
-    const pick=+b.dataset.i,ok=pick===it.c;
-    box.querySelectorAll(".opt").forEach(o=>{const oi=+o.dataset.i;o.classList.add(oi===it.c?"correct":oi===pick?"wrong":"dim");o.disabled=true});
+    const pickI=+b.dataset.i,ok=pickI===c;
+    box.querySelectorAll(".opt").forEach(o=>{const oi=+o.dataset.i;o.classList.add(oi===c?"correct":oi===pickI?"wrong":"dim");o.disabled=true});
     if(ok)Q.score++;Q.res[Q.idx]=ok;renderProg();
     $("#qExpl").hidden=false;const nx=$("#qNext");nx.hidden=false;nx.focus();
   }));
@@ -651,8 +1175,9 @@ function renderQ(){
 }
 
 function start(data){
-  S=normalize(data&&data.found?data:readSaved());
-  renderStats();renderSpana();drawRadar([]);setView(S.view);
+  S=normalize(data&&data.packs?data:readSaved());
+  applyLink();
+  renderAll();drawRadar([]);
 }
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
