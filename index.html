@@ -506,6 +506,72 @@
   .chatRow input{flex:1;font-size:15px;padding:12px;border-radius:12px;
     border:2.5px solid rgba(11,36,54,.14);font-family:inherit;}
   @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;}}
+/* ==RESA-CSS== */
+  /* Reseläge: hero med resmålets scen, statistik, genvägar, topplista och resmålsväljaren */
+  .tHero{position:relative;overflow:hidden;width:100%;border-radius:18px;aspect-ratio:8/3.6;min-height:156px;margin:4px 0 12px;
+    background:#cfdbe8;box-shadow:0 10px 26px rgba(0,0,0,.28);}
+  .tSc{display:block;}
+  .tScene{position:absolute;inset:0;width:100%;height:100%;}
+  .tHeroTxt{position:relative;padding:16px 18px;max-width:72%;}
+  .tKind{font-family:"Helvetica Neue",Arial,sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.75;}
+  .tHero h2{margin:4px 0 8px;font-size:clamp(26px,8vw,34px);line-height:1.02;font-weight:700;letter-spacing:-.01em;}
+  .tTrip{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top;
+    font-family:"Helvetica Neue",Arial,sans-serif;font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;
+    background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
+  .tStatsCard{padding:14px 12px 13px;}
+  .tStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;}
+  .tStat b{display:block;font-size:24px;line-height:1.1;font-weight:700;}
+  .tStat b span{font-size:13px;color:#8a9aa2;font-weight:600;}
+  .tStat small{display:block;margin-top:3px;font-family:"Helvetica Neue",Arial,sans-serif;font-size:10.5px;line-height:1.25;color:#5a6b73;overflow-wrap:anywhere;}
+  .tBar{height:8px;border-radius:99px;background:rgba(11,36,54,.12);overflow:hidden;margin-top:12px;}
+  .tBar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#f2c14e,var(--buoy));transition:width .4s;}
+  .tActs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px;}
+  .tAct{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;background:var(--sand);color:var(--ink);border:none;border-radius:14px;
+    padding:12px 6px 11px;font-family:inherit;font-size:14.5px;font-weight:600;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.18);transition:transform .1s,box-shadow .1s;}
+  .tAct span{font-size:24px;line-height:1.1;}
+  .tAct small{font-family:"Helvetica Neue",Arial,sans-serif;font-size:10.5px;font-weight:500;color:#6c7c84;}
+  .tAct:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.18);}
+  .tLbRow{display:flex;align-items:center;gap:8px;padding:8px 2px;border-top:1px solid rgba(11,36,54,.08);font-size:15px;}
+  .tLbRow:first-of-type{border-top:0;}
+  .tLbRow.me{font-weight:700;}
+  .tLbMed{width:24px;text-align:center;flex:none;}
+  .tLbWho{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .tLbN{font-family:"Helvetica Neue",Arial,sans-serif;font-size:11.5px;color:#6c7c84;flex:none;}
+  .tLbRow b{flex:none;min-width:44px;text-align:right;}
+  .tShare{display:block;width:100%;margin-top:10px;}
+  .tChange{display:block;width:100%;margin:2px 0 8px;}
+  .tKidNote{text-align:center;}
+  .tEmpty .goBtn{margin-top:4px;}
+  #rCatChips .chip{font-family:"Helvetica Neue",Arial,sans-serif;}
+  .rTitle{text-align:center;margin:4px 0 2px;font-size:20px;font-weight:600;}
+  .tPhr .top{align-items:center;gap:10px;}
+  .tPhr .play{flex:none;min-width:44px;min-height:44px;font-size:18px;border:none;cursor:pointer;}
+  .tPick{text-align:left;max-height:calc(100dvh - 40px);overflow-y:auto;}
+  .tPick .em,.tPick h2{text-align:center;}
+  .tPick h2{margin:10px 0 4px;}
+  .tPick .tPickSub{text-align:center;margin:0 0 12px;}
+  .tDests{display:grid;gap:8px;}
+  .tDest{display:grid;grid-template-columns:96px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;padding:7px 12px 7px 7px;
+    border-radius:14px;border:2px solid #e2dccf;background:#fff;color:var(--ink);text-align:left;font-family:inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s;}
+  .tDest[aria-checked="true"]{border-color:var(--sea);box-shadow:0 0 0 3px rgba(20,80,107,.16);}
+  .tDest:focus-visible{outline:3px solid #f2c14e;outline-offset:2px;}
+  .tThumb{display:block;width:96px;height:56px;border-radius:9px;overflow:hidden;background:#cfdbe8;}
+  .tThumbSvg{width:100%;height:100%;}
+  .tDestTxt b{display:block;font-size:16px;font-weight:600;}
+  .tDestTxt small{display:block;font-family:"Helvetica Neue",Arial,sans-serif;font-size:11.5px;color:#5a6b73;margin-top:2px;}
+  .tDestCk{width:24px;height:24px;border-radius:50%;border:2px solid #cfc7b8;display:grid;place-items:center;color:transparent;font-size:13px;font-weight:800;}
+  .tDest[aria-checked="true"] .tDestCk{background:var(--sea);border-color:var(--sea);color:#fff;}
+  .tNameField{margin-top:14px;}
+  .tPickNote{font-size:12px !important;margin:0 0 10px !important;text-align:center;}
+  /* scendetaljer (Paris: glitter i Eiffeltornet, ljusstrimmor och krusningar på Seine) */
+  .tSc .streak{fill:none;stroke:var(--glow);stroke-linecap:round;stroke-width:3;opacity:.75;}
+  .tSc .wave{fill:none;stroke:#fff;stroke-linecap:round;stroke-width:2;opacity:var(--streak);}
+  .tSc .spark circle{animation:tTw 1.8s ease-in-out infinite;}
+  .tSc .spark circle:nth-child(2n){animation-delay:-.6s;}
+  .tSc .spark circle:nth-child(3n){animation-delay:-1.2s;}
+  @keyframes tTw{50%{opacity:.1;}}
+  @media (prefers-reduced-motion:reduce){.tSc .spark circle{animation:none;}}
+/* ==/RESA-CSS== */
 </style>
 </head>
 <body>
@@ -624,6 +690,25 @@
     <p class="soundIntro">Resor för er båt — loggboken över hamnar ni redan seglat, och en planerare för nästa resa.</p>
     <div id="tripsBox"></div>
   </div>
+<!-- ==RESA-VIEWS== -->
+  <div id="resaView" class="sounds" style="display:none">
+    <div id="resaBox"></div>
+  </div>
+  <div id="rspotView" style="display:none">
+    <div class="catChips" id="rCatChips"></div>
+    <div class="scorebar">
+      <div><div class="label">Mina i kategorin</div><div class="tally"><span id="rCount">0</span> / <span id="rTotal">0</span></div></div>
+      <div style="text-align:right"><div class="label">Poäng</div><div class="tally" id="rPoints">0</div></div>
+    </div>
+    <div class="grid" id="rGrid"></div>
+    <p class="hint">Tryck på ett kort när du ser något. Orange = ovanligt, värt mer. Små märken = andra i familjen som redan hittat det.</p>
+  </div>
+  <div id="rguideView" class="sounds" style="display:none">
+    <h2 class="rTitle" id="rguideTitle">Guide</h2>
+    <p class="soundIntro" id="rguideIntro"></p>
+    <div id="rguideList"></div>
+  </div>
+<!-- ==/RESA-VIEWS== -->
   <div id="kaptenView" class="sounds" style="display:none">
     <div id="kaptenBox"></div>
   </div>
@@ -690,7 +775,11 @@ function boatSpecQuestions(prefix){
   return qs;
 }
 function allPopQuiz(){return POPQUIZ.concat(boatSpecQuestions(""));}
-function allQuiz(){return QUIZ.concat(boatSpecQuestions("OM BÅTEN: "));}
+function allQuiz(){
+  const p=activeTravelPack(); // reseläget: resmålets egna frågor
+  if(p)return p.quiz.map(([q,a,c,e])=>({q,a,c,e}));
+  return QUIZ.concat(boatSpecQuestions("OM BÅTEN: "));
+}
 const BOAT_SPEC_FIELDS=[["Model","Modell",BOAT_MODEL_POOL],["Loa","Längd",BOAT_LOA_POOL],["Beam","Bredd",BOAT_BEAM_POOL],
   ["Draft","Djupgående",BOAT_DRAFT_POOL],["Mast","Masthöjd",BOAT_MAST_POOL],["Weight","Vikt",BOAT_WEIGHT_POOL],["Rig","Riggtyp",BOAT_RIG_POOL],
   ["Engine","Motor",BOAT_ENGINE_POOL],["Oil","Motorolja",BOAT_OIL_POOL]];
@@ -1275,6 +1364,566 @@ function aisType(t){
   if(t===35) return "Myndighetsfartyg";
   return "Fartyg";
 }
+// ==RESA-JS==
+// ===== RESELÄGE (fas 3) — start =====
+// Resmålspaketen (Lappland/Paris/Rom) och deras scener kommer från den fristående resespelsgrenen
+// claude/gallant-allen-ag46j9. Scenerna ritas i en 800×300-ruta och färgas med CSS-variabler per resmål.
+const TRAVEL_SCENES=(()=>{
+const LG=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--${a})"/><stop offset="1" style="stop-color:var(--${b})"/></linearGradient>`;
+const RG=(id,c)=>`<radialGradient id="${id}"><stop offset="0" style="stop-color:var(--${c});stop-opacity:.95"/><stop offset="1" style="stop-color:var(--${c});stop-opacity:0"/></radialGradient>`;
+const F=(v,d,x="")=>`<path style="fill:var(--${v})"${x} d="${d}"/>`;
+const STARS=op=>`<g style="fill:#fff;opacity:${op}">${[[330,40,1.4],[420,22,1.1],[470,70,1.3],[560,34,1],[640,18,1.4],[700,52,1.1],[210,60,1.2],[120,30,1],[760,90,1],[600,84,.9],[280,96,1],[520,108,.9]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g>`;
+const NIGHT="calc(var(--night) * .85)";
+return {
+lappland:u=>`<defs>${LG(u+"S","sky1","sky2")}${LG(u+"G","snow","snow2")}${RG(u+"R","glow")}<linearGradient id="${u}A" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color:var(--aur1);stop-opacity:.8"/><stop offset=".6" style="stop-color:var(--aur1);stop-opacity:.22"/><stop offset="1" style="stop-color:var(--aur2);stop-opacity:0"/></linearGradient></defs>
+<rect width="800" height="300" fill="url(#${u}S)"/>${STARS(NIGHT)}
+<g style="opacity:var(--night)"><path fill="url(#${u}A)" d="M290 96C370 72 430 106 520 82S690 42 800 64V98C700 80 640 118 540 112S380 106 290 124Z"/><path fill="url(#${u}A)" opacity=".7" d="M460 44C530 22 600 54 680 32S770 16 800 22V46C760 42 700 68 640 64S540 62 460 76Z"/></g>
+<circle cx="330" cy="152" r="110" fill="url(#${u}R)"/>
+<circle cx="330" cy="152" r="15" style="fill:var(--sun);opacity:calc(1 - var(--night))"/><circle cx="742" cy="48" r="9" style="fill:var(--sun);opacity:var(--night)"/>
+${F("fellB","M200 198C270 178 340 158 410 156C470 154 520 172 570 198Z")}
+${F("fell","M420 206C500 184 580 134 680 118C730 112 770 118 800 126V206Z")}
+${F("fell2","M682 118C700 142 716 170 712 206H800V126C770 118 730 112 682 118Z")}
+${F("far","M0 210L0 207L2.6 195.7L5.3 207L4.2 207L6.7 196.8L9.3 207L8.3 207L11.5 199.4L14.7 207L13.4 207L17 197.5L20.5 207L19.1 207L22.5 194.6L25.9 207L24.6 207L27.5 200.9L30.3 207L29.2 207L32.1 196.3L35.1 207L33.9 207L36.7 199.8L39.5 207L38.4 207L42.3 196.4L46.1 207L44.6 207L47.7 194.8L50.9 207L49.6 207L52.6 196.3L55.6 207L54.4 207L57.2 198L60 207L58.9 207L62.6 194.6L66.3 207L64.8 207L68.7 198.3L72.5 207L70.9 207L74.3 198.8L77.7 207L76.3 207L79 197.5L81.8 207L80.7 207L84.4 195.1L88.2 207L86.7 207L90.2 194.3L93.8 207L92.4 207L95.3 199.8L98.2 207L97 207L100.2 199.1L103.4 207L102.1 207L105 198.1L107.8 207L106.6 207L110.1 197.5L113.5 207L112.1 207L115.1 195.1L118.1 207L116.9 207L120.9 197.8L124.8 207L123.3 207L125.9 200.8L128.5 207L127.4 207L131.2 200.7L135.1 207L133.5 207L137.1 197L140.7 207L139.2 207L142.2 195.5L145.2 207L144 207L146.5 200L149 207L148 207L151.2 200.8L154.4 207L153.1 207L156.9 199.3L160.6 207L159.1 207L161.8 200.7L164.5 207L163.4 207L166.9 197.9L170.3 207L169 207L172.4 196.4L175.8 207L174.5 207L178.2 194.3L181.9 207L180.4 207L183.9 199.6L187.5 207L186 207L189.3 199.7L192.5 207L191.2 207L193.7 197.7L196.2 207L195.2 207L198.8 199.7L202.4 207L200.9 207L203.8 198.6L206.7 207L205.6 207L209.1 197.4L212.7 207L211.3 207L214.7 195.7L218.1 207L216.7 207L219.8 195.5L222.9 207L221.7 207L225.5 200.4L229.4 207L227.8 207L231.7 195.9L235.6 207L234.1 207L236.8 197.8L239.5 207L238.4 207L241.8 194.6L245.3 207L243.9 207L247 197L250 207L248.8 207L252.6 195.4L256.4 207L254.9 207L258.8 197.8L262.7 207L261.2 207L264.7 199.6L268.1 207L266.7 207L270.3 195.3L273.9 207L272.5 207L275.9 196L279.4 207L278 207L280.8 194.7L283.7 207L282.5 207L286.5 194.2L290.5 207L288.9 207L292.2 195.5L295.5 207L294.2 207L297.1 194.6L300.1 207L298.9 207L302.7 198.6L306.5 207L305 207L307.6 197.9L310.2 207L309.2 207L312.5 195.6L315.8 207L314.5 207L317.7 200.8L321 207L319.7 207L323.4 200.6L327.1 207L325.6 207L329.3 199.8L333 207L331.5 207L334.5 195.5L337.5 207L336.3 207L339.1 200L341.8 207L340.7 207L344 195.9L347.2 207L345.9 207L349.7 196.2L353.4 207L351.9 207L355.9 197.6L359.8 207L358.2 207L362.1 200.4L366.1 207L364.5 207L367.3 197.3L370.2 207L369 207L372 195.9L374.9 207L373.7 207L377.2 197.3L380.6 207L379.2 207L383 197.1L386.8 207L385.3 207L388.2 198.3L391.2 207L390 207L393.8 194.7L397.6 207L396 207L398.9 195L401.7 207L400.5 207L404.5 197.3L408.5 207L406.9 207L410.2 199.6L413.6 207L412.2 207L415.6 197.5L418.9 207L417.5 207L420.9 200.8L424.4 207L423 207L426.9 197.4L430.9 207L429.3 207L432.4 195.4L435.5 207L434.3 207L437.6 197.6L441 207L439.6 207L443.2 200.5L446.7 207L445.3 207L448.6 198.1L451.9 207L450.6 207L454.5 194.5L458.4 207L456.9 207L459.8 197.7L462.7 207L461.5 207L464.2 198L466.9 207L465.8 207L469.5 194.7L473.3 207L471.8 207L475 198.8L478.2 207L476.9 207L479.7 196.7L482.5 207L481.4 207L485.3 200.1L489.2 207L487.6 207L491.3 200.8L494.9 207L493.5 207L496.3 199.4L499.1 207L497.9 207L501.5 198.7L505 207L500 212L0 212Z")}${F("far","M0 210L0 207L2.6 195.7L5.3 207L4.2 207L6.7 196.8L9.3 207L8.3 207L11.5 199.4L14.7 207L13.4 207L17 197.5L20.5 207L19.1 207L22.5 194.6L25.9 207L24.6 207L27.5 200.9L30.3 207L29.2 207L32.1 196.3L35.1 207L33.9 207L36.7 199.8L39.5 207L38.4 207L42.3 196.4L46.1 207L44.6 207L47.7 194.8L50.9 207L49.6 207L52.6 196.3L55.6 207L54.4 207L57.2 198L60 207L58.9 207L62.6 194.6L66.3 207L64.8 207L68.7 198.3L72.5 207L70.9 207L74.3 198.8L77.7 207L76.3 207L79 197.5L81.8 207L80.7 207L84.4 195.1L88.2 207L86.7 207L90.2 194.3L93.8 207L92.4 207L95.3 199.8L98.2 207L97 207L100.2 199.1L103.4 207L102.1 207L105 198.1L107.8 207L106.6 207L110.1 197.5L113.5 207L112.1 207L115.1 195.1L118.1 207L116.9 207L120.9 197.8L124.8 207L123.3 207L125.9 200.8L128.5 207L127.4 207L131.2 200.7L135.1 207L133.5 207L137.1 197L140.7 207L139.2 207L142.2 195.5L145.2 207L144 207L146.5 200L149 207L148 207L151.2 200.8L154.4 207L153.1 207L156.9 199.3L160.6 207L159.1 207L161.8 200.7L164.5 207L163.4 207L166.9 197.9L170.3 207L169 207L172.4 196.4L175.8 207L174.5 207L178.2 194.3L181.9 207L180.4 207L183.9 199.6L187.5 207L186 207L189.3 199.7L192.5 207L191.2 207L193.7 197.7L196.2 207L195.2 207L198.8 199.7L202.4 207L200.9 207L203.8 198.6L206.7 207L205.6 207L209.1 197.4L212.7 207L211.3 207L214.7 195.7L218.1 207L216.7 207L219.8 195.5L222.9 207L221.7 207L225.5 200.4L229.4 207L227.8 207L231.7 195.9L235.6 207L234.1 207L236.8 197.8L239.5 207L238.4 207L241.8 194.6L245.3 207L243.9 207L247 197L250 207L248.8 207L252.6 195.4L256.4 207L254.9 207L258.8 197.8L262.7 207L261.2 207L264.7 199.6L268.1 207L266.7 207L270.3 195.3L273.9 207L272.5 207L275.9 196L279.4 207L278 207L280.8 194.7L283.7 207L282.5 207L286.5 194.2L290.5 207L288.9 207L292.2 195.5L295.5 207L294.2 207L297.1 194.6L300.1 207L298.9 207L302.7 198.6L306.5 207L305 207L307.6 197.9L310.2 207L309.2 207L312.5 195.6L315.8 207L314.5 207L317.7 200.8L321 207L319.7 207L323.4 200.6L327.1 207L325.6 207L329.3 199.8L333 207L331.5 207L334.5 195.5L337.5 207L336.3 207L339.1 200L341.8 207L340.7 207L344 195.9L347.2 207L345.9 207L349.7 196.2L353.4 207L351.9 207L355.9 197.6L359.8 207L358.2 207L362.1 200.4L366.1 207L364.5 207L367.3 197.3L370.2 207L369 207L372 195.9L374.9 207L373.7 207L377.2 197.3L380.6 207L379.2 207L383 197.1L386.8 207L385.3 207L388.2 198.3L391.2 207L390 207L393.8 194.7L397.6 207L396 207L398.9 195L401.7 207L400.5 207L404.5 197.3L408.5 207L406.9 207L410.2 199.6L413.6 207L412.2 207L415.6 197.5L418.9 207L417.5 207L420.9 200.8L424.4 207L423 207L426.9 197.4L430.9 207L429.3 207L432.4 195.4L435.5 207L434.3 207L437.6 197.6L441 207L439.6 207L443.2 200.5L446.7 207L445.3 207L448.6 198.1L451.9 207L450.6 207L454.5 194.5L458.4 207L456.9 207L459.8 197.7L462.7 207L461.5 207L464.2 198L466.9 207L465.8 207L469.5 194.7L473.3 207L471.8 207L475 198.8L478.2 207L476.9 207L479.7 196.7L482.5 207L481.4 207L485.3 200.1L489.2 207L487.6 207L491.3 200.8L494.9 207L493.5 207L496.3 199.4L499.1 207L497.9 207L501.5 198.7L505 207L500 212L0 212Z",' transform="translate(430 -4)"')}
+<path fill="url(#${u}G)" d="M0 210C200 204 500 202 800 208V300H0Z"/>
+<g style="fill:none;stroke:var(--lift);stroke-width:1.4;stroke-linecap:round"><path d="M566 204 706 112"/><path d="M612.7 173.3v15M608.7 173.3h8M659.3 142.7v14M655.3 142.7h8"/><path d="M587 190.2v7m-3 0h6m-6 0v-3M624.8 165.4v7m-3 0h6m-6 0v-3M647.2 150.6v7m-3 0h6m-6 0v-3M685 125.8v7m-3 0h6m-6 0v-3"/></g>
+${F("lift","M556 200h14v9h-14zM700 108h13v9h-13z")}
+${F("tyk","M599.5 262Q597.8 257.9 600.3 253.7Q600.5 249.6 603 245.4Q600.5 241.3 603 237.1Q603.6 233 606.1 228.9Q604.3 224.7 606.8 220.6Q606.7 216.4 609.2 212.3Q609 208.1 611.5 204Q617.3 216.4 614.8 212.3Q619.7 224.7 617.2 220.6Q620.4 233 617.9 228.9Q623.5 241.3 621 237.1Q623.5 249.6 621 245.4Q626.2 257.9 623.7 253.7Q627 266.1 624.5 262ZM623.9 270Q622.3 264.4 624.8 258.9Q624.2 253.3 626.7 247.7Q626.5 242.1 629 236.6Q627.9 231 630.4 225.4Q630.7 219.9 633.2 214.3Q632.5 208.7 635 203.1Q636.9 197.6 639.4 192Q647.5 208.7 645 203.1Q649.3 219.9 646.8 214.3Q652.1 231 649.6 225.4Q653.5 242.1 651 236.6Q655.8 253.3 653.3 247.7Q657.7 264.4 655.2 258.9Q658.6 275.6 656.1 270ZM657.1 258Q654 254.3 656.5 250.6Q655.6 246.9 658.1 243.1Q658.7 239.4 661.2 235.7Q659.9 232 662.4 228.3Q660.2 224.6 662.7 220.9Q662.9 217.1 665.4 213.4Q665.3 209.7 667.8 206Q673.1 217.1 670.6 213.4Q675.8 224.6 673.3 220.9Q676.1 232 673.6 228.3Q677.3 239.4 674.8 235.7Q680.4 246.9 677.9 243.1Q682 254.3 679.5 250.6Q681.4 261.7 678.9 258ZM688.8 272Q687.9 265.9 690.4 259.7Q688.9 253.6 691.4 247.4Q690.6 241.3 693.1 235.1Q692.8 229 695.3 222.9Q697.3 216.7 699.8 210.6Q699 204.4 701.5 198.3Q701.7 192.1 704.2 186Q713 204.4 710.5 198.3Q714.7 216.7 712.2 210.6Q719.2 229 716.7 222.9Q721.4 241.3 718.9 235.1Q723.1 253.6 720.6 247.4Q724.1 265.9 721.6 259.7Q725.7 278.1 723.2 272ZM727.9 262Q727 257.4 729.5 252.9Q728.5 248.3 731 243.7Q731.2 239.1 733.7 234.6Q732.8 230 735.3 225.4Q734.6 220.9 737.1 216.3Q735 211.7 737.5 207.1Q737.1 202.6 739.6 198Q749 211.7 746.5 207.1Q749.4 220.9 746.9 216.3Q751.2 230 748.7 225.4Q752.8 239.1 750.3 234.6Q755.5 248.3 753 243.7Q757 257.4 754.5 252.9Q758.6 266.6 756.1 262ZM759.2 270Q758.3 264.3 760.8 258.6Q760.2 252.9 762.7 247.1Q762.5 241.4 765 235.7Q764.3 230 766.8 224.3Q768 218.6 770.5 212.9Q768.8 207.1 771.3 201.4Q771.5 195.7 774 190Q783.2 207.1 780.7 201.4Q784 218.6 781.5 212.9Q787.7 230 785.2 224.3Q789.5 241.4 787 235.7Q791.8 252.9 789.3 247.1Q793.7 264.3 791.2 258.6Q795.3 275.7 792.8 270Z")}${F("tykS","M612 262L624.5 262L623.7 253.7L621 245.4L621 237.1L617.9 228.9L617.2 220.6L614.8 212.3L612 204ZM640 270L656.1 270L655.2 258.9L653.3 247.7L651 236.6L649.6 225.4L646.8 214.3L645 203.1L640 192ZM668 258L678.9 258L679.5 250.6L677.9 243.1L674.8 235.7L673.6 228.3L673.3 220.9L670.6 213.4L668 206ZM706 272L723.2 272L721.6 259.7L720.6 247.4L718.9 235.1L716.7 222.9L712.2 210.6L710.5 198.3L706 186ZM742 262L756.1 262L754.5 252.9L753 243.7L750.3 234.6L748.7 225.4L746.9 216.3L746.5 207.1L742 198ZM776 270L792.8 270L791.2 258.6L789.3 247.1L787 235.7L785.2 224.3L781.5 212.9L780.7 201.4L776 190Z",' opacity=".55"')}${F("tykG","M615 236.4l3 -2l2 3l-3 2zM614.9 241.3l3 -2l2 3l-3 2zM613.1 236.4l3 -2l2 3l-3 2zM647.6 226.5l3 -2l2 3l-3 2zM643 219.6l3 -2l2 3l-3 2zM648.6 244.8l3 -2l2 3l-3 2zM670.6 226.4l3 -2l2 3l-3 2zM668.8 227.6l3 -2l2 3l-3 2zM672.3 238.7l3 -2l2 3l-3 2zM713.1 235.3l3 -2l2 3l-3 2zM706.7 250.2l3 -2l2 3l-3 2zM706.4 254.1l3 -2l2 3l-3 2zM742.7 219.8l3 -2l2 3l-3 2zM749.3 250.2l3 -2l2 3l-3 2zM747.9 236.1l3 -2l2 3l-3 2zM780.4 250l3 -2l2 3l-3 2zM779.9 225.5l3 -2l2 3l-3 2zM777.6 249.4l3 -2l2 3l-3 2z",' opacity=".5"')}
+<path style="fill:none;stroke:var(--track);stroke-width:1.6;stroke-linecap:round" d="M300 300C340 276 400 256 470 246M310 300C350 278 408 259 476 249"/>
+${F("kota","M486 240 511 198 536 240Z")}${F("kotaS","M511 198 536 240H511Z")}
+<path style="fill:none;stroke:var(--kotaS);stroke-width:1.6;stroke-linecap:round" d="M507 203 502 191M515 203 520 191M511 199V189"/>
+${F("door","M505 240v-11a6 6 0 0 1 12 0v11z")}
+<path style="fill:none;stroke:var(--smoke);stroke-width:3;stroke-linecap:round;opacity:.5" d="M512 186C506 178 518 172 512 164S518 152 514 144"/>
+<g transform="translate(392 238)">${F("deer","M10 -27C16 -30 32 -30 40 -27.5C45 -26 47 -22 46 -18L45.5 0H43L42.5 -13H40.5L40 0H37.5L37 -14C30 -12 20 -12 15 -14L14.5 0H12L11.5 -13H10L9.5 0H7L7 -17C5 -20 4 -24 3.5 -28L0 -31L-6.5 -30.5C-8 -30.5 -8.5 -32 -7.5 -33L-2 -36C1 -37.5 3 -36 5 -33C7 -30 8 -28 10 -27Z")}<path style="fill:none;stroke:var(--deer);stroke-width:1.6;stroke-linecap:round" d="M-1 -36.5C-2 -42 0 -47 4 -50M.5 -45-4 -47.5M-.5 -41-4.5 -42.5M1.5 -37C1 -42 4 -46 8 -48M5 -44.5 9 -43"/></g>`,
+paris:u=>`<defs>${LG(u+"S","sky1","sky2")}${LG(u+"W","river1","river2")}${RG(u+"R","glow")}</defs>
+<rect width="800" height="300" fill="url(#${u}S)"/>${STARS(NIGHT)}
+<circle cx="430" cy="144" r="104" fill="url(#${u}R)"/><circle cx="430" cy="144" r="16" style="fill:var(--sun)"/>
+${F("far","M0 205L0 171L4 162.3L19.1 162.3L19.1 153.9L24.1 153.9L24.1 162.3L12.7 162.3L12.7 154.1L17.7 154.1L17.7 162.3L42.7 162.3L46.7 171L46.7 169.3L50.7 163.5L62.3 163.5L62.3 158.1L67.3 158.1L67.3 163.5L75.2 163.5L75.2 155.7L80.2 155.7L80.2 163.5L90 163.5L94 169.3L94 180.5L98 171.6L110.2 171.6L110.2 163.3L115.2 163.3L115.2 171.6L125.2 171.6L129.2 180.5L129.2 159.3L133.2 150.8L147.9 150.8L147.9 144.5L152.9 144.5L152.9 150.8L160.9 150.8L164.9 159.3L164.9 160.2L168.9 154.3L187.2 154.3L187.2 146.6L192.2 146.6L192.2 154.3L186 154.3L186 148.2L191 148.2L191 154.3L211.5 154.3L215.5 160.2L215.5 180.3L219.5 171.9L236.1 171.9L236.1 166L241.1 166L241.1 171.9L235 171.9L235 166.6L240 166.6L240 171.9L273.4 171.9L277.4 180.3L277.4 167.2L281.4 158.8L287.6 158.8L287.6 153.7L292.6 153.7L292.6 158.8L308.3 158.8L308.3 153L313.3 153L313.3 158.8L328.9 158.8L332.9 167.2L332.9 157.7L336.9 151.2L356.8 151.2L356.8 143.9L361.8 143.9L361.8 151.2L348.4 151.2L348.4 143.5L353.4 143.5L353.4 151.2L388.8 151.2L392.8 157.7L392.8 161.9L396.8 156.8L417.1 156.8L417.1 151.4L422.1 151.4L422.1 156.8L406.1 156.8L406.1 151.4L411.1 151.4L411.1 156.8L432.3 156.8L436.3 161.9L436.3 173.2L440.3 167.5L450.4 167.5L450.4 161.8L455.4 161.8L455.4 167.5L467.9 167.5L471.9 173.2L471.9 160.5L475.9 152.9L492.8 152.9L492.8 143.9L497.8 143.9L497.8 152.9L522.4 152.9L526.4 160.5L526.4 177.9L530.4 169L546.4 169L546.4 163.9L551.4 163.9L551.4 169L536.7 169L536.7 160L541.7 160L541.7 169L556.4 169L560.4 177.9L560.4 167.9L564.4 162.7L574.6 162.7L574.6 156.7L579.6 156.7L579.6 162.7L607.3 162.7L611.3 167.9L611.3 163.4L615.3 157.2L621.8 157.2L621.8 151.4L626.8 151.4L626.8 157.2L662.9 157.2L666.9 163.4L666.9 156.8L670.9 150.3L678.7 150.3L678.7 143L683.7 143L683.7 150.3L699.8 150.3L699.8 144.8L704.8 144.8L704.8 150.3L714.8 150.3L718.8 156.8L718.8 170L722.8 163.8L745.4 163.8L745.4 157.8L750.4 157.8L750.4 163.8L759.6 163.8L763.6 170L763.6 175L767.6 166.3L783.5 166.3L783.5 159.7L788.5 159.7L788.5 166.3L798.9 166.3L802.9 175L802.9 156.9L806.9 151.7L811.9 151.7L811.9 142.9L816.9 142.9L816.9 151.7L846.4 151.7L850.4 156.9L850.4 205Z",' transform="translate(0 -10)"')}
+<g transform="translate(706 206) scale(.86)">${F("eif","M-1.2 -202H1.2V-188L3.5 -186V-180L5 -178L10 -113H15V-106H12Q16 -80 24 -63H31V-56H27Q30 -20 50 0H34C30 -22 16 -36 0 -36C-16 -36 -30 -22 -34 0H-50Q-30 -20 -27 -56H-31V-63H-24Q-16 -80 -12 -106H-15V-113H-10L-5 -178L-3.5 -180V-186L-1.2 -188Z")}<g class="spark" style="fill:#fff;opacity:var(--night)">${[[0,-172],[-3,-150],[4,-136],[-6,-122],[8,-98],[-11,-88],[14,-76],[-18,-66],[22,-48],[-25,-40],[30,-24],[-34,-14],[2,-110]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.7"/>`).join("")}</g></g>
+<g transform="translate(0 -46)">${F("fac","M-10 252V218.7H42.7V252ZM42.7 252V216.9H111.7V252ZM111.7 252V218.2H162.7V252ZM162.7 252V218.5H215V252ZM215 252V213.7H278.2V252ZM278.2 252V206.4H330V252ZM330 252V206.8H388.4V252ZM388.4 252V215.8H444.8V252ZM444.8 252V225H500.9V252ZM500.9 252V219.8H565.3V252ZM565.3 252V205.7H615.2V252ZM615.2 252V221.5H686.7V252ZM686.7 252V218.4H733.3V252ZM733.3 252V214.7H799.8V252ZM799.8 252V217.8H847.9V252Z")}${F("roof","M-11 218.7L-5 208.7H37.7L43.7 218.7ZM41.7 216.9L47.7 206.7H106.7L112.7 216.9ZM110.7 218.2L116.7 209H157.7L163.7 218.2ZM161.7 218.5L167.7 206.1H210L216 218.5ZM214 213.7L220 201H273.2L279.2 213.7ZM277.2 206.4L283.2 196.3H325L331 206.4ZM329 206.8L335 197.1H383.4L389.4 206.8ZM387.4 215.8L393.4 206.3H439.8L445.8 215.8ZM443.8 225L449.8 212H495.9L501.9 225ZM499.9 219.8L505.9 208.4H560.3L566.3 219.8ZM564.3 205.7L570.3 196.6H610.2L616.2 205.7ZM614.2 221.5L620.2 208.6H681.7L687.7 221.5ZM685.7 218.4L691.7 207.5H728.3L734.3 218.4ZM732.3 214.7L738.3 201.7H794.8L800.8 214.7ZM798.8 217.8L804.8 205.8H842.9L848.9 217.8Z")}${F("win","M-1 217.7V212.7h5V217.7ZM17 217.7V212.7h5V217.7ZM-0.2 223.7h5v7h-5ZM10.8 223.7h5v7h-5ZM21.8 223.7h5v7h-5ZM-0.2 234.7h5v7h-5ZM10.8 234.7h5v7h-5ZM21.8 234.7h5v7h-5ZM51.7 215.9V210.7h5V215.9ZM69.7 215.9V210.7h5V215.9ZM87.7 215.9V210.7h5V215.9ZM49.7 221.9h5v7h-5ZM60.7 221.9h5v7h-5ZM71.7 221.9h5v7h-5ZM82.7 221.9h5v7h-5ZM93.7 221.9h5v7h-5ZM49.7 232.9h5v7h-5ZM60.7 232.9h5v7h-5ZM71.7 232.9h5v7h-5ZM82.7 232.9h5v7h-5ZM93.7 232.9h5v7h-5ZM120.7 217.2V213h5V217.2ZM138.7 217.2V213h5V217.2ZM120.7 223.2h5v7h-5ZM131.7 223.2h5v7h-5ZM142.7 223.2h5v7h-5ZM120.7 234.2h5v7h-5ZM131.7 234.2h5v7h-5ZM142.7 234.2h5v7h-5ZM171.7 217.5V210.1h5V217.5ZM189.7 217.5V210.1h5V217.5ZM172.3 223.5h5v7h-5ZM183.3 223.5h5v7h-5ZM194.3 223.5h5v7h-5ZM172.3 234.5h5v7h-5ZM183.3 234.5h5v7h-5ZM194.3 234.5h5v7h-5ZM224 212.7V205h5V212.7ZM242 212.7V205h5V212.7ZM260 212.7V205h5V212.7ZM224.6 218.7h5v7h-5ZM235.6 218.7h5v7h-5ZM246.6 218.7h5v7h-5ZM257.6 218.7h5v7h-5ZM224.6 229.7h5v7h-5ZM235.6 229.7h5v7h-5ZM246.6 229.7h5v7h-5ZM257.6 229.7h5v7h-5ZM224.6 240.7h5v7h-5ZM235.6 240.7h5v7h-5ZM246.6 240.7h5v7h-5ZM257.6 240.7h5v7h-5ZM287.2 205.4V200.3h5V205.4ZM305.2 205.4V200.3h5V205.4ZM287.6 211.4h5v7h-5ZM298.6 211.4h5v7h-5ZM309.6 211.4h5v7h-5ZM287.6 222.4h5v7h-5ZM298.6 222.4h5v7h-5ZM309.6 222.4h5v7h-5ZM287.6 233.4h5v7h-5ZM298.6 233.4h5v7h-5ZM309.6 233.4h5v7h-5ZM339 205.8V201.1h5V205.8ZM357 205.8V201.1h5V205.8ZM375 205.8V201.1h5V205.8ZM337.2 211.8h5v7h-5ZM348.2 211.8h5v7h-5ZM359.2 211.8h5v7h-5ZM370.2 211.8h5v7h-5ZM337.2 222.8h5v7h-5ZM348.2 222.8h5v7h-5ZM359.2 222.8h5v7h-5ZM370.2 222.8h5v7h-5ZM337.2 233.8h5v7h-5ZM348.2 233.8h5v7h-5ZM359.2 233.8h5v7h-5ZM370.2 233.8h5v7h-5ZM397.4 214.8V210.3h5V214.8ZM415.4 214.8V210.3h5V214.8ZM394.6 220.8h5v7h-5ZM405.6 220.8h5v7h-5ZM416.6 220.8h5v7h-5ZM427.6 220.8h5v7h-5ZM394.6 231.8h5v7h-5ZM405.6 231.8h5v7h-5ZM416.6 231.8h5v7h-5ZM427.6 231.8h5v7h-5ZM394.6 242.8h5v7h-5ZM405.6 242.8h5v7h-5ZM416.6 242.8h5v7h-5ZM427.6 242.8h5v7h-5ZM453.8 224V216h5V224ZM471.8 224V216h5V224ZM450.8 230h5v7h-5ZM461.8 230h5v7h-5ZM472.8 230h5v7h-5ZM483.8 230h5v7h-5ZM450.8 241h5v7h-5ZM461.8 241h5v7h-5ZM472.8 241h5v7h-5ZM483.8 241h5v7h-5ZM509.9 218.8V212.4h5V218.8ZM527.9 218.8V212.4h5V218.8ZM545.9 218.8V212.4h5V218.8ZM511.1 224.8h5v7h-5ZM522.1 224.8h5v7h-5ZM533.1 224.8h5v7h-5ZM544.1 224.8h5v7h-5ZM511.1 235.8h5v7h-5ZM522.1 235.8h5v7h-5ZM533.1 235.8h5v7h-5ZM544.1 235.8h5v7h-5ZM574.3 204.7V200.6h5V204.7ZM592.3 204.7V200.6h5V204.7ZM573.8 210.7h5v7h-5ZM584.8 210.7h5v7h-5ZM595.8 210.7h5v7h-5ZM573.8 221.7h5v7h-5ZM584.8 221.7h5v7h-5ZM595.8 221.7h5v7h-5ZM573.8 232.7h5v7h-5ZM584.8 232.7h5v7h-5ZM595.8 232.7h5v7h-5ZM624.2 220.5V212.6h5V220.5ZM642.2 220.5V212.6h5V220.5ZM660.2 220.5V212.6h5V220.5ZM623.5 226.5h5v7h-5ZM634.5 226.5h5v7h-5ZM645.5 226.5h5v7h-5ZM656.5 226.5h5v7h-5ZM667.5 226.5h5v7h-5ZM623.5 237.5h5v7h-5ZM634.5 237.5h5v7h-5ZM645.5 237.5h5v7h-5ZM656.5 237.5h5v7h-5ZM667.5 237.5h5v7h-5ZM695.7 217.4V211.5h5V217.4ZM713.7 217.4V211.5h5V217.4ZM693.5 223.4h5v7h-5ZM704.5 223.4h5v7h-5ZM715.5 223.4h5v7h-5ZM693.5 234.4h5v7h-5ZM704.5 234.4h5v7h-5ZM715.5 234.4h5v7h-5ZM742.3 213.7V205.7h5V213.7ZM760.3 213.7V205.7h5V213.7ZM778.3 213.7V205.7h5V213.7ZM739 219.7h5v7h-5ZM750 219.7h5v7h-5ZM761 219.7h5v7h-5ZM772 219.7h5v7h-5ZM783 219.7h5v7h-5ZM739 230.7h5v7h-5ZM750 230.7h5v7h-5ZM761 230.7h5v7h-5ZM772 230.7h5v7h-5ZM783 230.7h5v7h-5ZM739 241.7h5v7h-5ZM750 241.7h5v7h-5ZM761 241.7h5v7h-5ZM772 241.7h5v7h-5ZM783 241.7h5v7h-5ZM808.8 216.8V209.8h5V216.8ZM826.8 216.8V209.8h5V216.8ZM807.3 222.8h5v7h-5ZM818.3 222.8h5v7h-5ZM829.3 222.8h5v7h-5ZM807.3 233.8h5v7h-5ZM818.3 233.8h5v7h-5ZM829.3 233.8h5v7h-5Z")}</g>
+${F("tree","M289.9 240a10.1 8.5 0 1 1 20.1 0a10.1 8.5 0 1 1 -20.1 0ZM308.6 239.4a11.6 9.8 0 1 1 23.1 0a11.6 9.8 0 1 1 -23.1 0ZM335.7 239.7a10.8 9.2 0 1 1 21.6 0a10.8 9.2 0 1 1 -21.6 0ZM362.9 239.8a10.5 8.9 0 1 1 21 0a10.5 8.9 0 1 1 -21 0ZM386.3 239.8a10.4 8.8 0 1 1 20.8 0a10.4 8.8 0 1 1 -20.8 0ZM408.8 239.2a11.9 10.1 0 1 1 23.9 0a11.9 10.1 0 1 1 -23.9 0ZM438.1 240.4a9 7.7 0 1 1 18.1 0a9 7.7 0 1 1 -18.1 0ZM463.4 239.6a11 9.3 0 1 1 22 0a11 9.3 0 1 1 -22 0ZM489.4 239.5a11.3 9.6 0 1 1 22.5 0a11.3 9.6 0 1 1 -22.5 0ZM512.3 239.4a11.6 9.8 0 1 1 23.2 0a11.6 9.8 0 1 1 -23.2 0ZM540.2 239.7a10.8 9.2 0 1 1 21.6 0a10.8 9.2 0 1 1 -21.6 0ZM566 239.6a11.1 9.4 0 1 1 22.1 0a11.1 9.4 0 1 1 -22.1 0ZM589.4 239.6a10.9 9.3 0 1 1 21.8 0a10.9 9.3 0 1 1 -21.8 0ZM611.5 240.3a9.4 8 0 1 1 18.7 0a9.4 8 0 1 1 -18.7 0ZM636.6 240.8a8 6.8 0 1 1 16.1 0a8 6.8 0 1 1 -16.1 0ZM656.9 239.8a10.6 9 0 1 1 21.1 0a10.6 9 0 1 1 -21.1 0ZM683.5 240.4a8.9 7.6 0 1 1 17.9 0a8.9 7.6 0 1 1 -17.9 0ZM709.4 239.7a10.7 9.1 0 1 1 21.3 0a10.7 9.1 0 1 1 -21.3 0ZM732.1 239.7a10.6 9 0 1 1 21.3 0a10.6 9 0 1 1 -21.3 0ZM757.2 239.9a10.1 8.6 0 1 1 20.3 0a10.1 8.6 0 1 1 -20.3 0ZM778.4 239.2a12 10.2 0 1 1 24 0a12 10.2 0 1 1 -24 0ZM804.7 239.7a10.8 9.2 0 1 1 21.6 0a10.8 9.2 0 1 1 -21.6 0Z",' transform="translate(0 -40)"')}
+${F("quay","M0 204H800V210H0Z")}
+<rect y="210" width="800" height="90" fill="url(#${u}W)"/>
+<path class="streak" d="M412 220h36M418 231h24M422 242h16"/>
+<path class="wave" d="M40 236h40M140 258h30M210 224h24M470 266h30M640 252h36M760 270h28"/>
+${F("bridgeS","M516 203H764V207H516Z")}
+<path style="fill:var(--bridge)" fill-rule="evenodd" d="M520 207H760V226H520ZM535 226V220Q535 213 565 213Q595 213 595 220V226ZM610 226V220Q610 213 640 213Q670 213 670 220V226ZM685 226V220Q685 213 715 213Q745 213 745 220V226Z"/>
+<path style="fill:#000;opacity:.12" d="M520 226H760V231H520Z"/>
+<g style="fill:var(--lamp);opacity:var(--night)">${[527,551,575,599,623,647,671,695,719,743].map(x=>`<circle cx="${x}" cy="205" r="1.4"/>`).join("")}</g>
+${F("boatW","M300 236V229H378L384 236Z")}${F("boat","M288 236H392L386 244H296Z")}
+<path style="fill:none;stroke:var(--boat);stroke-width:1.5" d="M299 229H379"/><path style="fill:none;stroke:var(--boat);stroke-width:.8;opacity:.5" d="M313 230v5M326 230v5M339 230v5M352 230v5M365 230v5"/>
+<path class="wave" d="M394 240h20M398 245h12"/>`,
+roma:u=>`<defs>${LG(u+"S","sky1","sky2")}${LG(u+"P","plaza","plaza2")}${RG(u+"R","glow")}</defs>
+<rect width="800" height="300" fill="url(#${u}S)"/>${STARS(NIGHT)}
+<circle cx="512" cy="160" r="120" fill="url(#${u}R)"/><circle cx="512" cy="160" r="18" style="fill:var(--sun)"/>
+${F("hill","M0 196C90 182 170 180 250 186C330 192 390 184 470 188C550 192 640 186 800 192V240H0Z")}
+${F("dome","M404 198V184H476V198ZM408 185C408 159 422 148 440 146C458 148 472 159 472 185ZM435 147V139H445V147ZM433.5 139.5 440 134 446.5 139.5Z")}
+${F("domeS","M440 146C458 148 472 159 472 185H440Z")}
+<path style="fill:none;stroke:var(--domeS);stroke-width:1.6" d="M412 186v11M422 186v11M432 186v11M448 186v11M458 186v11M468 186v11"/>
+<path style="fill:none;stroke:var(--trunk);stroke-width:3;stroke-linecap:round" d="M343 214C342 204 343 194 345 184"/>
+${F("pine","M304 186C300 180 308 172 318 172C322 164 336 162 344 167C352 161 368 163 372 171C382 171 388 180 382 186Z")}
+${F("cyp","M384 214C378 196 379 172 384 152C389 172 390 196 384 214ZM396 214C391 200 392 180 396 164C400 180 401 200 396 214Z")}
+${F("col","M556 236L556 214L561 206L566 207L570 199L590 199L590 186L596 178L601 180L606 166L624 166L624 152L631 146L636 148L642 136L660 133L668 128L676 131L690 124L690 108L800 108L800 236Z")}${F("colH","M575 231V210.2A6.2 6.2 0 0 1 587.4 210.2V231ZM595 231V210.2A6.2 6.2 0 0 1 607.4 210.2V231ZM615 231V210.2A6.2 6.2 0 0 1 627.4 210.2V231ZM635 231V210.2A6.2 6.2 0 0 1 647.4 210.2V231ZM655 231V210.2A6.2 6.2 0 0 1 667.4 210.2V231ZM675 231V210.2A6.2 6.2 0 0 1 687.4 210.2V231ZM695 231V210.2A6.2 6.2 0 0 1 707.4 210.2V231ZM715 231V210.2A6.2 6.2 0 0 1 727.4 210.2V231ZM735 231V210.2A6.2 6.2 0 0 1 747.4 210.2V231ZM755 231V210.2A6.2 6.2 0 0 1 767.4 210.2V231ZM775 231V210.2A6.2 6.2 0 0 1 787.4 210.2V231ZM605 193V176.2A6.2 6.2 0 0 1 617.4 176.2V193ZM625 193V176.2A6.2 6.2 0 0 1 637.4 176.2V193ZM645 193V176.2A6.2 6.2 0 0 1 657.4 176.2V193ZM665 193V176.2A6.2 6.2 0 0 1 677.4 176.2V193ZM685 193V176.2A6.2 6.2 0 0 1 697.4 176.2V193ZM705 193V176.2A6.2 6.2 0 0 1 717.4 176.2V193ZM725 193V176.2A6.2 6.2 0 0 1 737.4 176.2V193ZM745 193V176.2A6.2 6.2 0 0 1 757.4 176.2V193ZM765 193V176.2A6.2 6.2 0 0 1 777.4 176.2V193ZM785 193V176.2A6.2 6.2 0 0 1 797.4 176.2V193ZM647 159V144.2A6.2 6.2 0 0 1 659.4 144.2V159ZM667 159V144.2A6.2 6.2 0 0 1 679.4 144.2V159ZM687 159V144.2A6.2 6.2 0 0 1 699.4 144.2V159ZM707 159V144.2A6.2 6.2 0 0 1 719.4 144.2V159ZM727 159V144.2A6.2 6.2 0 0 1 739.4 144.2V159ZM747 159V144.2A6.2 6.2 0 0 1 759.4 144.2V159ZM767 159V144.2A6.2 6.2 0 0 1 779.4 144.2V159ZM787 159V144.2A6.2 6.2 0 0 1 799.4 144.2V159ZM703 125h7v-8h-7ZM723 125h7v-8h-7ZM743 125h7v-8h-7ZM763 125h7v-8h-7ZM783 125h7v-8h-7Z")}
+<path style="fill:none;stroke:var(--colS);stroke-width:2" d="M572 199H800M608 166H800M654 134H800"/>
+<path style="fill:#000;opacity:.1" d="M740 108H800V236H762C754 190 748 150 740 108Z"/>
+<rect y="236" width="800" height="64" fill="url(#${u}P)"/>
+<path style="fill:none;stroke:var(--plaza2);stroke-width:1.5" d="M0 270H800M0 286H800"/>
+<g transform="translate(0 -40)">${F("fac","M-6 300V260.2H68.6V300ZM66.6 300V264.1H137.6V300ZM135.6 300V263.8H202.9V300ZM200.9 300V261.4H259.1V300ZM257.1 300V257.7H320.5V300ZM318.5 300V257.4H382.3V300ZM380.3 300V265.9H446.1V300ZM444.1 300V252.5H512.8V300ZM510.8 300V253.7H574.6V300Z")}${F("roof","M-9 260.2L31.3 249.4L71.6 260.2ZM63.6 264.1L102.1 254.7L140.6 264.1ZM132.6 263.8L169.2 252.3L205.9 263.8ZM197.9 261.4L230 249.9L262.1 261.4ZM254.1 257.7L288.8 248.2L323.5 257.7ZM315.5 257.4L350.4 249.1L385.3 257.4ZM377.3 265.9L413.2 254.3L449.1 265.9ZM441.1 252.5L478.5 241.6L515.8 252.5ZM507.8 253.7L542.7 242.3L577.6 253.7Z")}${F("roofS","M31.3 249.4L71.6 260.2H31.3ZM102.1 254.7L140.6 264.1H102.1ZM169.2 252.3L205.9 263.8H169.2ZM230 249.9L262.1 261.4H230ZM288.8 248.2L323.5 257.7H288.8ZM350.4 249.1L385.3 257.4H350.4ZM413.2 254.3L449.1 265.9H413.2ZM478.5 241.6L515.8 252.5H478.5ZM542.7 242.3L577.6 253.7H542.7Z")}${F("win","M4.3 268.2h6v9h-6ZM18.3 268.2h6v9h-6ZM32.3 268.2h6v9h-6ZM46.3 268.2h6v9h-6ZM4.3 283.2h6v9h-6ZM18.3 283.2h6v9h-6ZM32.3 283.2h6v9h-6ZM46.3 283.2h6v9h-6ZM75.1 272.1h6v9h-6ZM89.1 272.1h6v9h-6ZM103.1 272.1h6v9h-6ZM117.1 272.1h6v9h-6ZM75.1 287.1h6v9h-6ZM89.1 287.1h6v9h-6ZM103.1 287.1h6v9h-6ZM117.1 287.1h6v9h-6ZM149.2 271.8h6v9h-6ZM163.2 271.8h6v9h-6ZM177.2 271.8h6v9h-6ZM149.2 286.8h6v9h-6ZM163.2 286.8h6v9h-6ZM177.2 286.8h6v9h-6ZM210 269.4h6v9h-6ZM224 269.4h6v9h-6ZM238 269.4h6v9h-6ZM210 284.4h6v9h-6ZM224 284.4h6v9h-6ZM238 284.4h6v9h-6ZM268.8 265.7h6v9h-6ZM282.8 265.7h6v9h-6ZM296.8 265.7h6v9h-6ZM268.8 280.7h6v9h-6ZM282.8 280.7h6v9h-6ZM296.8 280.7h6v9h-6ZM330.4 265.4h6v9h-6ZM344.4 265.4h6v9h-6ZM358.4 265.4h6v9h-6ZM330.4 280.4h6v9h-6ZM344.4 280.4h6v9h-6ZM358.4 280.4h6v9h-6ZM393.2 273.9h6v9h-6ZM407.2 273.9h6v9h-6ZM421.2 273.9h6v9h-6ZM393.2 288.9h6v9h-6ZM407.2 288.9h6v9h-6ZM421.2 288.9h6v9h-6ZM451.5 260.5h6v9h-6ZM465.5 260.5h6v9h-6ZM479.5 260.5h6v9h-6ZM493.5 260.5h6v9h-6ZM451.5 275.5h6v9h-6ZM465.5 275.5h6v9h-6ZM479.5 275.5h6v9h-6ZM493.5 275.5h6v9h-6ZM451.5 290.5h6v9h-6ZM465.5 290.5h6v9h-6ZM479.5 290.5h6v9h-6ZM493.5 290.5h6v9h-6ZM522.7 261.7h6v9h-6ZM536.7 261.7h6v9h-6ZM550.7 261.7h6v9h-6ZM522.7 276.7h6v9h-6ZM536.7 276.7h6v9h-6ZM550.7 276.7h6v9h-6Z")}</g>`,
+};})();
+const TRAVEL_PACKS={
+lappland:{
+  title:"Fjällspaning",sub:"Skidresa till Lappland",short:"Lappland",kind:"Skidresa",lang:"fi",placeholder:"t.ex. Sportlov i Levi",
+  sc:{"scene-ink":"#0e1d33",sky1:"#a7c3e3",sky2:"#f6dcd8",sun:"#ffd2a8",glow:"#ffe0d0",fellB:"#d7e1ee",fell:"#e9eff7",fell2:"#d9e2ef",far:"#5c6f84",snow:"#f7f9fc",snow2:"#dbe4ef",tyk:"#ffffff",tykS:"#c3d0e2",tykG:"#4f6b5a",kota:"#7b5b45",kotaS:"#5d4434",door:"#3a2a20",smoke:"#ffffff",deer:"#4a3a30",lift:"#4a586c",track:"#c2cfe0",aur1:"#5ff0a6",aur2:"#7fd8ff",night:"0"},
+  cats:{
+    djur:{label:"Djur & fåglar",icon:"reindeer",items:[
+      ["Ren","Poro","Står ofta mitt på vägen. Sakta in!",1],
+      ["Lavskrika","Kuukkeli","Orädd, kommer fram till grillplatsen.",2],
+      ["Korp","Korppi","Stor och svart, klonkande rop.",1],
+      ["Talgoxe","Talitiainen","Vid fågelbordet i byn.",1],
+      ["Dalripa","Riekko","Vit vinterdräkt, svart stjärt.",2],
+      ["Rödräv","Kettu","Rött mot snön, ofta i skymningen.",2],
+      ["Fjällripa","Kiiruna","Kalfjället ovanför trädgränsen.",3],
+      ["Lappmes","Lapintiainen","Brun keps, liten och lätt.",3],
+      ["Tallbit","Taviokuurna","Rosaröd hane, äter rönnbär.",3],
+      ["Skogshare","Metsäjänis","Vit vinterpäls, svarta öronspetsar.",3],
+      ["Älg","Hirvi","Vid vägkanter och myrar.",3],
+      ["Hermelin","Kärppä","Vit med svart svanstipp.",4],
+      ["Kungsörn","Maakotka","Glidflyger över fjällsluttningen.",4],
+      ["Järv","Ahma","Skygg — de flesta ser bara spåren.",5],
+      ["Lodjur","Ilves","Nästan aldrig sedd. Livsmål!",5]]},
+    backe:{label:"Backe & spår",icon:"gondola",items:[
+      ["Stolslift","Tuolihissi","Ta en tur upp i kylan.",1],
+      ["Ankarlift","Ankkurihissi","T-bygeln som drar dig uppför.",1],
+      ["Längdspår","Latu","Dubbla spår för klassisk stil.",1],
+      ["Snöskoter","Moottorikelkka","Följer egna skoterleder.",1],
+      ["Gondol","Gondolihissi","Stängd korg som tar dig till toppen.",2],
+      ["Pistmaskin","Rinnekone","Preparerar backen kvällstid.",2],
+      ["Snökanon","Lumitykki","Sprutar konstsnö, hörs långt.",2],
+      ["Snowpark","Lumipuisto","Hopp och rails för freestyle.",2],
+      ["Upplyst spår","Valaistu latu","Elljusspår i mörkertiden.",2],
+      ["Rastkåta längs spåret","Taukotupa","Eld och ved för en paus längs spåret.",2],
+      ["Skidpatrull","Rinnepartio","Ser till att alla tar sig ner tryggt.",2],
+      ["Puckelpist","Kumparerinne","Knän av stål krävs.",3],
+      ["Svart pist","Musta rinne","Brantaste klassen — åk den för poängen.",3],
+      ["Hundspann","Koiravaljakko","Huskyspann hörs innan de syns.",3],
+      ["Rensafari","Poroajelu","Renen drar en pulka genom skogen.",3]]},
+    natur:{label:"Natur & väder",icon:"snow",items:[
+      ["Kronsnö","Tykky","Snötunga granar som vita figurer.",1],
+      ["Kalfjäll","Tunturi","Trädlösa, rundade fjälltoppar.",1],
+      ["Fjällbjörk","Tunturikoivu","Låg och krokig på sluttningen.",1],
+      ["Rimfrost","Kuura","Frostkristaller på allt.",1],
+      ["Kaamos","Kaamos","Solen går inte upp. Blått ljus mitt på dagen.",2],
+      ["Stjärnhimmel","Tähtitaivas","Vintergatan utan stadsljus.",2],
+      ["Fullmåne över fjället","Täysikuu","Snön lyser i månskenet.",2],
+      ["Norrsken","Revontulet","Mörk, klar natt — titta mot norr.",3],
+      ["Halo kring solen","Haloilmiö","Ljusring i kall, klar luft.",3],
+      ["Under −25 °C","Pakkanen","Kolla termometern på morgonen.",3],
+      ["Snöstorm","Lumimyrsky","Vänd om i tid.",3],
+      ["Frusen fors","Jäätynyt koski","Isskulpturer vid strömmande vatten.",3],
+      ["Bisol","Sivuaurinko","Ljus fläck bredvid solen.",4],
+      ["Diamantdamm","Timanttipöly","Glittrande iskristaller i luften.",4]]},
+    kultur:{label:"Kultur & mat",icon:"kota",items:[
+      ["Kåta","Kota","Konformad hydda med eld i mitten.",1],
+      ["Korv vid lägerelden","Makkara nuotiolla","Grillas i ett vindskydd.",1],
+      ["Glögg","Glögi","Varm och kryddig efter backen.",1],
+      ["Varning för ren-skylt","Porovaroitus","Triangelskylt med en ren.",1],
+      ["Renskav","Poronkäristys","Med potatismos och lingon.",2],
+      ["Laxsoppa","Lohikeitto","Krämig, med dill.",2],
+      ["Renstängsel","Poroaita","Långa stängsel genom skogen.",2],
+      ["Snöborg eller iglo","Lumilinna","Bygg en eller sov i en.",2],
+      ["Kuksa","Kuksa","Träkåsa av björkvril.",2],
+      ["Kaffeost med hjortron","Leipäjuusto ja lakat","Gnisslar mellan tänderna.",3],
+      ["Bastu och snöbad","Sauna ja lumi","Rulla dig i snön efter bastun.",3],
+      ["Samiska flaggan","Saamen lippu","Rött, grönt, gult och blått med en ring.",3],
+      ["Polcirkeln","Napapiiri","Markeringen norr om Rovaniemi.",3],
+      ["Isvak","Avanto","Ett dopp i isvaken. Modigt!",4]]}},
+  guide:{tab:"Spår",icon:"paw",type:"tracks",title:"Spår i snön",intro:"Vem har gått här? Spåren syns bäst på morgonen efter ett nattligt snöfall. Storlekarna gäller ett enskilt avtryck.",items:[
+    ["Skogshare","Metsäjänis","bakfot ca 10–15 cm","Två stora bakfötter framför två små framfötter, som ett Y. Långa hopp mellan grupperna."],
+    ["Rödräv","Kettu","ca 5 × 4 cm","Smala, ovala tassar som sätts nästan på rad, som ett pärlband genom snön."],
+    ["Ren","Poro","ca 9 cm","Breda, kluvna klövar. Ofta många spår tillsammans där en hjord har grävt efter lav."],
+    ["Älg","Hirvi","ca 13–15 cm","Stora kluvna klövar som trampar djupt. Spåren går ofta rakt genom snårskog."],
+    ["Lodjur","Ilves","ca 8 cm, runt","Runda avtryck utan klomärken, lika breda som långa. Går gärna i egna gamla spår."],
+    ["Varg","Susi","ca 10–12 cm","Som en stor hund men i snörrät linje, med klomärken. Mycket ovanlig i renskötselområdet."],
+    ["Järv","Ahma","ca 10 cm, brett","Breda femtåiga tassar, ofta parvis i galopp. Kan följa samma led i många kilometer."],
+    ["Hermelin","Kärppä","ca 2–3 cm","Små avtryck i par med jämna hopp. Försvinner ofta ner i snön och dyker upp igen."],
+    ["Ekorre","Orava","ca 4–5 cm","Fyra avtryck i en tät grupp. Spåret börjar och slutar vid ett träd."],
+    ["Dalripa","Riekko","ca 6 cm","Fjäderklädda tår som ger ett suddigt stjärnspår. Vingavtryck där den har lyft."]]},
+  quizIntro:"Tolv frågor om Lappland, fjällen och vintern.",
+  done:["Tunturimästare – alla rätt.","Bra koll – du hittar till kåtan.","Mer tid i fjällen behövs."],
+  quiz:[
+    ["Vad kallas perioden då solen inte går upp över horisonten i norra Lappland?",["Kaamos","Ruska","Midnattssol"],0,"Kaamos är polarnatten. I Utsjoki varar den runt 50 dygn, men det är inte beckmörkt: mitt på dagen lyser ett blått skymningsljus."],
+    ["Vad betyder ruska?",["Höstens färgprakt på fjället","En sorts snöskoter","Renens vinterpäls"],0,"Ruska är när fjällbjörk, blåbärsris och dvärgbjörk färgas röda och gula i september."],
+    ["Vad heter Lapplands huvudstad, alldeles vid polcirkeln?",["Rovaniemi","Kittilä","Uleåborg"],0,"Rovaniemi ligger strax söder om polcirkeln och kallas ofta jultomtens hemstad."],
+    ["Ungefär hur många renar finns det i Finland?",["Cirka 20 000","Cirka 200 000","Cirka 2 miljoner"],1,"Runt 200 000 renar räknas efter höstens slakt. Varje ren har en ägare, och ägarens märke skärs in i renens öra."],
+    ["Var ligger Finlands högsta punkt?",["Haltitunturi","Saana","Ylläs"],0,"Haltis sluttning når 1 324 meter på finska sidan. Själva toppen, 1 365 meter, ligger i Norge."],
+    ["Vad är tykky?",["Snö och rimfrost som tynger ner granarna","En samisk kåta","En hjortronlikör"],0,"Kronsnö bildas när fukt fryser fast och snö samlas på träden — ibland så tungt att toppen knäcks."],
+    ["Vad orsakar norrsken?",["Partiklar från solen som träffar atmosfären","Månljus som speglas i isen","Stadsljus mot molnen"],0,"Laddade partiklar från solen krockar med gaser i atmosfären, ungefär 100–300 km upp. Det gröna ljuset kommer från syre."],
+    ["Varför blir skogsharen vit på vintern?",["Kamouflage mot snön","Pälsen fryser","Den äter lav"],0,"Pälsbytet styrs av dagslängden, inte av snön — därför syns en vit hare tydligt en snöfattig höst."],
+    ["Vad är ett tunturi?",["Ett trädlöst, rundat fjäll","En frusen sjö","En renhage"],0,"Tunturi är ett rundat fjäll som når över trädgränsen — Lapplands mest typiska landform."],
+    ["Hur många samiska språk talas i Finland?",["Ett","Tre","Sju"],1,"Nordsamiska, enaresamiska och skoltsamiska. Alla tre har officiell ställning i samernas hembygdsområde."],
+    ["Vilken fågel är känd för att orädd komma fram till grillplatsen?",["Lavskrika","Korp","Dalripa"],0,"Lavskrikan är nyfiken och följer gärna skidåkare genom skogen i hopp om smulor."],
+    ["Vilken färg har de svåraste nedfarterna i finska skidbackar?",["Röd","Blå","Svart"],2,"Grönt och blått är lättast, rött medelsvårt och svart svårast."]]
+},
+paris:{
+  title:"Parisspaning",sub:"Stadsresa till Paris",short:"Paris",kind:"Stadsresa",lang:"fr",placeholder:"t.ex. Mammas 60-årsresa",
+  sc:{"scene-ink":"#131a33",sky1:"#a9c6e6",sky2:"#f6e2d4",sun:"#ffd9a0",glow:"#ffe8cc",far:"#c9d2e1",eif:"#5a4a3e",fac:"#ede3d1",roof:"#7d8ba1",win:"#97a9bf",tree:"#6b8b5a",quay:"#d3c5a7",river1:"#86abc9",river2:"#4b7aa1",bridge:"#ddd0b7",bridgeS:"#b9a98a",lamp:"#3b4252",boat:"#2b3550",boatW:"#e5edf3",streak:".3",night:"0"},
+  cats:{
+    landmarks:{label:"Landmärken",icon:"tower",items:[
+      ["Eiffeltornet","La tour Eiffel","Syns från nästan hela stan.",1],
+      ["Triumfbågen","L'Arc de Triomphe","Mitt i rondellen vid Étoile.",1],
+      ["Notre-Dame","Notre-Dame de Paris","Öppnade igen i december 2024.",1],
+      ["Louvrens pyramid","La Pyramide du Louvre","Glaspyramiden från 1989.",1],
+      ["Sacré-Cœur","Le Sacré-Cœur","Vit kyrka högst upp på Montmartre.",2],
+      ["Pont Neuf","Le Pont Neuf","Paris äldsta bro, trots namnet.",2],
+      ["Pont Alexandre III","Le pont Alexandre-III","Guldstatyer och smideslyktor.",2],
+      ["Panthéon","Le Panthéon","Kupolen i Latinkvarteret.",2],
+      ["Invaliddomen","Les Invalides","Förgylld kupol över Napoleons grav.",2],
+      ["Moulin Rouge","Le Moulin Rouge","Röd väderkvarn i Pigalle.",2],
+      ["Place de la Concorde","Place de la Concorde","Över 3 000 år gammal obelisk från Luxor.",2],
+      ["Eiffeltornet glittrar","Le scintillement","Fem minuter varje hel timme efter mörkrets inbrott.",3],
+      ["Eiffeltornets topp","Le sommet","Uppe på 276 meters höjd.",3],
+      ["Grande Arche","La Grande Arche","Kubformad båge längst ut i La Défense.",3]]},
+    street:{label:"Gatuliv",icon:"lamp",items:[
+      ["Affischpelare","Colonne Morris","Grön och rund, full av teateraffischer.",1],
+      ["Bouquinist","Bouquiniste","Gröna boklådor längs Seine.",1],
+      ["Lånecykel","Vélib'","Gröna eller blå, överallt.",1],
+      ["Bateau-mouche","Bateau-mouche","Glasbåt med turister på Seine.",1],
+      ["Smidesbalkong","Balcon en fer forgé","Svarta räcken längs hela fasaden.",1],
+      ["Baguette under armen","Baguette sous le bras","Klassisk parisisk accessoar.",1],
+      ["Metroentré i jugend","Entrée Guimard","Grönt gjutjärn och bärnstenslampor.",2],
+      ["Wallacefontän","Fontaine Wallace","Grön dricksfontän med fyra kvinnofigurer.",2],
+      ["Gatumålare","Peintre de rue","Staffli på Place du Tertre.",2],
+      ["Musiker i metron","Musicien du métro","Dragspel eller fiol i gången.",2],
+      ["Hund på restaurang","Chien au restaurant","Helt normalt i Paris.",2],
+      ["Kärlekslås","Cadenas d'amour","Hänger kvar här och där, trots förbud.",3],
+      ["Mim","Mime","Vitsminkad och helt tyst.",3]]},
+    food:{label:"Mat & café",icon:"croissant",items:[
+      ["Croissant","Un croissant","Smörigt och flagnande.",1],
+      ["Pain au chocolat","Un pain au chocolat","Eller chocolatine, beroende på vem du frågar.",1],
+      ["Café crème","Un café crème","Fransmännens latte, gärna till frukost.",1],
+      ["Uteservering","Une terrasse","Stolarna vända mot gatan.",1],
+      ["Crêpe från ett stånd","Une crêpe","Med Nutella eller socker och citron.",1],
+      ["Kö till bageriet","La queue à la boulangerie","Morgonens baguette är helig.",1],
+      ["Macarons","Des macarons","Pastellfärgade, i ask.",2],
+      ["Croque-monsieur","Un croque-monsieur","Varm smörgås med skinka och ost.",2],
+      ["Löksoppa","La soupe à l'oignon","Med gratinerad ost på toppen.",2],
+      ["Ostbricka","Un plateau de fromages","Före efterrätten, inte efter.",2],
+      ["Crème brûlée","Une crème brûlée","Knäck sockertäcket med skeden.",2],
+      ["Matmarknad","Le marché","Grönsaker, ost och blommor.",2],
+      ["Escargots","Des escargots","Med vitlökssmör. Vågar du?",3],
+      ["Berthillon-glass","Une glace Berthillon","Klassisk glass på Île Saint-Louis.",3]]},
+    art:{label:"Konst & kultur",icon:"frame",items:[
+      ["Gatukonst av Invader","Space Invader","Små mosaiker högt upp i gathörnen.",1],
+      ["Gargoyl","Gargouille","Vattenkastare på Notre-Dame.",2],
+      ["Rosettfönster","Rosace","Runt glasmålningsfönster i en kyrka.",2],
+      ["Operan Garnier","Opéra Garnier","Förgyllt operahus från 1875.",2],
+      ["Mona Lisa","La Joconde","Bakom glas och folkmassor i Louvren.",2],
+      ["Venus från Milo","Vénus de Milo","Armlös marmorgudinna i Louvren.",3],
+      ["Bevingade Nike","Victoire de Samothrace","Högst upp i Louvrens stora trappa.",3],
+      ["Orsay-klockan","L'horloge d'Orsay","Jätteklockan i den gamla järnvägsstationen.",3],
+      ["Monets näckrosor","Les Nymphéas","Ovala salar på Orangerie-museet.",3],
+      ["Tänkaren","Le Penseur","I trädgården vid Musée Rodin.",3],
+      ["Shakespeare and Company","Shakespeare and Company","Bokhandeln mittemot Notre-Dame.",3],
+      ["Père-Lachaise","Cimetière du Père-Lachaise","Chopin, Piaf och Jim Morrison ligger här.",3],
+      ["Kärleksväggen","Le mur des je t'aime","Jag älskar dig på 250 språk, Montmartre.",3]]}},
+  guide:{tab:"Fraser",icon:"speech",type:"phrases",voice:"fr-FR",title:"Franska fraser",intro:"Tolv fraser som räcker långt. Börja alltid med bonjour när du kommer in någonstans.",items:[
+    ["Bonjour","bångsjor","God dag. Säg det alltid när du kommer in i en butik."],
+    ["Bonsoir","bångsoar","God kväll."],
+    ["Merci beaucoup","märsi bokó","Tack så mycket."],
+    ["S'il vous plaît","sil vo plä","Tack, när du ber om något."],
+    ["Excusez-moi","exkysé moa","Ursäkta mig."],
+    ["Je voudrais…","sjö vodrä","Jag skulle vilja ha…"],
+    ["Un café, s'il vous plaît","öng kafé sil vo plä","En kaffe, tack. Du får en espresso."],
+    ["L'addition, s'il vous plaît","ladisjång sil vo plä","Notan, tack."],
+    ["Où est le métro ?","o ä lö metró","Var är tunnelbanan?"],
+    ["Parlez-vous anglais ?","parlé vo anglä","Talar ni engelska?"],
+    ["C'est délicieux !","sä delisjö","Det är jättegott!"],
+    ["Au revoir","o rövoar","Hej då."]]},
+  quizIntro:"Tolv frågor om Paris, i ny ordning varje gång.",
+  done:["Vraiment parisien – alla rätt.","Très bien – du klarar dig i Paris.","Dags för en vecka till på café."],
+  quiz:[
+    ["Ungefär hur högt är Eiffeltornet, med antenner?",["Cirka 180 m","Cirka 330 m","Cirka 540 m"],1,"Omkring 330 meter. När det byggdes var det världens högsta byggnadsverk."],
+    ["Vilket år invigdes Eiffeltornet?",["1789","1889","1937"],1,"Till världsutställningen 1889, hundra år efter revolutionen. Det var tänkt att rivas efter 20 år."],
+    ["Vilken flod rinner genom Paris?",["Loire","Seine","Rhône"],1,"Seine delar staden i Rive Droite i norr och Rive Gauche i söder."],
+    ["Hur många arrondissement (stadsdelar) har Paris?",["12","20","32"],1,"Tjugo, numrerade i en snigelspiral medurs från centrum."],
+    ["Vem målade Mona Lisa?",["Michelangelo","Leonardo da Vinci","Rafael"],1,"Leonardo tog med sig målningen till Frankrike. Den stals från Louvren 1911 och kom tillbaka två år senare."],
+    ["Vad hände med Notre-Dame i april 2019?",["Den brann","Den flyttades","Den blev museum"],0,"Takstolen och spiran brann ner. Katedralen öppnade igen i december 2024."],
+    ["Vilken stadsdel på en kulle var konstnärernas kvarter kring år 1900?",["Montmartre","Marais","La Défense"],0,"Picasso, Renoir och Toulouse-Lautrec bodde och målade på Montmartre."],
+    ["Vilken kung gjorde Versailles till ett jättelikt slott?",["Ludvig XIV","Napoleon","Karl den store"],0,"Solkungen Ludvig XIV flyttade hovet till Versailles 1682."],
+    ["Vem ritade glaspyramiden vid Louvren?",["I. M. Pei","Gustave Eiffel","Le Corbusier"],0,"Den kinesisk-amerikanske arkitekten I. M. Pei. Pyramiden invigdes 1989 och var omstridd från början."],
+    ["Vilken aveny går mellan Place de la Concorde och Triumfbågen?",["Champs-Élysées","Boulevard Saint-Germain","Rue de Rivoli"],0,"Champs-Élysées, knappt två kilometer lång."],
+    ["Vad gör Eiffeltornet varje hel timme efter mörkrets inbrott?",["Glittrar i fem minuter","Lyser rött","Spelar musik"],0,"Omkring 20 000 lampor blinkar i fem minuter. Glittret har funnits sedan millennieskiftet."],
+    ["Hur många gånger har Paris varit värd för sommar-OS?",["En","Två","Tre"],2,"1900, 1924 och 2024 — exakt hundra år mellan de två senaste."]]
+},
+roma:{
+  title:"Romspaning",sub:"Sol och kultur i Rom",short:"Rom",kind:"Sol och kultur",lang:"it",placeholder:"t.ex. Klassresa till Rom",
+  sc:{"scene-ink":"#2a1a12",sky1:"#9ec7e7",sky2:"#fde1be",sun:"#ffcf73",glow:"#ffe0a8",hill:"#cfc7a8",dome:"#c6c1b6",domeS:"#a9a294",pine:"#53723f",trunk:"#6e4c34",cyp:"#36522f",col:"#e7cfa8",colS:"#c9a77b",colH:"#946a43",fac:"#e8a56b",roof:"#b6542f",roofS:"#903f22",win:"#5e7753",plaza:"#ecdcc1",plaza2:"#d7bf98",night:"0"},
+  cats:{
+    antiquity:{label:"Antiken",icon:"temple",items:[
+      ["Colosseum","Colosseo","Byggt för omkring 50 000 åskådare.",1],
+      ["Forum Romanum","Foro Romano","Ruinerna av det antika centrumet.",1],
+      ["Pantheon","Pantheon","Hål i kupolen — regnet faller rakt in.",1],
+      ["Palatinen","Palatino","Kejsarnas kulle ovanför Forum.",2],
+      ["Konstantinbågen","Arco di Costantino","Triumfbåge intill Colosseum.",2],
+      ["Circus Maximus","Circo Massimo","Antik kapplöpningsbana, nu en gräsplan.",2],
+      ["Trajanus kolonn","Colonna Traiana","Spiralfris med krigsscener.",2],
+      ["Engelsborg","Castel Sant'Angelo","Hadrianus mausoleum vid Tibern.",2],
+      ["Kapitolinska varginnan","Lupa Capitolina","Vargen som ammar tvillingarna.",2],
+      ["Caracallas termer","Terme di Caracalla","Jättelika ruiner av ett badhus.",3],
+      ["Akvedukt","Acquedotto","Parco degli Acquedotti i sydost.",3],
+      ["Via Appia","Via Appia Antica","Romersk väg med originalstenar.",3],
+      ["Katterna vid Largo Argentina","Gatti di Torre Argentina","Katthem bland ruinerna där Caesar dödades.",3],
+      ["Katakomber","Catacombe","Underjordiska gravgångar längs Via Appia.",4]]},
+    churches:{label:"Kyrkor & piazzor",icon:"dome",items:[
+      ["Peterskyrkan","Basilica di San Pietro","Michelangelos kupol syns över hela stan.",1],
+      ["Petersplatsen","Piazza San Pietro","Berninis kolonnader som famnande armar.",1],
+      ["Fontana di Trevi","Fontana di Trevi","Kasta ett mynt med höger hand över vänster axel.",1],
+      ["Spanska trappan","Scalinata di Trinità dei Monti","135 trappsteg — att sitta är förbjudet.",1],
+      ["Piazza Navona","Piazza Navona","Berninis Fyrflodsfontän i mitten.",1],
+      ["Vittoriano","Altare della Patria","Vit marmor. Romarna kallar det skrivmaskinen.",1],
+      ["Obelisk","Obelisco","Tretton antika obelisker finns i stan.",1],
+      ["Schweizergardet","Guardia Svizzera","Randiga uniformer i gult, blått och rött.",2],
+      ["Sixtinska kapellet","Cappella Sistina","Titta upp — men fotografering är förbjuden.",2],
+      ["Campo de' Fiori","Campo de' Fiori","Marknad på förmiddagen.",2],
+      ["Sanningens mun","Bocca della Verità","Stoppa in handen om du vågar.",2],
+      ["Santa Maria in Trastevere","Santa Maria in Trastevere","Guldmosaiker på fasaden.",2],
+      ["Aventinska nyckelhålet","Buco della serratura","Peterskupolen sedd genom ett nyckelhål.",4],
+      ["Påven","Il Papa","Angelus från fönstret, söndagar kl. 12.",4]]},
+    street:{label:"Gatuliv",icon:"vespa",items:[
+      ["Vespa","Vespa","Surrar förbi i varje gränd.",1],
+      ["Nasone","Nasone","Dricksfontän. Håll för pipen så sprutar det uppåt.",1],
+      ["SPQR","SPQR","Står på brunnslock och lyktstolpar.",1],
+      ["Tvätt på lina","Panni stesi","Hänger mellan husen i Trastevere.",1],
+      ["Gröna fönsterluckor","Persiane","På nästan varje fasad.",1],
+      ["Kullersten","Sampietrini","Svarta stenar — inte för klackar.",1],
+      ["Murgröna på fasaden","Edera","Täcker hela hus.",1],
+      ["Gatukatt","Gatto romano","Roms katter skyddas enligt lag.",1],
+      ["Fräck mås","Gabbiano","Stora och orädda, akta din pizza.",1],
+      ["Gammal Fiat 500","Cinquecento","Liten, rund och ofta gul.",2],
+      ["Centurion för foto","Centurione","Utklädd vid Colosseum — vill ha betalt.",2],
+      ["Kreativ parkering","Parcheggio creativo","På tvären, på trottoaren, på torget.",2],
+      ["Dragspelare","Fisarmonicista","Spelar för uteserveringen.",2],
+      ["Carabinieri","Carabinieri","Röd rand längs byxbenen.",2]]},
+    food:{label:"Mat & dryck",icon:"gelato",items:[
+      ["Gelato","Gelato","Äkta glass har dova färger, inte neon.",1],
+      ["Espresso vid disken","Caffè al banco","Stående vid baren är billigare.",1],
+      ["Cappuccino till frukost","Cappuccino","Romare dricker den sällan efter lunch.",1],
+      ["Pizza al taglio","Pizza al taglio","Fyrkantiga bitar, betalas per vikt.",1],
+      ["Carbonara","Carbonara","Ägg, pecorino, guanciale — aldrig grädde.",1],
+      ["Tiramisù","Tiramisù","Mascarpone och kaffe.",1],
+      ["Supplì","Supplì","Friterad risboll med smält mozzarella.",2],
+      ["Cacio e pepe","Cacio e pepe","Bara pecorino och svartpeppar.",2],
+      ["Amatriciana","Amatriciana","Tomat, guanciale och pecorino.",2],
+      ["Aperitivo","Aperitivo","Spritz och tilltugg i skymningen.",2],
+      ["Judisk kronärtskocka","Carciofo alla giudia","Friterad, i gamla gettot.",3],
+      ["Maritozzo","Maritozzo","Bulle fylld med vispgrädde, till frukost.",3],
+      ["Trapizzino","Trapizzino","Fylld ficka av pizzadeg.",3],
+      ["Grattachecca","Grattachecca","Hyvlad is med sirap vid Tibern, sommartid.",3]]}},
+  guide:{tab:"Fraser",icon:"speech",type:"phrases",voice:"it-IT",title:"Italienska fraser",intro:"Tolv fraser för caféet, trattorian och gatan. Romare uppskattar ett försök.",items:[
+    ["Buongiorno","bonn-djórno","God morgon, god dag."],
+    ["Buonasera","bonna-séra","God kväll, från sen eftermiddag."],
+    ["Grazie mille","gráttsie mílle","Tusen tack."],
+    ["Per favore","pär favóre","Tack, när du ber om något."],
+    ["Prego","prégo","Varsågod, ingen orsak."],
+    ["Scusi","skúsi","Ursäkta."],
+    ["Un caffè, per favore","unn kaffé pär favóre","En kaffe, tack. Du får en espresso."],
+    ["Il conto, per favore","ill kónto pär favóre","Notan, tack."],
+    ["Quanto costa?","kwánto kósta","Vad kostar det?"],
+    ["Dov'è…?","dovvé","Var är…?"],
+    ["Che bello!","ke béllo","Så vackert!"],
+    ["Arrivederci","arrivedértji","Hej då, på återseende."]]},
+  quizIntro:"Tolv frågor om Rom – från antiken till gelato.",
+  done:["Vero romano – alla rätt.","Bravo – du hittar i Rom.","Kasta ett mynt i Trevi och kom tillbaka."],
+  quiz:[
+    ["Vilka tvillingar grundade Rom år 753 f.Kr. enligt legenden?",["Romulus och Remus","Castor och Pollux","Caesar och Augustus"],0,"Tvillingarna ammades av en varginna. Romulus dödade sin bror och gav staden sitt namn."],
+    ["På hur många kullar byggdes antikens Rom?",["Tre","Sju","Tolv"],1,"Aventinen, Caelius, Capitolium, Esquilinen, Palatinen, Quirinalen och Viminalen."],
+    ["Vilken är världens minsta självständiga stat, mitt i Rom?",["Monaco","San Marino","Vatikanstaten"],2,"Vatikanstaten är bara cirka 0,44 km², ungefär 60 fotbollsplaner."],
+    ["Vem målade Sixtinska kapellets tak?",["Michelangelo","Rafael","Caravaggio"],0,"Michelangelo målade taket 1508–1512, stående på ställningar med huvudet bakåtböjt."],
+    ["Vad händer med mynten som kastas i Fontana di Trevi?",["De går till välgörenhet","De smälts om","De ställs ut på museum"],0,"Över en miljon euro om året samlas in och går till välgörenhet via Caritas."],
+    ["Vad står SPQR för?",["Senatus Populusque Romanus","Sancta Pax Quies Roma","Sono Pazzi Questi Romani"],0,"Senaten och romerska folket. Det står fortfarande på stadens brunnslock."],
+    ["Ungefär hur många åskådare rymde Colosseum?",["5 000","50 000","500 000"],1,"Uppskattningarna ligger på 50 000–80 000. Det invigdes år 80 e.Kr."],
+    ["Vad är speciellt med Pantheons kupol?",["Världens största kupol av oarmerad betong","Den är förgylld","Den byggdes på 1900-talet"],0,"Nästan 2 000 år gammal och fortfarande rekord. Hålet i toppen är omkring 8 meter brett."],
+    ["Vilken flod rinner genom Rom?",["Arno","Tibern","Po"],1,"Tibern (il Tevere). Arno rinner genom Florens."],
+    ["Vad kallas Roms små dricksvattenfontäner?",["Nasoni","Piazzette","Gelaterie"],0,"Stornäsorna. Vattnet är kallt och gott, och det är gratis."],
+    ["Vilken stadsdels namn betyder ”bortom Tibern”?",["Trastevere","Monti","Prati"],0,"Trastevere — kullerstensgränder, tvättlinor och trattorior."],
+    ["Var mördades Julius Caesar år 44 f.Kr.?",["Vid nuvarande Largo di Torre Argentina","På Colosseum","I Pantheon"],0,"Platsen är i dag ett katthem bland ruinerna. Colosseum byggdes först över hundra år senare."]]
+},
+};
+// Föräldern väljer resmål (och ev. ett namn på resan) när reseläget startas. Valet ligger i lägesraden
+// i settings: {mode:"travel", config:{pack, name}} — samma realtime som lägesbytet, ingen schemaändring.
+// Spaningsfynd loggas som kind "spot" med ref "resa:<resmål>:<kategori>:<namn-slug>" (ett per seglare,
+// via samma unika index som skärgårdsspaningen), så poängen går in i samma livstids-⭐ som allt annat.
+const TRAVEL_IDS=Object.keys(TRAVEL_PACKS);
+const TRAVEL_EM={lappland:"⛷️",paris:"🗼",roma:"🏛️"};
+const TRAVEL_CAT_EM={"lappland:djur":"🦌","lappland:backe":"🚡","lappland:natur":"❄️","lappland:kultur":"🛖",
+  "paris:landmarks":"🗼","paris:street":"🚶","paris:food":"🥐","paris:art":"🎨",
+  "roma:antiquity":"🏛️","roma:churches":"⛪","roma:street":"🛵","roma:food":"🍨"};
+const travelSlug=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+for(const id of TRAVEL_IDS){
+  const p=TRAVEL_PACKS[id];p.id=id;p.em=TRAVEL_EM[id]||"✈️";
+  for(const k in p.cats){
+    const g=p.cats[k];g.key=k;g.em=TRAVEL_CAT_EM[id+":"+k]||"🔭";
+    g.items=g.items.map(([n,l,tip,v])=>({n,l,tip,v,ref:"resa:"+id+":"+k+":"+travelSlug(n)}));
+  }
+  p.items=Object.values(p.cats).flatMap(g=>g.items);
+  p.all=p.items.length;
+}
+function travelCfg(){
+  const b=myBoat(),id=b?b.id:(me&&me.boat_id),r=id&&MODE_ROWS[id];
+  return (r&&r.config&&typeof r.config==="object")?r.config:{};
+}
+function travelPackId(){const p=travelCfg().pack;return TRAVEL_PACKS[p]?p:null;}
+function travelPack(){const id=travelPackId();return id?TRAVEL_PACKS[id]:null;}
+function travelName(){const n=travelCfg().name;return typeof n==="string"?n.trim().slice(0,40):"";}
+function travelSig(){return (travelPackId()||"")+"|"+travelName();}
+// Aktivt resmål bara när appen faktiskt är i reseläge.
+function activeTravelPack(){return currentMode()==="travel"?travelPack():null;}
+function travelMine(p,id){return p.items.filter(it=>hasLog(id,"spot",it.ref));}
+function travelPts(p,id){return travelMine(p,id).reduce((s,it)=>s+it.v,0);}
+function travelFamilyFound(p){
+  const ids=new Set(mySailors().map(s=>s.id)),refs=new Set(p.items.map(it=>it.ref)),hit=new Set();
+  allLogs().forEach(l=>{if(l.kind==="spot"&&ids.has(l.sailor_id)&&refs.has(l.ref))hit.add(l.ref);});
+  return hit.size;
+}
+function travelSceneSvg(id,u,cls){
+  const p=TRAVEL_PACKS[id],vars=Object.entries(p.sc).map(([k,v])=>`--${k}:${v}`).join(";");
+  return `<svg class="tSc ${cls}" viewBox="0 0 800 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false" style="${vars}">${TRAVEL_SCENES[id](u)}</svg>`;
+}
+
+// ---- Resmålsväljaren (förälder) ----
+let travelPick=null;
+function openTravelPicker(){
+  const box=document.getElementById("introBox"),b=myBoat();
+  if(!box||!b||!canManageMode())return;
+  const cur=travelCfg(),from=currentMode(),inTravel=from==="travel"&&!!travelPack(); // byte av resmål, inte ny resa
+  travelPick=TRAVEL_PACKS[cur.pack]?cur.pack:TRAVEL_IDS[0];
+  box.innerHTML=`<div class="introWrap"><div class="introCard tPick">
+    <div class="em">✈️</div><h2>${inTravel?"Byt resmål":"Vart ska ni resa?"}</h2>
+    <p class="tPickSub">Spana, fraser och frågesport följer resmålet. Alla i ${escHtml(b.name)} ser valet direkt.</p>
+    <div class="tDests" role="radiogroup" aria-label="Resmål">${TRAVEL_IDS.map(id=>{const p=TRAVEL_PACKS[id];
+      return `<button type="button" class="tDest" role="radio" data-dest="${id}" aria-checked="${id===travelPick}">
+        <span class="tThumb">${travelSceneSvg(id,"tp"+id,"tThumbSvg")}</span>
+        <span class="tDestTxt"><b>${p.short}</b><small>${p.sub}</small></span><span class="tDestCk" aria-hidden="true">✓</span></button>`;}).join("")}</div>
+    <div class="field tNameField"><label for="tName">Resans namn (valfritt)</label>
+      <input id="tName" maxlength="40" autocomplete="off" value="${inTravel?escHtml(travelName()):""}" placeholder="${escHtml(TRAVEL_PACKS[travelPick].placeholder)}"></div>
+    ${from==="boating"?'<p class="tPickNote">Vill du spara seglatsen? Öppna Törnrapport → Seglatsen klar först.</p>':""}
+    <button class="goBtn" id="tGo">${inTravel?"Byt resmål":"Starta resan"}</button>
+    <button class="cpBtn" id="tNo" style="display:block;width:100%;margin-top:8px;background:#6c7c84">Avbryt</button>
+    <div class="errMsg" id="tErr"></div></div></div>`;
+  const dests=[...box.querySelectorAll("[data-dest]")],nameEl=box.querySelector("#tName");
+  const pickDest=id=>{travelPick=id;dests.forEach(d=>d.setAttribute("aria-checked",String(d.dataset.dest===id)));
+    nameEl.placeholder=TRAVEL_PACKS[id].placeholder;};
+  dests.forEach((d,i)=>{
+    d.onclick=()=>pickDest(d.dataset.dest);
+    d.onkeydown=e=>{const step={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!step)return;
+      e.preventDefault();const n=dests[(i+step+dests.length)%dests.length];pickDest(n.dataset.dest);n.focus();};
+  });
+  box.querySelector("#tNo").onclick=()=>{box.innerHTML="";};
+  box.querySelector("#tGo").onclick=async()=>{
+    const name=nameEl.value.trim().slice(0,40),p=TRAVEL_PACKS[travelPick];
+    const ok=await setBoatMode("travel",{pack:travelPick,name});
+    if(!ok){box.querySelector("#tErr").textContent="Kunde inte spara — kolla nätet och försök igen.";return;}
+    onModeChanged();
+    showToast(p.em+" Resmål: "+p.short+(name?" · "+name:"")+"!");
+  };
+}
+
+// ---- Resan (startvy i reseläget) ----
+function renderResa(){
+  const box=document.getElementById("resaBox");if(!box)return;
+  const p=activeTravelPack(),parent=canManageMode();
+  if(!p){
+    box.innerHTML=`<div class="repCard tEmpty"><h3>✈️ Inget resmål valt än</h3>
+      <p class="soundIntro">${parent?"Välj vart ni ska — Lappland, Paris eller Rom — så fylls Spana, guiden och frågesporten med rätt innehåll.":"En förälder väljer resmål i Inställningar. Sen kan ni spana och tävla här."}</p>
+      ${parent?'<button class="goBtn" id="tPickBtn">Välj resmål</button>':""}</div>`;
+    const pb=box.querySelector("#tPickBtn");if(pb)pb.onclick=openTravelPicker;
+    return;
+  }
+  const crew=mySailors(),mine=me?travelMine(p,me.id):[],myPts=mine.reduce((s,it)=>s+it.v,0);
+  const fam=travelFamilyFound(p),name=travelName(),g=p.guide;
+  const lb=crew.map(s=>({s,pts:travelPts(p,s.id),n:travelMine(p,s.id).length})).sort((a,b)=>b.pts-a.pts||b.n-a.n);
+  const meds=["🥇","🥈","🥉"];
+  box.innerHTML=`<div class="tHero" style="color:${p.sc["scene-ink"]}">${travelSceneSvg(p.id,"th","tScene")}
+      <div class="tHeroTxt"><div class="tKind">${p.em} ${escHtml(p.kind)}</div><h2>${escHtml(p.title)}</h2>
+      <div class="tTrip">${escHtml(name||p.sub)}</div></div></div>
+    <div class="repCard tStatsCard">
+      <div class="tStats">
+        <div class="tStat"><b>${mine.length}<span>/${p.all}</span></b><small>Dina fynd</small></div>
+        <div class="tStat"><b>${myPts}</b><small>Dina spanpoäng</small></div>
+        <div class="tStat"><b>${fam}<span>/${p.all}</span></b><small>${escHtml(navLabelFamily())}</small></div>
+      </div>
+      <div class="tBar" role="progressbar" aria-label="Familjens fynd" aria-valuemin="0" aria-valuemax="${p.all}" aria-valuenow="${fam}"><i style="width:${Math.round(fam/p.all*100)}%"></i></div>
+    </div>
+    <div class="tActs">
+      <button class="tAct" data-go="rspot"><span>🔭</span>Spana<small>${p.all} saker att hitta</small></button>
+      <button class="tAct" data-go="rguide"><span>${g.type==="tracks"?"🐾":"🗣️"}</span>${escHtml(g.tab)}<small>${g.items.length} st</small></button>
+      <button class="tAct" data-go="trivia"><span>❓</span>Frågesport<small>${p.quiz.length} frågor</small></button>
+    </div>
+    <div class="repCard"><h3>🏆 Resans topplista</h3>
+      ${lb.length?lb.map((r,i)=>`<div class="tLbRow${me&&r.s.id===me.id?" me":""}"><span class="tLbMed">${meds[i]||"·"}</span><span class="tLbWho">${r.s.emoji} ${escHtml(r.s.name)}</span><span class="tLbN">${r.n} fynd</span><b>${r.pts} p</b></div>`).join(""):'<p class="soundIntro">Ingen har spanat än.</p>'}
+      <button class="cpBtn tShare" id="tShare">Dela ställningen</button>
+    </div>
+    ${parent?`<button class="cpBtn tChange" id="tChange">✈️ Byt resmål</button>`:'<p class="soundIntro tKidNote">En förälder kan byta resmål i Inställningar.</p>'}`;
+  box.querySelectorAll("[data-go]").forEach(b=>{b.onclick=()=>navTo(b.dataset.go);});
+  const ch=box.querySelector("#tChange");if(ch)ch.onclick=openTravelPicker;
+  box.querySelector("#tShare").onclick=async()=>{
+    const lines=[p.em+" "+p.title+(name?" — "+name:"")];
+    lb.forEach((r,i)=>lines.push(`${meds[i]||"·"} ${r.s.emoji} ${r.s.name}: ${r.pts} p (${r.n} fynd)`));
+    lines.push(`Tillsammans: ${fam} av ${p.all} hittade`);
+    const text=lines.join("\n");
+    try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);showToast("Ställningen kopierad!");}}
+    catch(e){if(e&&e.name==="AbortError")return;try{await navigator.clipboard.writeText(text);showToast("Ställningen kopierad!");}catch(_){showToast("Kunde inte dela");}}
+  };
+}
+function navLabelFamily(){const b=myBoat();return b?b.name+" har hittat":"Familjen har hittat";}
+
+// ---- Spana (resmålets kategorier) ----
+const travelCat={};
+function renderRSpot(){
+  const p=activeTravelPack(),chips=document.getElementById("rCatChips"),grid=document.getElementById("rGrid");
+  if(!p){chips.innerHTML="";grid.innerHTML='<p class="soundIntro" style="grid-column:1/-1">Inget resmål valt än.</p>';
+    ["rCount","rTotal","rPoints"].forEach(id=>{document.getElementById(id).textContent="0";});return;}
+  const keys=Object.keys(p.cats),ck=p.cats[travelCat[p.id]]?travelCat[p.id]:keys[0];travelCat[p.id]=ck;
+  chips.innerHTML="";
+  keys.forEach(k=>{const g=p.cats[k],n=me?g.items.filter(it=>hasLog(me.id,"spot",it.ref)).length:0;
+    const b=document.createElement("button");b.type="button";b.className="chip"+(k===ck?" active":"");
+    b.setAttribute("aria-pressed",String(k===ck));
+    b.textContent=`${g.em} ${g.label} · ${n}/${g.items.length}`;
+    b.onclick=()=>{travelCat[p.id]=k;renderRSpot();};chips.appendChild(b);});
+  const g=p.cats[ck];grid.innerHTML="";
+  g.items.forEach(it=>{
+    const doneByMe=me&&hasLog(me.id,"spot",it.ref),rare=it.v>=3;
+    const others=whoLogged("spot",it.ref).filter(s=>(!me||s.id!==me.id)&&mySailors().some(x=>x.id===s.id)).map(s=>s.emoji).join("");
+    const c=document.createElement("div");c.className="card"+(doneByMe?" done":"")+(rare&&!doneByMe?" rareCard":"");
+    c.setAttribute("role","button");c.tabIndex=0;c.setAttribute("aria-pressed",String(!!doneByMe));
+    const q=encodeURIComponent(it.n+" "+it.l+" "+p.short);
+    c.innerHTML=`<div><div class="name">${it.n}</div><div class="fi" lang="${p.lang}">${it.l}</div>
+      ${it.tip?`<div class="tip">${it.tip}</div>`:""}</div>
+      <div class="val${rare?" rare":""}">${it.v} p</div>
+      ${others?`<div class="others" title="Andra i familjen som hittat den">${others}</div>`:""}
+      <a class="factBtn" href="https://www.google.com/search?tbm=isch&q=${q}" target="_blank" rel="noopener" title="Se bilder — facit vid tvist">📷 facit</a>`;
+    c.querySelector(".factBtn").onclick=e=>e.stopPropagation();
+    const toggle=e=>{
+      if(!me)return;
+      if(doneByMe)removeLog("spot",it.ref);
+      else{
+        addLog("spot",it.ref,it.v,p.short+": "+it.n);
+        const r=c.getBoundingClientRect(),x=e&&e.clientX?e.clientX:r.left+r.width/2,y=e&&e.clientY?e.clientY:r.top+r.height/2;
+        floatPts(x,y,"+"+it.v+" p");
+        if(travelMine(p,me.id).length===p.all){confetti(70);showToast(p.em+" Allt hittat i "+p.short+"! Mästarspanare 🏆");}
+        else if(g.items.every(x=>hasLog(me.id,"spot",x.ref)))showToast(g.em+" "+g.label+" klart!");
+      }
+      renderRSpot();updateTop();
+    };
+    c.onclick=toggle;
+    c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}};
+    grid.appendChild(c);
+  });
+  const mine=me?g.items.filter(it=>hasLog(me.id,"spot",it.ref)):[];
+  document.getElementById("rTotal").textContent=g.items.length;
+  document.getElementById("rCount").textContent=mine.length;
+  document.getElementById("rPoints").textContent=mine.reduce((s,it)=>s+it.v,0);
+}
+
+// ---- Guiden: fraser med uppläsning (Paris/Rom) eller spår i snön (Lappland) ----
+const canSpeak=typeof window!=="undefined"&&"speechSynthesis" in window&&typeof SpeechSynthesisUtterance!=="undefined";
+function renderRGuide(){
+  const p=activeTravelPack(),list=document.getElementById("rguideList"),intro=document.getElementById("rguideIntro"),
+    title=document.getElementById("rguideTitle");
+  if(!p){title.textContent="Guide";intro.textContent="Inget resmål valt än.";list.innerHTML="";return;}
+  const g=p.guide,phr=g.type==="phrases";
+  title.textContent=g.title;
+  intro.textContent=g.intro+(phr&&canSpeak?" Tryck på 🔊 för att höra uttalet.":"");
+  list.innerHTML=g.items.map((row,i)=>{
+    if(phr){const[f,pr,m]=row;
+      return `<div class="scard tPhr"><div class="top"><div><div class="nm" lang="${p.lang}">${f}</div><div class="lat">Uttal: ${pr}</div></div>
+        ${canSpeak?`<button type="button" class="play" data-say="${i}" aria-label="Lyssna: ${escHtml(f)}">🔊</button>`:""}</div>
+        <div class="call">${m}</div></div>`;}
+    const[n,l,size,t]=row;
+    return `<div class="scard"><div class="top"><div><div class="nm">🐾 ${n}</div><div class="lat"><span lang="${p.lang}">${l}</span> · ${size}</div></div></div>
+      <div class="call">${t}</div></div>`;
+  }).join("");
+  list.querySelectorAll("[data-say]").forEach(b=>{b.onclick=()=>travelSay(g,g.items[+b.dataset.say][0]);});
+}
+function travelSay(g,text){
+  if(!canSpeak)return;
+  try{
+    const u=new SpeechSynthesisUtterance(text.replace(/…/g,""));u.lang=g.voice;u.rate=.85;
+    const v=speechSynthesis.getVoices().find(x=>(x.lang||"").replace("_","-").toLowerCase().startsWith(g.voice.slice(0,2)));
+    if(v)u.voice=v;
+    speechSynthesis.cancel();speechSynthesis.speak(u);
+  }catch(e){showToast("Uppläsning stöds inte här");}
+}
+
+// ---- Frågesporten följer läget: resmålets frågor i reseläget, annars skärgårdens ----
+function quizSrc(){const p=activeTravelPack();return p?"resa:"+p.id:"bas";}
+function quizDoneText(score,total){
+  const p=activeTravelPack(),tier=score===total?0:score>=total*0.6?1:2;
+  if(p)return p.done[tier]+[" 🏆"," "+p.em," 🧳"][tier];
+  return["Skärgårdsmästare! 🏆","Vasskipper — bra koll! ⚓","Mer tid på däck behövs! 🌊"][tier];
+}
+// ===== RESELÄGE (fas 3) — slut =====
+
+// ==/RESA-JS==
 // ================= CORE: server, session, sync =================
 const SB=(window.CONFIG&&CONFIG.SUPABASE_URL&&CONFIG.SUPABASE_URL.indexOf("https")===0&&window.supabase)
   ?window.supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY):null;
@@ -1537,16 +2186,22 @@ function modeSectionHtml(){
     <div class="modeGrid">${MODE_KEYS.map(k=>{
       const m=MODES[k],on=k===cur;
       return `<button class="modeCard${on?" on":""}" data-mode="${k}"${m.soon?" disabled":""}>
-        <span class="em">${m.em}</span><span><b>${m.label}</b><small>${m.desc}</small></span>
-        <span class="tag">${on?"Aktivt":(m.soon?"Kommer snart":"Byt")}</span></button>`;}).join("")}</div>
+        <span class="em">${m.em}</span><span><b>${m.label}</b><small>${modeCardDesc(k,on)}</small></span>
+        <span class="tag">${on?(k==="travel"?"Byt resmål":"Aktivt"):(m.soon?"Kommer snart":"Byt")}</span></button>`;}).join("")}</div>
     <div class="wizHint">Alla i ${escHtml(b.name)} ser ändringen direkt. Inget raderas — poäng, loggar och rutt ligger kvar.</div>`;
 }
 function wireModeSection(box){
   box.querySelectorAll("[data-mode]").forEach(btn=>{
-    btn.onclick=()=>{if(btn.dataset.mode!==currentMode())openModeConfirm(btn.dataset.mode);};
+    btn.onclick=()=>{const k=btn.dataset.mode;
+      if(k!==currentMode())openModeConfirm(k);else if(k==="travel")openTravelPicker();};
   });
 }
+function modeCardDesc(k,on){
+  const p=k==="travel"&&on&&travelPack();
+  return p?`Nu: ${p.em} ${p.short}${travelName()?" · "+escHtml(travelName()):""}`:MODES[k].desc;
+}
 function openModeConfirm(mode){
+  if(mode==="travel"){openTravelPicker();return;} // reseläget startas via resmålsväljaren
   const box=document.getElementById("introBox"),m=MODES[mode],b=myBoat(),cur=currentMode();
   if(!box||!m||!b||m.soon||!canManageMode())return;
   const lines=[];
@@ -2496,9 +3151,9 @@ window.addEventListener("online",flush);
 if(SB){
   SB.channel("logs-ch").on("postgres_changes",{event:"*",schema:"public",table:"logs"},async()=>{
     await loadLogs();
-    if(current==="board"||current==="spot")render();else updateTop();
+    if(LIVE_VIEWS.includes(current))render();else updateTop();
   }).subscribe();
-  setInterval(async()=>{await loadLogs();refreshModeFromServer();if(current==="board"||current==="spot")render();else updateTop();},90000);
+  setInterval(async()=>{await loadLogs();refreshModeFromServer();if(LIVE_VIEWS.includes(current))render();else updateTop();},90000);
   SB.channel("boatpos-ch").on("postgres_changes",{event:"*",schema:"public",table:"boat_positions"},async()=>{
     await loadBoatPositions();
     if(current==="fleet")renderFleet();
@@ -2672,11 +3327,11 @@ function currentMode(){
 // En "förälder" = kaptenen eller en vuxen (självrapporterad åldersgrupp). Samma regel som sysslogodkännande.
 function isParent(){return isCaptain()||myAgeGroup()==="vuxen";}
 function canManageMode(){return isParent();}
-async function setBoatMode(mode){
+async function setBoatMode(mode,config){
   const b=myBoat();
   if(!b||!MODES[mode]||MODES[mode].soon||!canManageMode())return false;
   const prev=MODE_ROWS[b.id]||{};
-  const row={mode,since:new Date().toISOString(),config:prev.config||{}};
+  const row={mode,since:new Date().toISOString(),config:config||prev.config||{}};
   if(!LOCAL_MODE){
     try{const{error}=await SB.from("settings").upsert({key:MODE_KEY(b.id),value:row,updated_at:row.since},{onConflict:"key"});
       if(error)throw error;}
@@ -2694,8 +3349,9 @@ function onModeChanged(){
 // En annan förälders lägesbyte (realtime/poll): rita om utan att tvinga om vyn är giltig.
 async function refreshModeFromServer(){
   if(!me)return;
-  const before=currentMode();await loadModes();const after=currentMode();
+  const before=currentMode(),sigBefore=travelSig();await loadModes();const after=currentMode();
   if(before!==after){showToast(MODES[after].em+" Nu i "+MODES[after].short.toLowerCase()+"!");render();}
+  else if(after==="travel"&&sigBefore!==travelSig()){const p=travelPack();if(p)showToast(p.em+" Nytt resmål: "+p.short+"!");render();}
 }
 function modeChipTap(){
   if(isParent())navTo("kapten");
@@ -2705,8 +3361,9 @@ function modeChipTap(){
 function applyModeChrome(){
   const mode=currentMode(),m=MODES[mode];
   const e=document.getElementById("hdrEyebrow"),r=document.getElementById("hdrRoute"),w=document.getElementById("windBar");
-  if(e)e.textContent=m.eyebrow;
-  if(r)r.innerHTML=m.route;
+  const tp=mode==="travel"&&travelPack();
+  if(e)e.textContent=tp?"Reseläge · "+tp.kind:m.eyebrow;
+  if(r)r.innerHTML=tp?`${escHtml(tp.short.toUpperCase())} <b>·</b> ${escHtml((travelName()||tp.sub).toUpperCase())}`:m.route;
   if(w)w.style.display=mode==="boating"?"":"none";
   document.body.dataset.mode=mode;
   if(me)refreshWhoAmI();
@@ -2729,6 +3386,7 @@ async function enterApp(){
 
 // ================= TABS & RENDER =================
 let current="board",curCat="vessels",moreOpen=false;
+const LIVE_VIEWS=["board","spot","resa","rspot"]; // vyer som ritas om när nya loggar kommer in
 const NAV_PRIMARY=[["board","🎲","Plan"],["spot","🔭","Spana"],["knots","🪢","Knopar"],["sur","🎁","Dagens"],["arcade","🕹️","Spel"]];
 const NAV_MORE=[["chat","💬","Skeppschatt"],["gallery","📸","Galleri"],["report","📜","Törnrapport"],["fleet","🏆","Flottiljen"],["trips","🧳","Resor"],["navskola","🧭","Navigationsskolan"],["recipes","🍳","Byssan"],["trivia","❓","Frågesport"],["sounds","🔊","Läten"],["playlist","🎵","Sjömansvisor"],["terms","⚓","Sjötermer"],["live","📡","Live AIS"],["places","🗺️","Seglandet 2026"],["kapten","⚙️","Kaptensrutan"],["ideas","💡","Idélåda"],["home","🏠","Hemma"]];
 // Purely a display grouping for the "Mer" sheet — NAV_MORE above stays the single source of
@@ -2741,11 +3399,14 @@ const NAV_MORE_GROUPS=[
   ["Läten & musik",["sounds","playlist"]],
   ["Hemma & vardag",["home"]],
 ];
+// Reselägets egna vyer. Guidefliken heter "Fraser" (Paris/Rom) eller "Spår" (Lappland) — se navPrimary().
+const NAV_TRAVEL=[["resa","🧳","Resan"],["rspot","🔭","Spana"],["rguide","🗣️","Guide"]];
+const navItem=k=>NAV_PRIMARY.concat(NAV_MORE,NAV_TRAVEL).find(([kk])=>kk===k);
 const TABS=()=>NAV_PRIMARY.concat(NAV_MORE).map(([k,ic,l])=>[k,ic+" "+l]);
 // Lägesregistret: vilka flikar/grupper som syns, startvy, rubriktexter och etiketter per läge.
 // NAV_MORE ovan är fortfarande den enda listan över alla vyer — lägena väljer bara ur den.
-// "boating" = hela segelupplevelsen precis som förut. "travel" är förberett men låst ("soon") tills
-// destinationspaketen (Lappland/Paris/Rom/Skärgården) är inbyggda i fas 3.
+// "boating" = hela segelupplevelsen precis som förut. "travel" = resmålspaketen (Lappland/Paris/Rom, fas 3):
+// föräldern väljer resmål, och Resan/Spana/guiden/frågesporten följer det valet.
 const MODE_KEYS=["home","travel","boating"];
 const MODES={
   home:{em:"🏠",label:"Hemma",short:"Hemmaläge",
@@ -2755,12 +3416,12 @@ const MODES={
     primary:[["home","🏠","Hemma"],["sur","🎁","Dagens"],["arcade","🕹️","Spel"],["trivia","❓","Frågesport"]],
     groups:[["Familjen",["chat","gallery","fleet","ideas"]],["Planera & laga",["trips","recipes"]],["Föräldrar",["kapten"]]],
     labels:{chat:"Familjechatt",fleet:"Topplistan",kapten:"Föräldrapanel",recipes:"Recept",trips:"Planera resa"}},
-  travel:{em:"✈️",label:"Resa",short:"Reseläge",soon:true,
-    desc:"Utflykt eller semester med resmål, spaning, fraser och reseplan.",
+  travel:{em:"✈️",label:"Resa",short:"Reseläge",
+    desc:"Skidresa till Lappland eller stadsresa till Paris eller Rom — spana, lär er fraser och tävla.",
     eyebrow:"Reseläge · Äventyr",route:'RESAN <b>·</b> SPANA <b>·</b> UPPLEV',
-    landing:"trips",
-    primary:[["trips","🧳","Resor"],["sur","🎁","Dagens"],["arcade","🕹️","Spel"],["trivia","❓","Frågesport"]],
-    groups:[["Resan",["chat","gallery","fleet","ideas"]],["Planera & laga",["recipes"]],["Hemma & vardag",["home"]],["Inställningar",["kapten"]]],
+    landing:"resa",
+    primary:NAV_TRAVEL.concat([["trivia","❓","Frågesport"],["arcade","🕹️","Spel"]]),
+    groups:[["Resan",["sur","chat","gallery","fleet","ideas"]],["Planera & laga",["recipes"]],["Hemma & vardag",["home"]],["Inställningar",["kapten"]]],
     labels:{chat:"Reschatt",fleet:"Topplistan",kapten:"Inställningar"}},
   boating:{em:"⛵",label:"Segling",short:"Seglingsläge",
     desc:"Seglats med sagakarta, spaning, knopar, rutt och besättningsroller.",
@@ -2768,7 +3429,11 @@ const MODES={
     landing:"board",
     primary:NAV_PRIMARY,groups:NAV_MORE_GROUPS,labels:{}},
 };
-function navPrimary(){return MODES[currentMode()].primary;}
+function navPrimary(){
+  const mode=currentMode(),p=mode==="travel"&&travelPack();
+  if(!p)return MODES[mode].primary;
+  return MODES[mode].primary.map(([k,ic,l])=>k==="rguide"?[k,p.guide.type==="tracks"?"🐾":"🗣️",p.guide.tab]:[k,ic,l]);
+}
 function navGroups(){return MODES[currentMode()].groups;}
 function navLabel(k,fallback){const l=MODES[currentMode()].labels;return (l&&l[k])||fallback;}
 // Är vyn nåbar i det aktuella läget? (Kaptensrutan/Föräldrapanelen alltid — där byts läget.)
@@ -2823,7 +3488,7 @@ function buildTabs(){
       const h=document.createElement("div");h.className="moreGroupLabel";h.textContent=groupLabel;
       sheet.appendChild(h);
       keys.forEach(k=>{
-        const item=NAV_MORE.find(([kk])=>kk===k);if(!item)return;
+        const item=navItem(k);if(!item)return;
         const[,ic,label]=item;
         const r=document.createElement("div");r.className="moreRow g"+gi+(k===current?" active":"");
         r.innerHTML=`<span class="ic">${ic}</span>${navLabel(k,label)}`;
@@ -2844,7 +3509,7 @@ function updateTop(){
   }
   _lastPts=p;
   const cp=boatPts(),crewEl=document.getElementById("hudCrew");
-  crewEl.textContent=(mode==="boating"?"⛵ ":"🏠 ")+cp;
+  crewEl.textContent=(mode==="boating"?"⛵ ":mode==="travel"?"🧳 ":"🏠 ")+cp;
   if(_lastCrewPts>=0&&cp>_lastCrewPts){crewEl.classList.remove("pulse");void crewEl.offsetWidth;crewEl.classList.add("pulse");}
   _lastCrewPts=cp;
   if(me)document.getElementById("hudMe").innerHTML=
@@ -2853,10 +3518,10 @@ function updateTop(){
   updateSync();
 }
 // Raden under HUD:en följer läget: segling = sagakartans väg mot nästa hamn, hemma = veckans sprint,
-// resa = dold tills reseläget har eget framsteg (fas 3).
+// resa = dina fynd på resmålet (dold tills ett resmål är valt).
 function updateProgressBar(p,mode){
-  const wrap=document.querySelector(".xpWrap");
-  if(wrap)wrap.style.display=(mode==="boating"||mode==="home")?"":"none";
+  const wrap=document.querySelector(".xpWrap"),tp=mode==="travel"&&travelPack();
+  if(wrap)wrap.style.display=(mode==="boating"||mode==="home"||tp)?"":"none";
   const fill=document.getElementById("xpFill"),from=document.getElementById("xpFrom"),
     to=document.getElementById("xpTo"),info=document.getElementById("xpInfo");
   if(mode==="home"){
@@ -2864,6 +3529,13 @@ function updateProgressBar(p,mode){
     fill.style.width=Math.min(100,st.points/Math.max(1,goal)*100)+"%";
     from.textContent="Veckans sprint";to.textContent=goal+" p";
     info.textContent=st.points>=goal?"Veckomålet klart! 🎉":(goal-st.points)+" p kvar";
+    return;
+  }
+  if(tp){
+    const n=me?travelMine(tp,me.id).length:0;
+    fill.style.width=Math.min(100,n/tp.all*100)+"%";
+    from.textContent=tp.short+": dina fynd";to.textContent=tp.all+" st";
+    info.textContent=n>=tp.all?"Allt hittat! 🏆":n+" av "+tp.all;
     return;
   }
   if(mode!=="boating")return;
@@ -2874,7 +3546,7 @@ function updateProgressBar(p,mode){
   to.textContent=t>=14?"I MÅL!":TILE_SHORT[t+1];
   info.textContent=t>=14?"Kommodor!":(LEG-into)+" p till nästa hamn";
 }
-const VIEW_IDS=["boardView","gameView","liveView","soundView","playlistView","triviaView","termsView","knotsView","surView","arcadeView","placesView","chatView","recipesView","navView","galleryView","reportView","kaptenView","ideasView","fleetView","tripsView","homeView"];
+const VIEW_IDS=["boardView","gameView","liveView","soundView","playlistView","triviaView","termsView","knotsView","surView","arcadeView","placesView","chatView","recipesView","navView","galleryView","reportView","kaptenView","ideasView","fleetView","tripsView","homeView","resaView","rspotView","rguideView"];
 function render(){
   if(!viewAllowed(current))current=MODES[currentMode()].landing; // vyn finns inte i det här läget
   applyModeChrome();
@@ -2887,7 +3559,7 @@ function render(){
   if(current==="live"){show("liveView");return;}
   if(current==="sounds"){show("soundView");renderSounds();return;}
   if(current==="playlist"){show("playlistView");renderPlaylist();return;}
-  if(current==="trivia"){show("triviaView");if(!quiz.order.length)startQuiz();renderQuestion();return;}
+  if(current==="trivia"){show("triviaView");if(!quiz.order.length||quiz.src!==quizSrc())startQuiz();renderQuestion();return;}
   if(current==="terms"){show("termsView");renderTerms();return;}
   if(current==="knots"){show("knotsView");renderKnots();return;}
   if(current==="sur"){show("surView");renderSur();return;}
@@ -2903,6 +3575,9 @@ function render(){
   if(current==="kapten"){show("kaptenView");renderKapten();return;}
   if(current==="ideas"){show("ideasView");renderIdeas();loadIdeas().then(renderIdeas);return;}
   if(current==="home"){show("homeView");renderHome();loadChoreApprovals().then(renderHome);return;}
+  if(current==="resa"){show("resaView");renderResa();return;}
+  if(current==="rspot"){show("rspotView");renderRSpot();return;}
+  if(current==="rguide"){show("rguideView");renderRGuide();return;}
   show("gameView");renderSpotGrid();
 }
 let customSpots=[];
@@ -4790,7 +5465,7 @@ document.getElementById("hudMe").onclick=()=>showProfile(me);
 // ================= FRÅGESPORT =================
 const quiz={order:[],deck:[],idx:0,score:0,answered:false};
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function startQuiz(){quiz.deck=allQuiz();quiz.order=shuffle(quiz.deck.map((_,i)=>i));quiz.idx=0;quiz.score=0;quiz.answered=false;}
+function startQuiz(){quiz.src=quizSrc();quiz.deck=allQuiz();quiz.order=shuffle(quiz.deck.map((_,i)=>i));quiz.idx=0;quiz.score=0;quiz.answered=false;}
 function renderQuestion(){
   const box=document.getElementById("quizBox");
   document.getElementById("qTot").textContent=quiz.order.length;
@@ -4800,7 +5475,7 @@ function renderQuestion(){
     const ref="quiz:"+today();
     const canLog=me&&quiz.score>0&&!hasLog(me.id,"quiz",ref);
     box.innerHTML=`<div class="qcard qdone"><div class="big"><span>${quiz.score}</span> / ${quiz.order.length} rätt</div>
-      <p style="font-family:Helvetica Neue,Arial,sans-serif;font-size:13px;color:#5a6b73;margin:10px 0 16px">${quiz.score===quiz.order.length?"Skärgårdsmästare! 🏆":quiz.score>=quiz.order.length*0.6?"Vasskipper — bra koll! ⚓":"Mer tid på däck behövs! 🌊"}</p>
+      <p style="font-family:Helvetica Neue,Arial,sans-serif;font-size:13px;color:#5a6b73;margin:10px 0 16px">${quizDoneText(quiz.score,quiz.order.length)}</p>
       ${canLog?`<button class="logBtn" id="qLog">Bokför +${quiz.score} p (en gång per dag)</button>`:me&&hasLog(me.id,"quiz",ref)?'<p style="font-family:Helvetica Neue,Arial,sans-serif;font-size:12px;color:#5a6b73">Dagens frågesportpoäng är redan bokförda.</p>':""}
       <button class="qnext show" id="qRestart">Spela igen</button></div>`;
     if(canLog)document.getElementById("qLog").onclick=()=>{
