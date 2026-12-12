@@ -303,6 +303,24 @@
   .apprBtn{font-family:"Helvetica Neue",Arial,sans-serif;font-size:11.5px;font-weight:700;padding:5px 11px;
     border-radius:999px;border:1.5px solid var(--sea);background:#fff;color:var(--sea);cursor:pointer;white-space:nowrap;}
   .apprBtn.on{background:var(--green);border-color:#2c5b40;color:#fff;}
+  /* Lägen (hemma / resa / segling) */
+  .who .modeChip{display:inline-flex;align-items:center;gap:4px;font-weight:700;padding:2px 9px;border-radius:999px;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);color:inherit;cursor:pointer;}
+  .modeGrid{display:grid;grid-template-columns:1fr;gap:8px;margin:6px 0 4px;}
+  .modeCard{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:12px 14px;border-radius:14px;
+    border:2px solid #d9d2c4;background:var(--sand);color:var(--ink);cursor:pointer;font:inherit;}
+  .modeCard .em{font-size:28px;line-height:1;flex:none;}
+  .modeCard b{display:block;font-size:15px;}
+  .modeCard small{display:block;font-family:"Helvetica Neue",Arial,sans-serif;font-size:12px;color:#5a6b73;margin-top:1px;}
+  .modeCard .tag{margin-left:auto;flex:none;font-family:"Helvetica Neue",Arial,sans-serif;font-size:11px;font-weight:700;
+    padding:3px 9px;border-radius:999px;background:#e6e0d2;color:#5a6b73;white-space:nowrap;}
+  .modeCard.on{border-color:var(--green);background:#e3efe6;}
+  .modeCard.on .tag{background:var(--green);color:#fff;}
+  .modeCard:disabled{opacity:.6;cursor:default;}
+  .modeCard:not(:disabled):not(.on):active{transform:translateY(1px);}
+  .kapDet{margin-top:14px;}
+  .kapDet>summary{cursor:pointer;font-family:"Helvetica Neue",Arial,sans-serif;font-size:13px;font-weight:700;color:var(--sea);
+    padding:8px 2px;}
   .sprintBar{height:12px;background:rgba(11,36,54,.1);border-radius:999px;overflow:hidden;margin:6px 0;}
   .sprintFill{height:100%;background:linear-gradient(90deg,#5ba97c,#3f7d5a);border-radius:999px;transition:width .3s;}
   /* ---- Rörelse & intro ---- */
@@ -501,9 +519,9 @@
 <div id="sweep"><span class="sb">⛵</span></div>
 <div class="wrap">
   <header>
-    <p class="eyebrow">Veckotörn · Däckspel</p>
+    <p class="eyebrow" id="hdrEyebrow">Veckotörn · Däckspel</p>
     <h1>Skärgårdsspaning</h1>
-    <p class="route">HELSINGFORS <b>—</b> NÅDENDAL · SKÄRGÅRDEN</p>
+    <p class="route" id="hdrRoute">HELSINGFORS <b>—</b> NÅDENDAL · SKÄRGÅRDEN</p>
     <div class="who" id="whoami"></div>
     <div class="sync" id="syncLine"></div>
   </header>
@@ -1427,10 +1445,14 @@ function renderKapten(){
   const box=document.getElementById("kaptenBox");
   const b=myBoat();
   if(!b){box.innerHTML='<p class="soundIntro">Ingen båt hittad.</p>';return;}
-  const captain=isCaptain(),planner=canPlan();
-  let html=`<p class="soundIntro">Kaptensrutan — ${captain?`ändra ${escHtml(b.name)}s uppgifter, roller och rutt. Ändringar synkas direkt till hela besättningen.`:`översikt över ${escHtml(b.name)}. Bara kaptenen kan ändra uppgifter, roller och rutt.`}</p>`;
+  const captain=isCaptain(),mode=currentMode(),boating=mode==="boating",planner=canPlan()&&boating;
+  let html=boating
+    ?`<p class="soundIntro">Kaptensrutan — ${captain?`ändra ${escHtml(b.name)}s uppgifter, roller och rutt. Ändringar synkas direkt till hela besättningen.`:`översikt över ${escHtml(b.name)}. Bara kaptenen kan ändra uppgifter, roller och rutt.`}</p>`
+    :`<p class="soundIntro">${navLabel("kapten","Kaptensrutan")} — ${isParent()?`byt läge för ${escHtml(b.name)} och hantera familjen. Alla ser ändringen direkt.`:`översikt över ${escHtml(b.name)}. Bara en förälder kan byta läge.`}</p>`;
+  html+=modeSectionHtml();
   if(captain){
-    html+=`<div class="termgrp">Båtens namn &amp; symbol</div>
+    html+=`<details class="kapDet"${boating?" open":""}><summary>⛵ Namn, båt &amp; seglingsuppgifter</summary>
+      <div class="termgrp">Båtens namn &amp; symbol</div>
       <div class="field"><input id="kapName" maxlength="24" value="${escHtml(b.name)}"></div>
       <div class="emojiRow" id="kapEm"></div>
       <div class="termgrp" style="margin-top:14px">Törnen — start &amp; mål</div>
@@ -1444,8 +1466,8 @@ function renderKapten(){
       <button class="goBtn" id="kapSave" style="margin-top:12px">Spara båtuppgifter ⚓</button>
       <div class="errMsg" id="kapErr"></div>
       <div class="termgrp" style="margin-top:20px">🧑‍✈️ Tilldela roller på ${escHtml(b.name)}</div>
-      <div id="kapRoleList"></div>`;
-  }else{
+      <div id="kapRoleList"></div></details>`;
+  }else if(boating){
     const bs=myBoatSpecs();
     const specLine=[bs.model,bs.loa&&"LOA "+bs.loa,bs.beam&&"bredd "+bs.beam,bs.draft&&"djupgående "+bs.draft,bs.mast&&"mast "+bs.mast,bs.weight&&"vikt "+bs.weight,bs.rig,bs.engine&&"motor "+bs.engine,bs.oil&&"olja "+bs.oil].filter(Boolean).join(" · ");
     const roleRows=ROLES.map(r=>{const h=roleHolder(r.k);
@@ -1459,6 +1481,10 @@ function renderKapten(){
         ${!b.captain?`<button class="cpBtn" id="kapClaimCapt" style="margin-top:8px">🧑‍✈️ Bli kapten på ${escHtml(b.name)}</button>`:""}</div>
       <div class="termgrp" style="margin-top:14px">Roller</div>
       <div class="cpCard">${roleRows}</div>`;
+  }else if(!b.captain){
+    html+=`<div class="termgrp" style="margin-top:14px">Förälder</div>
+      <div class="cpCard"><div class="t">Ingen förälder/kapten utsedd ännu</div>
+        <button class="cpBtn" id="kapClaimCapt" style="margin-top:8px">🧑‍✈️ Bli kapten (förälder) på ${escHtml(b.name)}</button></div>`;
   }
   if(planner){
     html+=`<div class="termgrp" style="margin-top:20px">Rutt</div>
@@ -1469,6 +1495,7 @@ function renderKapten(){
       <div id="kapTransferList"></div>`;
   }
   box.innerHTML=html;
+  wireModeSection(box);
   if(!captain){
     const cb=document.getElementById("kapClaimCapt");if(cb)cb.onclick=claimCaptain;
   }
@@ -1498,6 +1525,51 @@ function renderKapten(){
     }
     tl.appendChild(row);
   });
+}
+// ---- Läge-kortet (överst i Kaptensrutan/Föräldrapanelen) ----
+function modeSectionHtml(){
+  const cur=currentMode(),b=myBoat();
+  if(!isParent()){
+    return `<div class="termgrp">Läge</div><div class="cpCard"><div class="t">${MODES[cur].em} ${MODES[cur].short}</div>
+      <div class="d">Bara en förälder (kapten eller vuxen) kan byta läge.</div></div>`;
+  }
+  return `<div class="termgrp">Läge — vad ska appen vara just nu?</div>
+    <div class="modeGrid">${MODE_KEYS.map(k=>{
+      const m=MODES[k],on=k===cur;
+      return `<button class="modeCard${on?" on":""}" data-mode="${k}"${m.soon?" disabled":""}>
+        <span class="em">${m.em}</span><span><b>${m.label}</b><small>${m.desc}</small></span>
+        <span class="tag">${on?"Aktivt":(m.soon?"Kommer snart":"Byt")}</span></button>`;}).join("")}</div>
+    <div class="wizHint">Alla i ${escHtml(b.name)} ser ändringen direkt. Inget raderas — poäng, loggar och rutt ligger kvar.</div>`;
+}
+function wireModeSection(box){
+  box.querySelectorAll("[data-mode]").forEach(btn=>{
+    btn.onclick=()=>{if(btn.dataset.mode!==currentMode())openModeConfirm(btn.dataset.mode);};
+  });
+}
+function openModeConfirm(mode){
+  const box=document.getElementById("introBox"),m=MODES[mode],b=myBoat(),cur=currentMode();
+  if(!box||!m||!b||m.soon||!canManageMode())return;
+  const lines=[];
+  if(mode==="boating"){
+    lines.push("Rutt: "+(b.start_harbor||"HELSINGFORS")+" → "+((b.route&&b.route[13])||"NÅDENDAL"));
+    lines.push("Sagakartan, spaning, knopar, roller och GPS-spår kommer tillbaka.");
+    lines.push("Justera rutt, roller och båtuppgifter i Kaptensrutan efteråt.");
+  }else if(mode==="home"){
+    lines.push("Sysslor, läxor och veckopeng hamnar i fokus.");
+    lines.push("Seglingsflikarna göms men finns kvar — byt tillbaka när du vill.");
+    if(cur==="boating")lines.push("Vill du spara seglatsen? Öppna Törnrapport → Seglatsen klar först.");
+  }
+  box.innerHTML=`<div class="introWrap"><div class="introCard" style="text-align:left">
+    <div style="text-align:center"><div class="em">${m.em}</div><h2 style="margin-bottom:2px">Byt till ${m.short.toLowerCase()}?</h2></div>
+    <div style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;color:#3a4a52;line-height:1.7;margin:10px 0">${lines.map(l=>"• "+escHtml(l)).join("<br>")}</div>
+    <p style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;color:#8a9aa2;text-align:center">Alla i ${escHtml(b.name)} ser det direkt. Inget raderas.</p>
+    <button class="goBtn" id="modeGo">Ja, byt till ${m.label.toLowerCase()}</button>
+    <button class="cpBtn" id="modeNo" style="display:block;width:100%;margin-top:8px;background:#6c7c84">Avbryt</button></div></div>`;
+  document.getElementById("modeNo").onclick=()=>{box.innerHTML="";};
+  document.getElementById("modeGo").onclick=async()=>{
+    const ok=await setBoatMode(mode);
+    if(ok){onModeChanged();showToast(m.em+" Nu i "+m.short.toLowerCase()+"!");}
+  };
 }
 async function saveBoatDetails(boatEmoji){
   const b=myBoat();if(!b)return;
@@ -2378,7 +2450,8 @@ function allLogs(){
 }
 function logsFor(id){return allLogs().filter(l=>l.sailor_id===id);}
 function ptsFor(id){return logsFor(id).reduce((s,l)=>s+(l.points||0),0);}
-function crewPts(){return allLogs().reduce((s,l)=>s+(l.points||0),0);}
+function crewPts(){return allLogs().reduce((s,l)=>s+(l.points||0),0);} // hela flottiljen (alla båtar)
+function boatPts(){return mySailors().reduce((s,x)=>s+ptsFor(x.id),0);} // den egna båtens/familjens besättning
 function hasLog(id,kind,ref){return allLogs().some(l=>l.sailor_id===id&&l.kind===kind&&l.ref===ref);}
 function whoLogged(kind,ref){return allLogs().filter(l=>l.kind===kind&&l.ref===ref).map(l=>sailors.find(s=>s.id===l.sailor_id)).filter(Boolean);}
 function tileFor(pts,legPts){return Math.min(14,Math.floor(Math.max(0,pts)/legPts));}
@@ -2425,7 +2498,7 @@ if(SB){
     await loadLogs();
     if(current==="board"||current==="spot")render();else updateTop();
   }).subscribe();
-  setInterval(async()=>{await loadLogs();if(current==="board"||current==="spot")render();else updateTop();},90000);
+  setInterval(async()=>{await loadLogs();refreshModeFromServer();if(current==="board"||current==="spot")render();else updateTop();},90000);
   SB.channel("boatpos-ch").on("postgres_changes",{event:"*",schema:"public",table:"boat_positions"},async()=>{
     await loadBoatPositions();
     if(current==="fleet")renderFleet();
@@ -2578,14 +2651,75 @@ function logout(){
   stopFishSession();
   me=null;localStorage.removeItem("ss_session");renderLogin();
 }
-function refreshWhoAmI(){
+// ================= LÄGEN: hemma / resa / segling =================
+// Ett läge per båt/familj. Föräldern (kapten eller vuxen) byter läge i Kaptensrutan/Föräldrapanelen.
+// Lagras i settings-tabellen under nyckeln "boat_mode:<båt-id>" med värdet {mode,since,config} —
+// ingen schemaändring behövs, och settings finns redan i realtime. Saknas raden är läget "home".
+// (Kan senare flyttas till en riktig boats.mode-kolumn: bara loadModes/setBoatMode rörs.)
+let MODE_ROWS={};
+try{MODE_ROWS=JSON.parse(localStorage.getItem("ss_mode_rows")||"{}")||{};}catch(e){MODE_ROWS={};}
+const MODE_KEY=id=>"boat_mode:"+id;
+const saveModeRows=()=>{try{localStorage.setItem("ss_mode_rows",JSON.stringify(MODE_ROWS));}catch(e){}};
+async function loadModes(){
+  if(LOCAL_MODE)return; // lokalt läge: MODE_ROWS är redan inläst från localStorage
+  try{const{data,error}=await SB.from("settings").select("key,value").like("key","boat_mode:%");
+    if(!error&&data){const m={};data.forEach(r=>{m[r.key.slice("boat_mode:".length)]=r.value;});MODE_ROWS=m;saveModeRows();}}catch(e){}
+}
+function currentMode(){
+  const b=myBoat(),id=b?b.id:(me&&me.boat_id),r=id&&MODE_ROWS[id];
+  return r&&MODES[r.mode]?r.mode:"home";
+}
+// En "förälder" = kaptenen eller en vuxen (självrapporterad åldersgrupp). Samma regel som sysslogodkännande.
+function isParent(){return isCaptain()||myAgeGroup()==="vuxen";}
+function canManageMode(){return isParent();}
+async function setBoatMode(mode){
   const b=myBoat();
-  document.getElementById("whoami").innerHTML=`${me.emoji} <b>${me.name}</b> ombord på ${b?b.emoji+" "+b.name:"okänd båt"} &nbsp;<button onclick="logout()">byt seglare</button> · <button onclick="showIntro()">❓ guide</button>`;
+  if(!b||!MODES[mode]||MODES[mode].soon||!canManageMode())return false;
+  const prev=MODE_ROWS[b.id]||{};
+  const row={mode,since:new Date().toISOString(),config:prev.config||{}};
+  if(!LOCAL_MODE){
+    try{const{error}=await SB.from("settings").upsert({key:MODE_KEY(b.id),value:row,updated_at:row.since},{onConflict:"key"});
+      if(error)throw error;}
+    catch(e){showToast("Kunde inte byta läge — kolla nätet");return false;}
+  }
+  MODE_ROWS[b.id]=row;saveModeRows();
+  return true;
+}
+// Efter ett läge byts lokalt: gå till nya lägets startsida och rita om allt.
+function onModeChanged(){
+  const box=document.getElementById("introBox");if(box)box.innerHTML="";
+  current=MODES[currentMode()].landing;moreOpen=false;
+  render();
+}
+// En annan förälders lägesbyte (realtime/poll): rita om utan att tvinga om vyn är giltig.
+async function refreshModeFromServer(){
+  if(!me)return;
+  const before=currentMode();await loadModes();const after=currentMode();
+  if(before!==after){showToast(MODES[after].em+" Nu i "+MODES[after].short.toLowerCase()+"!");render();}
+}
+function modeChipTap(){
+  if(isParent())navTo("kapten");
+  else showToast("Läget är "+MODES[currentMode()].short.toLowerCase()+" — en förälder byter läge i Föräldrapanelen");
+}
+// Header-text, vind-/framstegsrader och body-klass följer läget.
+function applyModeChrome(){
+  const mode=currentMode(),m=MODES[mode];
+  const e=document.getElementById("hdrEyebrow"),r=document.getElementById("hdrRoute"),w=document.getElementById("windBar");
+  if(e)e.textContent=m.eyebrow;
+  if(r)r.innerHTML=m.route;
+  if(w)w.style.display=mode==="boating"?"":"none";
+  document.body.dataset.mode=mode;
+  if(me)refreshWhoAmI();
+}
+function refreshWhoAmI(){
+  const b=myBoat(),mode=currentMode(),m=MODES[mode];
+  const where=mode==="boating"?`ombord på ${b?b.emoji+" "+b.name:"okänd båt"}`:`i ${b?b.emoji+" "+b.name:"familjen"}`;
+  document.getElementById("whoami").innerHTML=`${me.emoji} <b>${me.name}</b> ${where} &nbsp;<button onclick="logout()">byt seglare</button> · <button onclick="showIntro()">❓ guide</button> · <button class="modeChip" onclick="modeChipTap()" title="Läge">${m.em} ${m.short}</button>`;
 }
 async function enterApp(){
   document.getElementById("loginView").style.display="none";
   document.getElementById("appShell").style.display="block";
-  await Promise.all([loadLogs(),loadSettings()]);
+  await Promise.all([loadLogs(),loadSettings(),loadModes()]);
   refreshWhoAmI();
   flush();render();
   loadWind();loadChat();loadNotes();loadBoatPositions();trkResumeIfWanted();
@@ -2608,6 +2742,41 @@ const NAV_MORE_GROUPS=[
   ["Hemma & vardag",["home"]],
 ];
 const TABS=()=>NAV_PRIMARY.concat(NAV_MORE).map(([k,ic,l])=>[k,ic+" "+l]);
+// Lägesregistret: vilka flikar/grupper som syns, startvy, rubriktexter och etiketter per läge.
+// NAV_MORE ovan är fortfarande den enda listan över alla vyer — lägena väljer bara ur den.
+// "boating" = hela segelupplevelsen precis som förut. "travel" är förberett men låst ("soon") tills
+// destinationspaketen (Lappland/Paris/Rom/Skärgården) är inbyggda i fas 3.
+const MODE_KEYS=["home","travel","boating"];
+const MODES={
+  home:{em:"🏠",label:"Hemma",short:"Hemmaläge",
+    desc:"Sysslor, läxor, veckopeng och familjens spel.",
+    eyebrow:"Hemmaläge · Vardag",route:'SYSSLOR <b>·</b> LÄXOR <b>·</b> VECKOPENG',
+    landing:"home",
+    primary:[["home","🏠","Hemma"],["sur","🎁","Dagens"],["arcade","🕹️","Spel"],["trivia","❓","Frågesport"]],
+    groups:[["Familjen",["chat","gallery","fleet","ideas"]],["Planera & laga",["trips","recipes"]],["Föräldrar",["kapten"]]],
+    labels:{chat:"Familjechatt",fleet:"Topplistan",kapten:"Föräldrapanel",recipes:"Recept",trips:"Planera resa"}},
+  travel:{em:"✈️",label:"Resa",short:"Reseläge",soon:true,
+    desc:"Utflykt eller semester med resmål, spaning, fraser och reseplan.",
+    eyebrow:"Reseläge · Äventyr",route:'RESAN <b>·</b> SPANA <b>·</b> UPPLEV',
+    landing:"trips",
+    primary:[["trips","🧳","Resor"],["sur","🎁","Dagens"],["arcade","🕹️","Spel"],["trivia","❓","Frågesport"]],
+    groups:[["Resan",["chat","gallery","fleet","ideas"]],["Planera & laga",["recipes"]],["Hemma & vardag",["home"]],["Inställningar",["kapten"]]],
+    labels:{chat:"Reschatt",fleet:"Topplistan",kapten:"Inställningar"}},
+  boating:{em:"⛵",label:"Segling",short:"Seglingsläge",
+    desc:"Seglats med sagakarta, spaning, knopar, rutt och besättningsroller.",
+    eyebrow:"Veckotörn · Däckspel",route:'HELSINGFORS <b>—</b> NÅDENDAL · SKÄRGÅRDEN',
+    landing:"board",
+    primary:NAV_PRIMARY,groups:NAV_MORE_GROUPS,labels:{}},
+};
+function navPrimary(){return MODES[currentMode()].primary;}
+function navGroups(){return MODES[currentMode()].groups;}
+function navLabel(k,fallback){const l=MODES[currentMode()].labels;return (l&&l[k])||fallback;}
+// Är vyn nåbar i det aktuella läget? (Kaptensrutan/Föräldrapanelen alltid — där byts läget.)
+function viewAllowed(k){
+  if(k==="kapten")return true;
+  const m=MODES[currentMode()];
+  return m.primary.some(([x])=>x===k)||m.groups.some(([,keys])=>keys.includes(k));
+}
 const RANKS=[[0,"Jungman"],[30,"Lättmatros"],[60,"Matros"],[130,"Båtsman"],[220,"Styrman"],[320,"Skeppare"],[420,"Kommodor 🏆"]];
 function rankFor(p){let r=RANKS[0][1];RANKS.forEach(([t,n])=>{if(p>=t)r=n;});return r;}
 function floatPts(x,y,txt){
@@ -2637,26 +2806,27 @@ function navTo(k){
 }
 function buildTabs(){
   const tabsEl=document.getElementById("tabs");tabsEl.innerHTML="";
-  NAV_PRIMARY.forEach(([k,ic,label])=>{
+  const groups=navGroups();
+  navPrimary().forEach(([k,ic,label])=>{
     const b=document.createElement("div");b.className="tab"+(k===current?" active":"");
-    b.innerHTML=`<span class="ic">${ic}</span>${label}`;
+    b.innerHTML=`<span class="ic">${ic}</span>${navLabel(k,label)}`;
     b.onclick=()=>navTo(k);tabsEl.appendChild(b);
   });
-  const inMore=NAV_MORE.some(([k])=>k===current);
+  const inMore=groups.some(([,keys])=>keys.includes(current));
   const mb=document.createElement("div");mb.className="tab"+(inMore||moreOpen?" active":"");
   mb.innerHTML=`<span class="ic">⋯</span>Mer`;
   mb.onclick=()=>{moreOpen=!moreOpen;render();};tabsEl.appendChild(mb);
   const sheet=document.getElementById("moreSheet");
   if(moreOpen){
     sheet.style.display="block";sheet.className="moreSheet";sheet.innerHTML="";
-    NAV_MORE_GROUPS.forEach(([groupLabel,keys],gi)=>{
+    groups.forEach(([groupLabel,keys],gi)=>{
       const h=document.createElement("div");h.className="moreGroupLabel";h.textContent=groupLabel;
       sheet.appendChild(h);
       keys.forEach(k=>{
         const item=NAV_MORE.find(([kk])=>kk===k);if(!item)return;
         const[,ic,label]=item;
         const r=document.createElement("div");r.className="moreRow g"+gi+(k===current?" active":"");
-        r.innerHTML=`<span class="ic">${ic}</span>${label}`;
+        r.innerHTML=`<span class="ic">${ic}</span>${navLabel(k,label)}`;
         r.onclick=()=>navTo(k);sheet.appendChild(r);
       });
     });
@@ -2668,26 +2838,46 @@ function updateTop(){
   const el=document.getElementById("hudPts");
   el.textContent="⭐ "+p;
   if(_lastPts>=0&&p>_lastPts){el.classList.remove("pulse");void el.offsetWidth;el.classList.add("pulse");}
-  if(_lastPts>=0&&tileFor(p,LEG)>tileFor(_lastPts,LEG)){
+  const mode=currentMode();
+  if(mode==="boating"&&_lastPts>=0&&tileFor(p,LEG)>tileFor(_lastPts,LEG)){
     confetti(40);showToast("⚓ Ny hamn: "+TILE_SHORT[tileFor(p,LEG)]+"! Din pjäs seglar vidare.");
   }
   _lastPts=p;
-  const cp=crewPts(),crewEl=document.getElementById("hudCrew");
-  crewEl.textContent="⛵ "+cp;
+  const cp=boatPts(),crewEl=document.getElementById("hudCrew");
+  crewEl.textContent=(mode==="boating"?"⛵ ":"🏠 ")+cp;
   if(_lastCrewPts>=0&&cp>_lastCrewPts){crewEl.classList.remove("pulse");void crewEl.offsetWidth;crewEl.classList.add("pulse");}
   _lastCrewPts=cp;
   if(me)document.getElementById("hudMe").innerHTML=
-    `<div class="hudAva">${me.emoji}</div><div class="hudName">${me.name}<small>${rankFor(p)}${isCaptain()?" · KAPTEN 🧑‍✈️":""}</small></div>`;
+    `<div class="hudAva">${me.emoji}</div><div class="hudName">${me.name}<small>${rankFor(p)}${isCaptain()?(mode==="boating"?" · KAPTEN 🧑‍✈️":" · FÖRÄLDER 👪"):""}</small></div>`;
+  updateProgressBar(p,mode);
+  updateSync();
+}
+// Raden under HUD:en följer läget: segling = sagakartans väg mot nästa hamn, hemma = veckans sprint,
+// resa = dold tills reseläget har eget framsteg (fas 3).
+function updateProgressBar(p,mode){
+  const wrap=document.querySelector(".xpWrap");
+  if(wrap)wrap.style.display=(mode==="boating"||mode==="home")?"":"none";
+  const fill=document.getElementById("xpFill"),from=document.getElementById("xpFrom"),
+    to=document.getElementById("xpTo"),info=document.getElementById("xpInfo");
+  if(mode==="home"){
+    const st=homeWeekStats(mondayOf(today())),goal=weekGoal();
+    fill.style.width=Math.min(100,st.points/Math.max(1,goal)*100)+"%";
+    from.textContent="Veckans sprint";to.textContent=goal+" p";
+    info.textContent=st.points>=goal?"Veckomålet klart! 🎉":(goal-st.points)+" p kvar";
+    return;
+  }
+  if(mode!=="boating")return;
   const t=tileFor(p,LEG);
   const into=t>=14?LEG:Math.max(0,p-t*LEG);
-  document.getElementById("xpFill").style.width=Math.min(100,into/LEG*100)+"%";
-  document.getElementById("xpFrom").textContent=TILE_SHORT[Math.min(t,14)];
-  document.getElementById("xpTo").textContent=t>=14?"I MÅL!":TILE_SHORT[t+1];
-  document.getElementById("xpInfo").textContent=t>=14?"Kommodor!":(LEG-into)+" p till nästa hamn";
-  updateSync();
+  fill.style.width=Math.min(100,into/LEG*100)+"%";
+  from.textContent=TILE_SHORT[Math.min(t,14)];
+  to.textContent=t>=14?"I MÅL!":TILE_SHORT[t+1];
+  info.textContent=t>=14?"Kommodor!":(LEG-into)+" p till nästa hamn";
 }
 const VIEW_IDS=["boardView","gameView","liveView","soundView","playlistView","triviaView","termsView","knotsView","surView","arcadeView","placesView","chatView","recipesView","navView","galleryView","reportView","kaptenView","ideasView","fleetView","tripsView","homeView"];
 function render(){
+  if(!viewAllowed(current))current=MODES[currentMode()].landing; // vyn finns inte i det här läget
+  applyModeChrome();
   buildTabs();updateTop();
   if(current!=="arcade"){stopTet();stopSnake();stopFishGameLoop();stopRunGameLoop();}
   VIEW_IDS.forEach(id=>document.getElementById(id).style.display="none");
@@ -3085,7 +3275,7 @@ function renderSur(){
   const s=SURPRISES[idx],ref="sur:"+today();
   const claim=allLogs().find(l=>l.kind==="surprise"&&l.ref===ref);
   const claimer=claim?sailors.find(x=>x.id===claim.sailor_id):null;
-  const role=myRole();
+  const role=currentMode()==="boating"?myRole():null; // båtroller hör till seglingsläget
   let roleHtml="";
   if(role){
     const task=roleTaskFor(role.k),roleRef="role:"+role.k+":"+today();
@@ -4039,6 +4229,7 @@ function trkToggleShare(){
   else{showToast("Slutade dela position");trkWatch(TRK.follow||TRK.rec);}
 }
 function trkResumeIfWanted(){
+  if(currentMode()!=="boating")return; // ingen tyst GPS-loggning hemma eller på resa
   if(localStorage.getItem("ss_trk_rec")==="1"&&navigator.geolocation){
     TRK.rec=true;trkWatch(true);trkAcquireWake();
   }
@@ -4336,7 +4527,7 @@ async function renderReport(){
   const totC=document.createElement("div");totC.className="repCard";
   const spots=allLogs().filter(l=>l.kind==="spot").length;
   totC.innerHTML=`<h3>🌊 Besättningen tillsammans</h3>
-    <div class="repRow"><span>Poäng totalt</span><b>${crewPts()}</b></div>
+    <div class="repRow"><span>Poäng totalt</span><b>${boatPts()}</b></div>
     <div class="repRow"><span>Arter & syner spanade</span><b>${spots}</b></div>
     <div class="repRow"><span>${myBoat()?myBoat().name:"Skeppet"} ⛵ nådde</span><b>${TILE_SHORT[tileFor(mySailors().reduce((s,x)=>s+ptsFor(x.id),0),LEG*Math.max(1,mySailors().length))]}</b></div>
     <div class="repRow"><span>Loggboksinlägg totalt</span><b>${portNotes.length}</b></div>
@@ -4789,7 +4980,9 @@ if(SB){
   SB.channel("chat-ch").on("postgres_changes",{event:"INSERT",schema:"public",table:"chat"},async()=>{
     await loadChat();if(current==="chat")renderChat();
   }).subscribe();
-  SB.channel("settings-ch").on("postgres_changes",{event:"*",schema:"public",table:"settings"},async()=>{
+  SB.channel("settings-ch").on("postgres_changes",{event:"*",schema:"public",table:"settings"},async(payload)=>{
+    const key=(payload&&((payload.new&&payload.new.key)||(payload.old&&payload.old.key)))||"";
+    if(key.startsWith("boat_mode:")){await refreshModeFromServer();return;} // läge, inte rutt
     await loadSettings();
     if(current==="board")render();
     showToast("Kaptenen har uppdaterat rutten! 🧭");
@@ -4949,7 +5142,7 @@ async function setChoreApproval(sailorId,ref,on){
 }
 function myAgeGroup(){const s=me&&sailors.find(x=>x.id===me.id);return s?s.age_group:null;}
 // A "parent" who may approve chores = the boat's captain OR any adult (self-reported age_group 'vuxen').
-function canApproveChores(){return isCaptain()||myAgeGroup()==="vuxen";}
+function canApproveChores(){return isParent();}
 // Split a sailor's chore logs (optionally filtered to a date window) into logged vs parent-approved.
 function choreStats(sailorId,dateFilter){
   const logs=choreLogsFor(sailorId).filter(l=>!dateFilter||dateFilter(choreRefDate(l.ref)));
@@ -5195,6 +5388,7 @@ function renderImgQuiz(box,ref,picked,imgUrl){
 }
 async function maybePopQuiz(force){
   if(!me)return;
+  if(currentMode()!=="boating")return; // pop-quizen är sjö/spaning — egna frågepooler per läge kommer i fas 4
   const box=document.getElementById("introBox");
   if(!box||box.innerHTML)return; // stapla inte ovanpå en redan öppen ruta (guide, annan pop-quiz, ...)
   const count=todaysPopQuizRefs().length;

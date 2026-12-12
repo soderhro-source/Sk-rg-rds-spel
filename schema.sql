@@ -71,6 +71,9 @@ create table if not exists settings (
   value jsonb not null,
   updated_at timestamptz default now()
 );
+-- Appens läge (hemma / resa / segling) lagras här, en rad per båt/familj:
+--   key = 'boat_mode:<boats.id>'   value = {"mode":"home|travel|boating","since":"<iso>","config":{}}
+-- Ingen rad = hemmaläge. Ingen schemaändring behövs; kan senare flyttas till en boats.mode-kolumn.
 
 create table if not exists track_points (
   id uuid primary key default gen_random_uuid(),
